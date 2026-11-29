@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useLayoutEffect } from 'react';
 import { PageId, Language, QRType, QRConfig, QRHistoryItem } from './types';
 import { updateDocumentSEO } from './utils/seo';
 import { trackPageView } from './utils/analytics';
@@ -22,6 +22,13 @@ const ImageResizer = lazy(() => import('./pages/ImageResizer').then(module => ({
 
 const GeneratorPage = lazy(() => import('./pages/GeneratorPage').then(module => ({ default: module.GeneratorPage })));
 const ToolLandingPage = lazy(() => import('./pages/ToolLandingPage').then(module => ({ default: module.ToolLandingPage })));
+
+function InitialPageReady() {
+  useLayoutEffect(() => {
+    document.querySelector('body > .seo-static-content')?.remove();
+  }, []);
+  return null;
+}
 
 const ROUTES: Record<string, PageId> = {
   '/': 'home',
@@ -177,6 +184,7 @@ export default function App() {
         {currentPage === 'faq' && <FAQPage lang={lang} onNavigate={handleNavigate} />}
         {currentPage === 'sitemap' && <SitemapView />}
         {currentPage === 'robots' && <RobotsView />}
+        <InitialPageReady />
         </Suspense>
       </main>
       <Footer lang={lang} onNavigate={handleNavigate} />
