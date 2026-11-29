@@ -28,7 +28,7 @@ const routeModules: Record<string, string> = {
 const rawTemplate = await readFile(path.join(distDir, 'index.html'), 'utf8');
 // Keep the prerendered SEO fallback readable and visually intentional while the app bundle loads.
 const fallbackStyles = `<style>
-  .js-enabled .seo-static-content { display: none; }
+  .seo-static-content + #root { display: none; }
   .seo-static-content {
     width: min(100% - 2rem, 880px);
     margin: clamp(2rem, 7vh, 5rem) auto;
@@ -62,7 +62,7 @@ const fallbackStyles = `<style>
     .seo-static-content { width: calc(100% - 1.25rem); margin: 1rem auto; padding: 1.25rem; border-radius: 18px; }
   }
 </style>`;
-const template = rawTemplate.replace('</head>', '<script>document.documentElement.classList.add("js-enabled");</script>' + fallbackStyles + '\n</head>');
+const template = rawTemplate.replace('</head>', fallbackStyles + '\n</head>');
 
 const locales = ['en', 'ar', 'fr', 'es'] as const;
 const pages = ['home', 'generator', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'] as const;
@@ -332,8 +332,8 @@ function renderPage(locale: typeof locales[number], page: typeof pages[number]):
     html = html.replace('</head>', `<link rel="modulepreload" crossorigin href="/assets/${entry}">\n</head>`);
   }
   // Put meaningful, crawlable page content in the initial HTML response.
-  // React replaces this lightweight fallback when the application mounts.
-  html = html.replace('<div id="root"></div>', '<div id="root">' + renderStaticContent(locale, page) + '</div>');
+  // Keep the static page outside React until the initial route finishes mounting.
+  html = html.replace('<div id="root"></div>', renderStaticContent(locale, page) + '<div id="root"></div>');
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
   html = setHeadTag(html, /<meta\s+name="description"[^>]*>/, `<meta name="description" content="${escapeHtml(meta.description)}" />`);
   html = setHeadTag(html, /<meta\s+property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(meta.title)}" />`);
