@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { BusinessCardScanGuide } from '../src/components/BusinessCardScanGuide';
 import { UrlExample } from '../src/components/UrlExample';
 import { ResizeGuide } from '../src/components/ResizeGuide';
 import { CompressionTips } from '../src/components/CompressionTips';
@@ -278,7 +279,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
     '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
-    (locale === 'en' && page === 'business' ? '<p><a href="/en/blog/how-to-make-business-card-qr-code#sample-card">Try a sample business card QR code</a></p>' : '') +
+    (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
     '<nav aria-label="' + escapeHtml(labels[locale]) + '">' +
     '<h2>' + escapeHtml(labels[locale]) + '</h2><ul>' + links + guestCardLink + '</ul></nav>' +
     '<nav aria-label="' + escapeHtml(fileToolHeading) + '"><h2>' + escapeHtml(fileToolHeading) + '</h2><ul>' + fileToolLinks + '</ul></nav>' +
