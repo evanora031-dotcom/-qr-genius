@@ -16,6 +16,7 @@ import {
 import { Language, PageId, QRConfig, QRType } from '../types';
 import { translations } from '../i18n/translations';
 import { AdPlacement } from '../components/AdPlacement';
+import { UrlExample } from '../components/UrlExample';
 import { FormInputs } from '../components/QRStudio/FormInputs';
 import { QRPreviewCard } from '../components/QRStudio/QRPreviewCard';
 import { makeWifiSign, wifiSignLabels } from '../utils/wifiSign';
@@ -246,6 +247,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
               formattedContent={formattedContent}
             />
 
+            {tool === 'url' && <UrlExample lang={lang} onUse={setPayload} disabled={Boolean(payload)} />}
             <div className="flex items-center justify-between p-4 bg-white rounded-xl border border-slate-200 text-xs">
               <div>
                 <span className="font-bold text-slate-800">{ui.customTitle}</span>
