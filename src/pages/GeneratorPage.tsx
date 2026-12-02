@@ -1,3 +1,4 @@
+import type { StudioDraft } from '../types';
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, 
@@ -117,6 +118,7 @@ const GENERATOR_GUIDE: Record<Language, {
 
 interface GeneratorPageProps {
   initialType?: QRType;
+  initialDraft?: StudioDraft | null;
   lang: Language;
   onNavigate: (page: PageId) => void;
   onHistoryUpdated: () => void;
@@ -180,6 +182,7 @@ const DEFAULT_PAYLOADS: Record<QRType, any> = {
 
 export const GeneratorPage: React.FC<GeneratorPageProps> = ({
   initialType = 'url',
+  initialDraft,
   lang,
   onNavigate,
   onHistoryUpdated,
@@ -187,8 +190,10 @@ export const GeneratorPage: React.FC<GeneratorPageProps> = ({
   externalTypeToLoad
 }) => {
   const [selectedType, setSelectedType] = useState<QRType>(initialType);
-  const [rawPayloads, setRawPayloads] = useState<Record<QRType, any>>(DEFAULT_PAYLOADS);
-  const [config, setConfig] = useState<QRConfig>(DEFAULT_CONFIG);
+  const [rawPayloads, setRawPayloads] = useState<Record<QRType, any>>(() =>
+    initialDraft ? { ...DEFAULT_PAYLOADS, [initialType]: initialDraft.payload } : DEFAULT_PAYLOADS
+  );
+  const [config, setConfig] = useState<QRConfig>(() => initialDraft?.config ?? DEFAULT_CONFIG);
 
   const t = translations[lang];
   const guide = GENERATOR_GUIDE[lang];

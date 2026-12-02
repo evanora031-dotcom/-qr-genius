@@ -141,3 +141,8 @@ export interface MapsData {
   latitude: string;
   longitude: string;
 }
+
+export interface StudioDraft {
+  payload: string | WifiData | WhatsappData | VCardData;
+  config: QRConfig;
+}

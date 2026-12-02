@@ -13,7 +13,7 @@ import {
   Download,
   Share2
 } from 'lucide-react';
-import { Language, PageId, QRConfig, QRType } from '../types';
+import { Language, PageId, QRConfig, QRType, StudioDraft } from '../types';
 import { translations } from '../i18n/translations';
 import { AdPlacement } from '../components/AdPlacement';
 import { BusinessCardScanGuide } from '../components/BusinessCardScanGuide';
@@ -29,7 +29,7 @@ import { trackEvent } from '../utils/analytics';
 interface ToolLandingPageProps {
   tool: 'url' | 'wifi' | 'whatsapp' | 'business';
   lang: Language;
-  onNavigate: (page: PageId, type?: QRType) => void;
+  onNavigate: (page: PageId, type?: QRType, draft?: StudioDraft) => void;
   onHistoryUpdated: () => void;
 }
 
@@ -158,6 +158,8 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
     logoBgColor: '#FFFFFF'
   };
 
+  const openStudio = () => onNavigate('generator', toolData.type, { payload, config: previewConfig });
+
   return (
     <div className="py-4 sm:py-8 lg:py-12 bg-white overflow-x-hidden w-full box-border">
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 lg:space-y-16 w-full box-border">
@@ -256,7 +258,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate('generator', toolData.type)}
+                onClick={openStudio}
                 className="py-2 px-3.5 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-1.5 shrink-0"
               >
                 <span>{ui.studio}</span>
@@ -316,7 +318,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
             <div className="pt-2 flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('generator', toolData.type)}
+                onClick={openStudio}
                 className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
               >
                 <span>{ui.customize}</span>
