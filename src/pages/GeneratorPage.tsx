@@ -1,4 +1,5 @@
-import type { StudioDraft } from '../types';
+import { restoreHistoryPayload } from '../utils/historyPayload';
+import type { QRHistoryItem, StudioDraft } from '../types';
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, 
@@ -122,8 +123,7 @@ interface GeneratorPageProps {
   lang: Language;
   onNavigate: (page: PageId) => void;
   onHistoryUpdated: () => void;
-  externalConfigToLoad?: QRConfig | null;
-  externalTypeToLoad?: QRType | null;
+  historyToLoad?: QRHistoryItem | null;
 }
 
 const DEFAULT_CONFIG: QRConfig = {
@@ -186,8 +186,7 @@ export const GeneratorPage: React.FC<GeneratorPageProps> = ({
   lang,
   onNavigate,
   onHistoryUpdated,
-  externalConfigToLoad,
-  externalTypeToLoad
+  historyToLoad
 }) => {
   const [selectedType, setSelectedType] = useState<QRType>(initialType);
   const [rawPayloads, setRawPayloads] = useState<Record<QRType, any>>(() =>
@@ -198,25 +197,20 @@ export const GeneratorPage: React.FC<GeneratorPageProps> = ({
   const t = translations[lang];
   const guide = GENERATOR_GUIDE[lang];
 
-  // Handle external loading from history
-  useEffect(() => {
-    if (externalConfigToLoad && externalTypeToLoad) {
-      setSelectedType(externalTypeToLoad);
-      setConfig(externalConfigToLoad);
-      // Synchronize payload
-      setRawPayloads(prev => ({
-        ...prev,
-        [externalTypeToLoad]: externalConfigToLoad.content
-      }));
-    }
-  }, [externalConfigToLoad, externalTypeToLoad]);
-
   // If initialType prop changes
   useEffect(() => {
     if (initialType) {
       setSelectedType(initialType);
     }
   }, [initialType]);
+
+  useEffect(() => {
+    if (!historyToLoad) return;
+    const { type, payload } = restoreHistoryPayload(historyToLoad.type, historyToLoad.config.content);
+    setSelectedType(type);
+    setRawPayloads(prev => ({ ...prev, [type]: payload }));
+    setConfig(historyToLoad.config);
+  }, [historyToLoad]);
 
   // Recalculate formatted string when payload or type changes
   useEffect(() => {

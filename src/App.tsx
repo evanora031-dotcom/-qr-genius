@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect, useLayoutEffect } from 'react';
-import { PageId, Language, QRType, QRConfig, QRHistoryItem, StudioDraft } from './types';
+import { PageId, Language, QRType, QRHistoryItem, StudioDraft } from './types';
 import { updateDocumentSEO } from './utils/seo';
 import { trackPageView } from './utils/analytics';
 import { getStoredHistory, setStoredLanguage } from './utils/storage';
@@ -93,8 +93,7 @@ export default function App() {
 
   const [studioDraft, setStudioDraft] = useState<StudioDraft | null>(null);
   const [generatorType, setGeneratorType] = useState<QRType>('url');
-  const [configToLoad, setConfigToLoad] = useState<QRConfig | null>(null);
-  const [typeToLoad, setTypeToLoad] = useState<QRType | null>(null);
+  const [historyToLoad, setHistoryToLoad] = useState<QRHistoryItem | null>(null);
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
@@ -105,6 +104,7 @@ export default function App() {
     const handleLocationChange = () => {
       const route = getRouteFromLocation();
       setStudioDraft(null);
+      setHistoryToLoad(null);
       setCurrentPage(route.page);
       setLangState(route.lang);
       setStoredLanguage(route.lang);
@@ -130,8 +130,7 @@ export default function App() {
 
   const handleNavigate = (page: PageId, type?: QRType, draft?: StudioDraft) => {
     setStudioDraft(draft ?? null);
-    setConfigToLoad(null);
-    setTypeToLoad(null);
+    setHistoryToLoad(null);
     if (type) setGeneratorType(type);
     const nextPath = localizedPath(page, lang);
     if (window.location.pathname !== nextPath) {
@@ -143,8 +142,7 @@ export default function App() {
 
   const handleLoadHistoryItem = (item: QRHistoryItem) => {
     setStudioDraft(null);
-    setTypeToLoad(item.type);
-    setConfigToLoad(item.config);
+    setHistoryToLoad({ ...item });
     setGeneratorType(item.type);
     const nextPath = localizedPath('generator', lang);
     if (window.location.pathname !== nextPath) window.history.pushState(null, '', nextPath);
@@ -176,8 +174,7 @@ export default function App() {
             lang={lang}
             onNavigate={handleNavigate}
             onHistoryUpdated={refreshHistory}
-            externalConfigToLoad={configToLoad}
-            externalTypeToLoad={typeToLoad}
+            historyToLoad={historyToLoad}
           />
         )}
         {currentPage === 'url' && <ToolLandingPage tool="url" lang={lang} onNavigate={handleNavigate} onHistoryUpdated={refreshHistory} />}
