@@ -236,7 +236,7 @@ export const FormInputs: React.FC<FormInputsProps> = ({
                     <input
                       type="text"
                       aria-label={t.forms.countryCode}
-                      value={wa.countryCode || '+1'}
+                      value={wa.countryCode ?? ''}
                       onChange={(e) => updateField('countryCode', e.target.value)}
                       placeholder="+1"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 focus:border-indigo-600"
