@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect, useLayoutEffect } from 'react';
-import { PageId, Language, QRType, QRConfig, QRHistoryItem } from './types';
+import { PageId, Language, QRType, QRConfig, QRHistoryItem, StudioDraft } from './types';
 import { updateDocumentSEO } from './utils/seo';
 import { trackPageView } from './utils/analytics';
 import { getStoredHistory, setStoredLanguage } from './utils/storage';
@@ -91,6 +91,7 @@ export default function App() {
   const [historyItems, setHistoryItems] = useState<QRHistoryItem[]>(() => getStoredHistory());
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
+  const [studioDraft, setStudioDraft] = useState<StudioDraft | null>(null);
   const [generatorType, setGeneratorType] = useState<QRType>('url');
   const [configToLoad, setConfigToLoad] = useState<QRConfig | null>(null);
   const [typeToLoad, setTypeToLoad] = useState<QRType | null>(null);
@@ -103,6 +104,7 @@ export default function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const route = getRouteFromLocation();
+      setStudioDraft(null);
       setCurrentPage(route.page);
       setLangState(route.lang);
       setStoredLanguage(route.lang);
@@ -126,7 +128,10 @@ export default function App() {
 
   const refreshHistory = () => setHistoryItems(getStoredHistory());
 
-  const handleNavigate = (page: PageId, type?: QRType) => {
+  const handleNavigate = (page: PageId, type?: QRType, draft?: StudioDraft) => {
+    setStudioDraft(draft ?? null);
+    setConfigToLoad(null);
+    setTypeToLoad(null);
     if (type) setGeneratorType(type);
     const nextPath = localizedPath(page, lang);
     if (window.location.pathname !== nextPath) {
@@ -137,6 +142,7 @@ export default function App() {
   };
 
   const handleLoadHistoryItem = (item: QRHistoryItem) => {
+    setStudioDraft(null);
     setTypeToLoad(item.type);
     setConfigToLoad(item.config);
     setGeneratorType(item.type);
@@ -166,6 +172,7 @@ export default function App() {
         {currentPage === 'generator' && (
           <GeneratorPage
             initialType={generatorType}
+            initialDraft={studioDraft}
             lang={lang}
             onNavigate={handleNavigate}
             onHistoryUpdated={refreshHistory}
