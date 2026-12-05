@@ -4,7 +4,7 @@ import {copy} from './copy';
 import {guide} from './guide';
 import {chatLink,guestLink,isLang,languages,message,phoneNumber,readCard,roomNumbers,validVenue,type Card,type Lang} from './model';
 
-export function pathFor(lang:Lang){return (lang==='en'?'':'/'+lang)+'/tools/guest-connect'}
+import { pathFor, updateGuestMetadata } from './metadata';
 const sample:Card={venue:'Riad Example',room:'4',phone:'12025550104',desk:'ar',mask:15,sample:true};
 
 function Language({label,value,onChange}:{label:string;value:Lang;onChange:(value:Lang)=>void}){
@@ -110,7 +110,7 @@ export function Screen({initialLang,hash=''}:{initialLang:Lang;hash?:string}){
   const request=guest && !(guest.mask & (1<<choice)) ? [0,1,2,3].find(i=>guest.mask&(1<<i))! : choice;
   const requestText=guest?message(guest,lang,request):'';
   const href=guest?chatLink(guest,lang,request):null;
-  return <div className="shell"><header><a href="/" dir="ltr">QR Genius</a><span>Guest Connect</span></header>
+  return <div className="shell"><header><a href={lang === 'en' ? '/' : '/'+lang+'/'} dir="ltr">QR Genius</a><span>Guest Connect</span></header>
     {hash&&!scanned?<p role="alert">{t.invalidLink}</p>:guest?<section className="guest-page">
       <div className="room-banner"><p dir="auto">{guest.venue}</p><h1>{t.room} <bdi>{guest.room}</bdi></h1></div>
       <Language label={t.guestLanguage} value={lang} onChange={setLang}/>
@@ -132,7 +132,7 @@ export function Screen({initialLang,hash=''}:{initialLang:Lang;hash?:string}){
     </section>:<>
     <h1>{t.title}</h1><p>{t.intro}</p>
     <div className="actions"><button onClick={()=>setDemo(true)}>{t.demo}</button><button disabled={busy} onClick={()=>download(true)}>{g.sample}</button></div>
-    <Language label={g.language} value={lang} onChange={l=>{setLang(l);history.replaceState(null,'',pathFor(l));document.title=guide[l].title+' | QR Genius Guest Connect';document.querySelector('link[rel="canonical"]')?.setAttribute('href','https://getqrgenius.com'+pathFor(l))}}/>
+    <Language label={g.language} value={lang} onChange={l=>{setLang(l);history.replaceState(null,'',pathFor(l));updateGuestMetadata(l)}}/>
     <div className="layout"><form noValidate onSubmit={e=>{e.preventDefault();download(false)}}>
       <label>{g.venue}<input required maxLength={96} aria-invalid={!!issues.venue} aria-describedby={issues.venue ? 'error-venue' : undefined} value={venue} onChange={e=>setVenue(e.target.value)}/></label>
       {issues.venue && <p id="error-venue" role="alert">{issues.venue}</p>}
