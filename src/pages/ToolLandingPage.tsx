@@ -388,6 +388,17 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
           </section>
         )}
 
+        {lang === 'en' && tool === 'wifi' && (
+          <section className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 sm:p-6" aria-labelledby="guest-connect-related-tool">
+            <h2 id="guest-connect-related-tool" className="text-xl font-bold text-slate-900 tracking-tight">
+              Hosting guests at a hotel, riad or vacation rental?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Create multilingual room QR cards so guests can request towels, housekeeping or other services through WhatsApp. Set up your property details and choose the requests your team offers with <a href="/tools/guest-connect" className="font-semibold text-indigo-700 underline underline-offset-2">QR Genius Guest Connect</a>.
+            </p>
+          </section>
+        )}
+
         {/* Answer Wi-Fi QR troubleshooting searches with actionable, safe guidance. */}
         {lang === 'en' && tool === 'wifi' && (
           <section className="pt-8 border-t border-slate-200" aria-labelledby="wifi-qr-troubleshooting">
