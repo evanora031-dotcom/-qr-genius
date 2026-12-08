@@ -95,11 +95,11 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   url: {
     en: {
-      title: "URL to QR Code Generator Free | QR Genius",
-      description: "Turn any website link into a free static QR code. Paste your URL, customize the colors or logo, and download PNG or SVG. No sign-up needed.",
-      keywords: "qr code for website, turn link into qr code, create qr code for website, url to qr code",
+      title: "URL to QR Code Generator (Free) | QR Genius",
+      description: "Create a free QR code from any URL. Paste your website link, customize the colors or logo, and download a static QR code in PNG or SVG. No sign-up needed.",
+      keywords: "url to qr code, create qr code from url, generate qr code for url, qr code for website, turn link into qr code, website link qr code generator",
       canonicalPath: "/tools/url",
-      h1: "URL to QR Code Generator for Website Links"
+      h1: "URL to QR Code Generator"
     },
     ar: {
       title: "مولد QR للرابط والموقع الإلكتروني مجاناً | QR Genius",
