@@ -88,6 +88,14 @@ test('related tool pages expose crawlable localized links to the other three too
 });
 
 
+test('English Wi-Fi tool provides a crawlable contextual link to Guest Connect', () => {
+  const html = renderToStaticMarkup(React.createElement(ToolLandingPage, {
+    tool: 'wifi', lang: 'en', onNavigate: () => {}, onHistoryUpdated: () => {}
+  }));
+  assert.ok(html.includes('href="/tools/guest-connect"'));
+  assert.match(html, /Hosting guests at a hotel, riad or vacation rental\?/);
+});
+
 test('blog index and all three Arabic articles are discoverable and canonical', () => {
   const slugs = ['business-card-qr-code-guide', 'wifi-qr-code-for-guests', 'whatsapp-qr-code-for-customers'];
   const sitemap = read('../dist/sitemap.xml');
