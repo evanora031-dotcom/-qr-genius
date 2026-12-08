@@ -88,6 +88,15 @@ test('related tool pages expose crawlable localized links to the other three too
 });
 
 
+test('localized Wi-Fi prerendered HTML links to Guest Connect before hydration', () => {
+  for (const lang of languages) {
+    const file = lang === 'en' ? '../dist/tools/wifi.html' : `../dist/${lang}/tools/wifi.html`;
+    const href = lang === 'en' ? '/tools/guest-connect' : `/${lang}/tools/guest-connect`;
+    const html = read(file);
+    assert.ok(html.includes(`href="${href}"`), `Missing prerendered Guest Connect link for ${lang}`);
+  }
+});
+
 test('English Wi-Fi tool provides a crawlable contextual link to Guest Connect', () => {
   const html = renderToStaticMarkup(React.createElement(ToolLandingPage, {
     tool: 'wifi', lang: 'en', onNavigate: () => {}, onHistoryUpdated: () => {}
