@@ -161,7 +161,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(toolMeta.h1) + '</a></li>';
   }).join('');
   const guestCardLabels = { en: 'Guest request cards', ar: 'بطاقات طلبات النزلاء', fr: 'Cartes de demandes des clients', es: 'Tarjetas para huéspedes' };
-  const guestCardLink = page === 'home'
+  const guestCardLink = page === 'home' || page === 'wifi'
     ? '<li><a href="' + localizedPath('/tools/guest-connect', locale) + '">' + escapeHtml(guestCardLabels[locale]) + '</a></li>'
     : '';
   // Expose PDF and image tools in the prerendered HTML, not only after React hydration.
