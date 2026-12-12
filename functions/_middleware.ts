@@ -27,13 +27,11 @@ export const onRequest = async ({
     return Response.redirect(url.toString(), 308);
   }
 
-  // Reject a bogus localized robots route instead of serving the SPA homepage.
-  // The real crawler directives live at /robots.txt.
-  if (/^\/(?:ar|en|fr|es)\/robots\/?$/.test(url.pathname)) {
-    return new Response('Not Found', {
-      status: 404,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
-    });
+  // Legacy application routes for robots.txt must point to the real crawler file.
+  // Returning 404 here bypasses Pages static redirects, so redirect explicitly.
+  if (/^\/(?:ar|en|fr|es)\/robots\/?$/.test(url.pathname) || /^\/robots\/?$/.test(url.pathname)) {
+    url.pathname = '/robots.txt';
+    return Response.redirect(url.toString(), 301);
   }
 
   // Consolidate the legacy .html business-card article URL onto its declared canonical URL.
