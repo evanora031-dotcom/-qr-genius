@@ -469,3 +469,26 @@ console.log(`Generated sitemap.xml with ${generatedEntries.length} validated can
 // Publish the robots.txt generated from the same canonical site configuration.
 await writeFile(path.join(distDir, 'robots.txt'), generateRobotsTxt(), 'utf8');
 console.log('Generated robots.txt with the canonical sitemap URL.');
+
+
+// Redirect legacy application routes for robots.txt to the real plain-text resource.
+// Cloudflare Pages serves generated static files directly; these aliases are not
+// prerendered application pages and otherwise return 404 for localized variants.
+const robotsRedirects = [
+  '/robots /robots.txt 301',
+  '/en/robots /robots.txt 301',
+  '/ar/robots /robots.txt 301',
+  '/fr/robots /robots.txt 301',
+  '/es/robots /robots.txt 301',
+];
+await writeFile(path.join(distDir, '_redirects'), robotsRedirects.join('\n') + '\n', 'utf8');
+
+// Keep this regression guard in the build so future route changes cannot silently
+// reintroduce the localized robots.txt 404.
+const writtenRedirects = await readFile(path.join(distDir, '_redirects'), 'utf8');
+for (const route of ['/robots', '/en/robots', '/ar/robots', '/fr/robots', '/es/robots']) {
+  if (!writtenRedirects.split('\n').some((line) => line.startsWith(route + ' '))) {
+    throw new Error(`Missing legacy robots.txt redirect for ${route}`);
+  }
+}
+console.log('Generated and verified legacy robots.txt redirects.');
