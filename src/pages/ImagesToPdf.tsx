@@ -1,4 +1,5 @@
 import { imagePdfNotes } from '../content/imagePdfNotes';
+import { ImagePdfFAQs } from '../components/ImagePdfFAQs';
 import React, { useEffect, useRef, useState } from 'react';
 import { imagesToPdf, validatePdfImages } from '../utils/imagesToPdf';
 import type { Language } from '../types';
@@ -60,6 +61,7 @@ export const ImagesToPdf: React.FC<{ lang?: Language }> = ({ lang = 'en' }) => {
           ))}
         {lang === 'en' && <a className="text-indigo-700 underline" href="/tools/merge-pdf">Merge your image PDF with another PDF</a>}
         </div>
+        <ImagePdfFAQs page="images-to-pdf" lang={lang} />
       </section>
     </main>
   );
