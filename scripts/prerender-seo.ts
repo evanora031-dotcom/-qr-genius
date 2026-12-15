@@ -6,6 +6,7 @@ import { ToolPracticalGuide } from '../src/components/ToolPracticalGuide';
 import { ContactPracticalGuide } from '../src/components/ContactPracticalGuide';
 import { ResizeGuide } from '../src/components/ResizeGuide';
 import { CompressionTips } from '../src/components/CompressionTips';
+import { ImagePdfFAQs, imagePdfFaq } from '../src/components/ImagePdfFAQs';
 import { mergeGuide } from '../src/content/mergeGuide';
 import { imagePdfNotes } from '../src/content/imagePdfNotes';
 import { toolsByLanguage } from '../src/content/toolLanding';
@@ -232,37 +233,9 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     : '';
   // Keep these answers visible in the prerendered HTML; do not mark them up as
   // FAQPage structured data until the same questions are verified in the live UI.
-  const compressorFaq: Record<typeof locales[number], { heading: string; items: { question: string; answer: string }[] }> = {
-    en: { heading: 'Image compression FAQs', items: [
-      { question: 'Will every image become smaller?', answer: 'No. Images that are already efficiently compressed can stay the same size or become larger after re-encoding.' },
-      { question: 'Does JPEG preserve transparent backgrounds?', answer: 'No. In this tool, JPEG output replaces transparent areas with white.' },
-      { question: 'Which files can I use?', answer: 'JPEG, PNG and WebP images under 20 MB. The available output formats are WebP and JPEG.' },
-      { question: 'What should I check before publishing?', answer: 'Compare the downloaded file size and inspect text, edges, color gradients and transparency against the original.' }
-    ] },
-    ar: { heading: 'أسئلة شائعة عن ضغط الصور', items: [
-      { question: 'هل تصبح كل صورة أصغر؟', answer: 'لا. قد يبقى حجم الصورة المضغوطة سابقاً كما هو أو يزداد بعد إعادة الترميز.' },
-      { question: 'هل يحتفظ JPEG بالخلفية الشفافة؟', answer: 'لا. تستبدل الأداة المساحات الشفافة باللون الأبيض عند التصدير إلى JPEG.' },
-      { question: 'ما أنواع الملفات المدعومة؟', answer: 'صور JPEG وPNG وWebP الأصغر من 20 ميغابايت، مع إخراج WebP أو JPEG.' },
-      { question: 'ماذا أفحص قبل النشر؟', answer: 'قارن الحجم وافحص النصوص والحواف والتدرجات والشفافية في الملف المنزّل.' }
-    ] },
-    fr: { heading: 'Questions fréquentes sur la compression', items: [
-      { question: 'Toutes les images deviennent-elles plus légères ?', answer: 'Non. Une image déjà optimisée peut rester aussi volumineuse ou grossir après réencodage.' },
-      { question: 'JPEG conserve-t-il la transparence ?', answer: 'Non. La sortie JPEG remplace les zones transparentes par du blanc.' },
-      { question: 'Quels fichiers sont acceptés ?', answer: 'Les images JPEG, PNG et WebP de moins de 20 Mo, avec sortie WebP ou JPEG.' },
-      { question: 'Que vérifier avant publication ?', answer: 'Comparez le poids du fichier téléchargé et inspectez les textes, les contours, les dégradés et la transparence.' }
-    ] },
-    es: { heading: 'Preguntas frecuentes sobre compresión', items: [
-      { question: '¿Todas las imágenes se hacen más pequeñas?', answer: 'No. Una imagen ya optimizada puede conservar su tamaño o aumentar después de recodificarla.' },
-      { question: '¿JPEG conserva la transparencia?', answer: 'No. La salida JPEG sustituye las zonas transparentes por blanco.' },
-      { question: '¿Qué archivos se admiten?', answer: 'Imágenes JPEG, PNG y WebP de menos de 20 MB, con salida WebP o JPEG.' },
-      { question: '¿Qué debo revisar antes de publicar?', answer: 'Compara el tamaño descargado y comprueba textos, bordes, degradados y transparencia.' }
-    ] }
-  };
   const compressionTips = page === 'image-compressor' ? renderToStaticMarkup(createElement(CompressionTips, { lang: locale })) : '';
-  const compressorFaqHtml = page === 'image-compressor'
-    ? '<section aria-label="' + escapeHtml(compressorFaq[locale].heading) + '"><h2>' + escapeHtml(compressorFaq[locale].heading) + '</h2>' +
-      compressorFaq[locale].items.map(item => '<h3>' + escapeHtml(item.question) + '</h3><p>' + escapeHtml(item.answer) + '</p>').join('') + '</section>'
-    : '';
+  const imagePdfFaqHtml = ['image-resizer','image-compressor','images-to-pdf','pdf-merge'].includes(page)
+    ? renderToStaticMarkup(createElement(ImagePdfFAQs, { page: page as keyof typeof imagePdfFaq.en, lang: locale })) : '';
   const copy = supportingCopy[page]?.[locale];
   const practicalGuide = page === 'url' || page === 'wifi' ? renderToStaticMarkup(createElement(ToolPracticalGuide, { tool: page, lang: locale })) : '';
   const contactGuide = page === 'whatsapp' || page === 'business' ? renderToStaticMarkup(createElement(ContactPracticalGuide, { tool: page, lang: locale })) : '';
@@ -313,7 +286,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
     breadcrumbHtml +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
-    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + practicalGuide + contactGuide + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
+    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + practicalGuide + contactGuide + questionsHtml + fileGuideHtml + compressionTips + imagePdfFaqHtml + guideLink +
     (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
     navigationHtml + '</section>';
 }
@@ -342,6 +315,8 @@ function structuredData(locale: typeof locales[number], page: typeof pages[numbe
     faq = homeFaqByLanguage[locale];
   } else if (page === 'faq') {
     faq = faqByLanguage[locale];
+  } else if (['image-resizer','image-compressor','images-to-pdf','pdf-merge'].includes(page)) {
+    faq = imagePdfFaq[locale][page as keyof typeof imagePdfFaq.en].items;
   } else if (locale === 'en' && (page === 'wifi' || page === 'whatsapp' || page === 'business')) {
     faq = toolsByLanguage.en[page].faqs.map(({ q, a }) => ({ question: q, answer: a }));
   }

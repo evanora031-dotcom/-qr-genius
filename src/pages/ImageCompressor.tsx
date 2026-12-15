@@ -1,4 +1,5 @@
 import { CompressionTips } from '../components/CompressionTips';
+import { ImagePdfFAQs } from '../components/ImagePdfFAQs';
 import React, { useEffect, useState } from 'react';
 import { compressImage, type CompressedImageFormat } from '../utils/imageCompression';
 
@@ -205,6 +206,7 @@ export function ImageCompressor({ lang = 'en' }: { lang?: Language }) {
         <h2 className="text-xl font-bold">{t.howTitle}</h2>
         <p>{t.howText}</p>
         <CompressionTips lang={lang} />
+    <ImagePdfFAQs page='image-compressor' lang={lang} />
         <h2 className="text-xl font-bold">{t.privacyTitle}</h2>
         <p>{t.privacyText}</p>
       </div>
