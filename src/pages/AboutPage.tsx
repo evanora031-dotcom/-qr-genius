@@ -111,6 +111,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onNavigate }) => {
               'QR GENIUS está desarrollado con React, TypeScript y Tailwind CSS. La generación de códigos QR sigue la norma ISO/IEC 18004 y utiliza la corrección de errores Reed–Solomon.'
             )}
           </p>
+          <div className="pt-6 space-y-3">
+            <h3 className="text-base font-bold text-slate-900">
+              {text('Project development and feedback', 'تطوير المشروع وملاحظات المستخدمين', 'Évolution du projet et retours', 'Desarrollo del proyecto y comentarios')}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {text(
+                'QR GENIUS is maintained as an independent web project. Development focuses on keeping the tools useful on mobile devices, improving accessibility and reviewed translations, and extending practical QR, image and PDF workflows. Features are refined as the project is tested and feedback is reviewed; no specific release date is promised for planned improvements.',
+                'يُدار QR GENIUS كمشروع ويب مستقل. يركز التطوير على سهولة استخدام الأدوات على الهواتف، وتحسين إمكانية الوصول ومراجعة الترجمات، وتطوير أدوات QR والصور وPDF العملية. تُحسّن الميزات بعد اختبارها ومراجعة ملاحظات المستخدمين، ولا نَعِد بتاريخ إصدار محدد للتحسينات المخطط لها.',
+                'QR GENIUS est maintenu comme un projet web indépendant. Le développement vise à rendre les outils pratiques sur mobile, à améliorer l’accessibilité et les traductions révisées, et à enrichir les fonctions QR, image et PDF. Les fonctionnalités évoluent après des tests et l’examen des retours ; aucune date de sortie n’est promise pour les améliorations envisagées.',
+                'QR GENIUS se mantiene como un proyecto web independiente. El desarrollo se centra en que las herramientas funcionen bien en móviles, mejorar la accesibilidad y las traducciones revisadas, y ampliar los flujos prácticos de QR, imagen y PDF. Las funciones se perfeccionan mediante pruebas y comentarios; no se promete una fecha concreta para las mejoras previstas.'
+              )}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {text('For support or project questions, contact', 'للدعم أو الاستفسار عن المشروع، تواصل عبر', 'Pour toute question ou demande d’assistance, contactez', 'Para soporte o consultas sobre el proyecto, escribe a')}{' '}
+              <a href="mailto:support@getqrgenius.com" className="text-indigo-700 underline underline-offset-2">support@getqrgenius.com</a>.
+            </p>
+          </div>
           <div className="pt-4">
             <button
               onClick={() => onNavigate('generator')}
