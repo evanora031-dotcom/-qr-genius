@@ -185,11 +185,11 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   business: {
     en: {
-      title: "Business Card QR Code Generator Free | QR Genius",
-      description: "Create a free business card QR code with your name, phone, email and company. Generate a vCard QR code people can scan to preview and save your contact.",
+      title: "Free Business Card QR Code Generator (vCard) | QR Genius",
+      description: "Create a free vCard QR code for a business, name or visiting card. Add your name, company, phone and email, then download PNG, SVG or PDF for print.",
       keywords: "business card qr code, qr code business card, business card qr code generator, vcard qr code generator, create a vcard qr code, contact qr code generator, digital business card qr",
       canonicalPath: "/tools/business-vcard",
-      h1: "Free Business Card QR Code Generator"
+      h1: "Free Business Card QR Code Generator (vCard)"
     },
     ar: {
       title: "مولد QR لبطاقة العمل الرقمية vCard مجاناً | QR Genius",
