@@ -2,7 +2,7 @@ import React from 'react';
 import type { Lang } from './model';
 
 type Copy = { title:string; intro:string; useTitle:string; uses:{title:string;body:string}[]; mistakesTitle:string; mistakes:string[]; printTitle:string; print:string; privacyTitle:string; privacy:string; faqTitle:string; faqs:{q:string;a:string}[] };
-const content:Record<Lang,Copy>={
+export const guestSEOContent:Record<Lang,Copy>={
  en:{
   title:'A practical guide to multilingual guest request QR cards',
   intro:'Guest Connect helps a hotel, riad or holiday rental prepare a separate room card that lets a guest contact reception through WhatsApp. The guest scans the room QR code, chooses an available request in a preferred language, reviews a message addressed to the reception number, and then decides whether to open WhatsApp and send it. It is designed for simple service requests, not emergency communication, payment collection or a replacement for a staffed reception desk.',
@@ -129,7 +129,7 @@ const content:Record<Lang,Copy>={
  }
 };
 export function GuestSEOContent({lang}:{lang:Lang}) {
- const t=content[lang];
+ const t=guestSEOContent[lang];
  return <article id="guest-connect-guide" className="guest-seo-guide">
   <h2>{t.title}</h2><p>{t.intro}</p>
   <h3>{t.useTitle}</h3><ul>{t.uses.map(x=><li key={x.title}><strong>{x.title}:</strong> {x.body}</li>)}</ul>
