@@ -8,6 +8,7 @@ import { mergeGuide } from '../src/content/mergeGuide';
 import { imagePdfNotes } from '../src/content/imagePdfNotes';
 import { toolsByLanguage } from '../src/content/toolLanding';
 import { faqByLanguage } from '../src/content/faq';
+import { homeFaqByLanguage } from '../src/content/homeFaq';
 import { HomePage } from '../src/pages/HomePage';
 import { AboutPage } from '../src/pages/AboutPage';
 import { ContactPage } from '../src/pages/ContactPage';
@@ -333,7 +334,9 @@ function structuredData(locale: typeof locales[number], page: typeof pages[numbe
     });
   }
   let faq: { question: string; answer: string }[] = [];
-  if (page === 'faq') {
+  if (page === 'home') {
+    faq = homeFaqByLanguage[locale];
+  } else if (page === 'faq') {
     faq = faqByLanguage[locale];
   } else if (locale === 'en' && (page === 'wifi' || page === 'whatsapp' || page === 'business')) {
     faq = toolsByLanguage.en[page].faqs.map(({ q, a }) => ({ question: q, answer: a }));
