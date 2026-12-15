@@ -267,3 +267,24 @@ test('every non-home localized page includes a canonical BreadcrumbList in built
     }
   }
 });
+
+
+test('Guest Connect discovery labels match its localized page heading', () => {
+  const footer = read('../src/components/Footer.tsx');
+  const labels = {
+    en: 'Hotel room QR cards for WhatsApp guest requests',
+    ar: 'بطاقات QR لطلبات نزلاء الفنادق عبر واتساب',
+    fr: 'Cartes QR de chambre pour les demandes sur WhatsApp',
+    es: 'Tarjetas QR de habitación para solicitudes por WhatsApp'
+  };
+  for (const lang of languages) {
+    const route = lang === 'en' ? '/tools/guest-connect' : `/${lang}/tools/guest-connect`;
+    const file = lang === 'en' ? '../dist/tools/guest-connect.html' : `../dist/${lang}/tools/guest-connect.html`;
+    const guestHtml = read(file);
+    const homeFile = lang === 'en' ? '../dist/index.html' : `../dist/${lang}/index.html`;
+    const homeHtml = read(homeFile);
+    assert.ok(guestHtml.includes('<h1>' + labels[lang] + '</h1>'), `Missing localized Guest Connect heading: ${lang}`);
+    assert.ok(homeHtml.includes('href="' + route + '">' + labels[lang] + '</a>'), `Missing matching Guest Connect discovery link: ${lang}`);
+    assert.ok(footer.includes(labels[lang]), `Missing matching Guest Connect footer label: ${lang}`);
+  }
+});
