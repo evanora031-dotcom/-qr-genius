@@ -235,7 +235,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   // FAQPage structured data until the same questions are verified in the live UI.
   const compressionTips = page === 'image-compressor' ? renderToStaticMarkup(createElement(CompressionTips, { lang: locale })) : '';
   const imagePdfFaqHtml = ['image-resizer','image-compressor','images-to-pdf','pdf-merge'].includes(page)
-    ? renderToStaticMarkup(createElement(ImagePdfFAQs, { page, lang: locale })) : '';
+    ? renderToStaticMarkup(createElement(ImagePdfFAQs, { page: page as keyof typeof imagePdfFaq.en, lang: locale })) : '';
   const copy = supportingCopy[page]?.[locale];
   const practicalGuide = page === 'url' || page === 'wifi' ? renderToStaticMarkup(createElement(ToolPracticalGuide, { tool: page, lang: locale })) : '';
   const contactGuide = page === 'whatsapp' || page === 'business' ? renderToStaticMarkup(createElement(ContactPracticalGuide, { tool: page, lang: locale })) : '';
