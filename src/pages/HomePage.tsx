@@ -22,6 +22,7 @@ import { translations } from '../i18n/translations';
 import { AdPlacement } from '../components/AdPlacement';
 import { PricingSection } from '../components/PricingSection';
 import { Category3DIcon } from '../components/icons/Category3DIcon';
+import { homeFaqByLanguage } from '../content/homeFaq';
 
 interface HomePageProps {
   lang: Language;
@@ -37,6 +38,7 @@ const FEATURE_CARDS: { type: QRType; titleKey: string; descKey: string; icon: Re
 
 export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
   const t = translations[lang];
+  const homeFaq = homeFaqByLanguage[lang];
   const featureCards = [
     { ...FEATURE_CARDS[0], titleKey: lang === 'ar' ? 'رابط موقع إلكتروني' : lang === 'fr' ? 'Lien de site web' : lang === 'es' ? 'Enlace de sitio web' : 'Website URL', descKey: lang === 'ar' ? 'وجّه الزوار مباشرةً إلى أي صفحة أو متجر أو رابط باستخدام رموز موثوقة.' : lang === 'fr' ? 'Dirigez les visiteurs vers une page, une boutique ou un lien en un scan.' : lang === 'es' ? 'Dirige a los visitantes a cualquier página, tienda o enlace con un solo escaneo.' : 'Link directly to any webpage, storefront, or linktree with reliable QR codes.' },
     { ...FEATURE_CARDS[1], titleKey: lang === 'ar' ? 'شبكة Wi-Fi' : 'Wi-Fi', descKey: lang === 'ar' ? 'يمكن للضيوف الاتصال بالشبكة فوراً دون كتابة كلمات مرور طويلة.' : lang === 'fr' ? 'Les invités se connectent sans saisir de longs mots de passe.' : lang === 'es' ? 'Los invitados se conectan sin escribir contraseñas largas.' : 'Guests scan to connect instantly without typing long complex passwords.' },
@@ -417,6 +419,96 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Static and dynamic QR codes, explained honestly */}
+      <section className="py-16 bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              {lang === 'ar' ? 'اختيار نوع الرمز' : lang === 'fr' ? 'Comprendre les formats' : lang === 'es' ? 'Entender los formatos' : 'Choose the right QR type'}
+            </span>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              {lang === 'ar' ? 'ما الفرق بين رموز QR الثابتة والديناميكية؟' : lang === 'fr' ? 'Quelle différence entre un QR code statique et dynamique ?' : lang === 'es' ? '¿Qué diferencia hay entre un QR estático y uno dinámico?' : 'Static vs. dynamic QR codes'}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {lang === 'ar' ? 'يعتمد الاختيار على ما إذا كنت تحتاج إلى تغيير الوجهة بعد الطباعة أو قياس عمليات المسح من خلال خدمة تحويل.' : lang === 'fr' ? 'Le choix dépend de votre besoin de modifier la destination après impression ou de mesurer les scans via un service de redirection.' : lang === 'es' ? 'La elección depende de si necesitas cambiar el destino después de imprimir o medir los escaneos mediante un servicio de redirección.' : 'The main difference is whether the destination can be changed after printing and whether scan activity is measured through a redirect service.'}
+            </p>
+          </div>
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <article className="rounded-2xl border border-indigo-200 bg-white p-6">
+              <h3 className="text-lg font-bold text-slate-900">
+                {lang === 'ar' ? 'رمز QR ثابت' : lang === 'fr' ? 'QR code statique' : lang === 'es' ? 'Código QR estático' : 'Static QR code'}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {lang === 'ar' ? 'يحتوي الرمز على الرابط أو البيانات نفسها. لا يحتاج إلى خدمة تحويل، ولا يتوقف بسبب انتهاء اشتراك في منصة QR. لكن لا يمكنك تغيير المحتوى داخل الرمز بعد طباعته؛ إذا تغير الرابط أو كلمة المرور، أنشئ رمزاً جديداً.' : lang === 'fr' ? 'Le code contient directement le lien ou les données. Il ne dépend pas d’un service de redirection ni d’un abonnement QR. En revanche, son contenu ne peut pas être modifié après impression : si le lien ou le mot de passe change, créez un nouveau code.' : lang === 'es' ? 'El código contiene directamente el enlace o los datos. No depende de un servicio de redirección ni de una suscripción QR. Sin embargo, no puedes cambiar su contenido después de imprimirlo; si cambia el enlace o la contraseña, crea un código nuevo.' : 'The code contains the link or information itself. It does not rely on a redirect service or a QR subscription. Its encoded content cannot be edited after printing, so create a replacement if the link or password changes.'}
+              </p>
+              <p className="mt-3 text-xs font-semibold text-indigo-700">
+                {lang === 'ar' ? 'هذا هو النوع الذي تنشئه أدوات QR GENIUS.' : lang === 'fr' ? 'C’est le format créé par les outils QR GENIUS.' : lang === 'es' ? 'Este es el formato que crean las herramientas de QR GENIUS.' : 'This is the type QR GENIUS tools create.'}
+              </p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="text-lg font-bold text-slate-900">
+                {lang === 'ar' ? 'رمز QR ديناميكي' : lang === 'fr' ? 'QR code dynamique' : lang === 'es' ? 'Código QR dinámico' : 'Dynamic QR code'}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {lang === 'ar' ? 'يستخدم عادةً رابطاً قصيراً تديره منصة وسيطة. يمكن للمالك تغيير الوجهة لاحقاً أو الاطلاع على إحصاءات المسح، لكن استمرار الخدمة يعتمد على مزود التحويل وشروطه.' : lang === 'fr' ? 'Il utilise généralement un lien court géré par une plateforme intermédiaire. Le propriétaire peut modifier la destination ou consulter des statistiques de scans, mais le fonctionnement dépend du fournisseur et de ses conditions.' : lang === 'es' ? 'Suele utilizar un enlace corto gestionado por una plataforma intermediaria. El propietario puede cambiar el destino o consultar estadísticas de escaneos, pero su funcionamiento depende del proveedor y de sus condiciones.' : 'It usually uses a short link managed by a third-party platform. The owner may be able to change the destination or view scan statistics, but continued operation depends on that provider and its terms.'}
+              </p>
+              <p className="mt-3 text-xs font-semibold text-slate-600">
+                {lang === 'ar' ? 'الرموز الديناميكية غير متاحة حالياً في QR GENIUS.' : lang === 'fr' ? 'Les codes dynamiques ne sont pas proposés actuellement par QR GENIUS.' : lang === 'es' ? 'QR GENIUS no ofrece códigos dinámicos por ahora.' : 'Dynamic QR codes are not currently offered by QR GENIUS.'}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Real-world use cases with direct paths to the relevant tool */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            {lang === 'ar' ? 'أين يمكن استخدام رموز QR؟' : lang === 'fr' ? 'Où utiliser les QR codes ?' : lang === 'es' ? '¿Dónde puedes usar códigos QR?' : 'Where QR codes are useful'}
+          </h2>
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {([
+              { title: lang === 'ar' ? 'قوائم المطاعم' : lang === 'fr' ? 'Menus de restaurant' : lang === 'es' ? 'Menús de restaurantes' : 'Restaurant menus', body: lang === 'ar' ? 'وجّه الزبائن إلى قائمة رقمية محدثة بدلاً من طباعة صفحات كثيرة.' : lang === 'fr' ? 'Dirigez les clients vers un menu numérique plutôt que d’imprimer de nombreuses pages.' : lang === 'es' ? 'Dirige a los clientes a un menú digital en lugar de imprimir muchas páginas.' : 'Send diners to a mobile menu instead of printing multiple menu pages.', path: '/tools/url', page: 'url' as PageId },
+              { title: lang === 'ar' ? 'شبكات ضيوف الفنادق' : lang === 'fr' ? 'Wi-Fi des hôtels' : lang === 'es' ? 'Wi-Fi para huéspedes' : 'Hotel guest Wi-Fi', body: lang === 'ar' ? 'سهّل اتصال النزلاء بشبكة ضيوف منفصلة دون كتابة كلمة المرور.' : lang === 'fr' ? 'Aidez les clients à rejoindre un réseau invité sans saisir le mot de passe.' : lang === 'es' ? 'Facilita que los huéspedes se conecten a una red separada sin escribir la contraseña.' : 'Help guests join a separate network without typing the password.', path: '/tools/wifi', page: 'wifi' as PageId },
+              { title: lang === 'ar' ? 'بطاقات العمل' : lang === 'fr' ? 'Cartes de visite' : lang === 'es' ? 'Tarjetas de visita' : 'Business cards', body: lang === 'ar' ? 'اجمع الاسم والهاتف والبريد الإلكتروني في بطاقة اتصال يمكن حفظها.' : lang === 'fr' ? 'Réunissez nom, téléphone et e-mail dans une fiche contact à enregistrer.' : lang === 'es' ? 'Reúne nombre, teléfono y correo en una ficha de contacto que se puede guardar.' : 'Let people save your name, phone and email as a contact.', path: '/tools/business-vcard', page: 'business' as PageId },
+              { title: lang === 'ar' ? 'دعم العملاء' : lang === 'fr' ? 'Service client' : lang === 'es' ? 'Atención al cliente' : 'Customer support', body: lang === 'ar' ? 'افتح محادثة واتساب مع رقم عملك ورسالة بداية اختيارية.' : lang === 'fr' ? 'Ouvrez une discussion WhatsApp avec votre numéro professionnel et un message facultatif.' : lang === 'es' ? 'Abre un chat de WhatsApp con tu número de empresa y un mensaje opcional.' : 'Open a WhatsApp chat with your business number and an optional starter message.', path: '/tools/whatsapp', page: 'whatsapp' as PageId },
+              { title: lang === 'ar' ? 'الفعاليات والملصقات' : lang === 'fr' ? 'Événements et affiches' : lang === 'es' ? 'Eventos y carteles' : 'Events and posters', body: lang === 'ar' ? 'شارك برنامج الفعالية أو التسجيل أو خريطة المكان عبر رابط واحد.' : lang === 'fr' ? 'Partagez le programme, l’inscription ou le plan d’un événement avec un seul lien.' : lang === 'es' ? 'Comparte el programa, el registro o el mapa de un evento con un solo enlace.' : 'Share an event schedule, registration page or venue map with one link.', path: '/tools/url', page: 'url' as PageId },
+              { title: lang === 'ar' ? 'طلبات غرف الإقامة' : lang === 'fr' ? 'Demandes en chambre' : lang === 'es' ? 'Solicitudes desde la habitación' : 'Room service requests', body: lang === 'ar' ? 'أنشئ بطاقات غرف متعددة اللغات لفتح طلب جاهز عبر واتساب.' : lang === 'fr' ? 'Créez des cartes multilingues pour envoyer une demande préremplie sur WhatsApp.' : lang === 'es' ? 'Crea tarjetas multilingües para abrir solicitudes preparadas en WhatsApp.' : 'Create multilingual room cards that open a prepared WhatsApp request.', path: '/tools/guest-connect', page: null }
+            ] as Array<{ title: string; body: string; path: string; page: PageId | null }>).map((item) => {
+              const href = `${lang === 'en' ? '' : `/${lang}`}${item.path}`;
+              return <article key={item.title} className="rounded-2xl border border-slate-200 p-5">
+                <h3 className="font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+                <a href={href} onClick={item.page ? (event) => { event.preventDefault(); onNavigate(item.page!); } : undefined} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700 underline underline-offset-2">
+                  {lang === 'ar' ? 'افتح الأداة' : lang === 'fr' ? 'Ouvrir l’outil' : lang === 'es' ? 'Abrir herramienta' : 'Open tool'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </article>;
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Homepage FAQs: concise answers that match the actual product */}
+      <section className="py-16 bg-slate-50 border-y border-slate-200" aria-labelledby="home-faq-heading">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 id="home-faq-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            {lang === 'ar' ? 'أسئلة شائعة حول QR GENIUS' : lang === 'fr' ? 'Questions fréquentes sur QR GENIUS' : lang === 'es' ? 'Preguntas frecuentes sobre QR GENIUS' : 'QR GENIUS FAQs'}
+          </h2>
+          <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+            {homeFaq.map((item) => <details key={item.question} className="py-4">
+              <summary className="cursor-pointer font-semibold text-slate-900">{item.question}</summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.answer}</p>
+            </details>)}
+          </div>
+          <p className="mt-5 text-sm text-slate-600">
+            {lang === 'ar' ? 'للمزيد من الإجابات، راجع' : lang === 'fr' ? 'Pour plus de réponses, consultez' : lang === 'es' ? 'Para más respuestas, consulta' : 'For more answers, visit our'}
+            {' '}<a href={lang === 'en' ? '/faq' : `/${lang}/faq`} onClick={(event) => { event.preventDefault(); onNavigate('faq'); }} className="font-semibold text-indigo-700 underline underline-offset-2">
+              {lang === 'ar' ? 'صفحة الأسئلة الشائعة' : lang === 'fr' ? 'la FAQ complète' : lang === 'es' ? 'las preguntas frecuentes' : 'full FAQ page'}
+            </a>.
+          </p>
         </div>
       </section>
 
