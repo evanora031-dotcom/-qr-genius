@@ -93,6 +93,13 @@ test('related QR pages link to QR, image and PDF tools with localized paths', ()
       const homeHref = lang === 'en' ? '/' : `/${lang}/`;
       assert.ok(html.includes(`href="${homeHref}"`), `Missing breadcrumb home link for ${lang}/${tool}`);
       assert.match(html, /aria-current="page"/, `Missing current-page breadcrumb for ${lang}/${tool}`);
+      const staticHtml = read(lang === 'en' ? `../dist${toolPaths[tool]}.html` : `../dist/${lang}${toolPaths[tool]}.html`);
+      assert.ok(staticHtml.includes(`href="${homeHref}"`), `Missing pre-hydration breadcrumb for ${lang}/${tool}`);
+      assert.match(staticHtml, /aria-current="page"/, `Missing pre-hydration current-page breadcrumb for ${lang}/${tool}`);
+      for (const path of [...Object.values(toolPaths).filter(path => path !== toolPaths[tool]), ...utilityPaths]) {
+        const href = lang === 'en' ? path : `/${lang}${path}`;
+        assert.ok(staticHtml.includes(`href="${href}"`), `Missing pre-hydration tool link from ${lang}/${tool} to ${href}`);
+      }
     }
   }
 });
