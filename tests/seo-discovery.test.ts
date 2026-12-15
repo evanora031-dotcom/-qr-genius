@@ -71,8 +71,11 @@ test('QR Studio guide links to four specialized tools in all supported languages
 
 import { ToolLandingPage } from '../src/pages/ToolLandingPage';
 
-test('related tool pages expose crawlable localized links to the other three tools', () => {
-  const toolPaths = { url: '/tools/url', wifi: '/tools/wifi', whatsapp: '/tools/whatsapp', business: '/tools/business-vcard' } as const;
+test('related QR pages link to QR, image and PDF tools with localized paths', () => {
+  const toolPaths = {
+    url: '/tools/url', wifi: '/tools/wifi', whatsapp: '/tools/whatsapp', business: '/tools/business-vcard'
+  } as const;
+  const utilityPaths = ['/tools/image-resizer', '/tools/image-compressor', '/tools/images-to-pdf', '/tools/merge-pdf'];
   for (const lang of languages) {
     for (const tool of Object.keys(toolPaths) as Array<keyof typeof toolPaths>) {
       const html = renderToStaticMarkup(React.createElement(ToolLandingPage, {
@@ -82,6 +85,20 @@ test('related tool pages expose crawlable localized links to the other three too
         if (other === tool) continue;
         const href = lang === 'en' ? path : `/${lang}${path}`;
         assert.ok(html.includes(`href="${href}"`), `Missing related link from ${lang}/${tool} to ${href}`);
+      }
+      for (const path of utilityPaths) {
+        const href = lang === 'en' ? path : `/${lang}${path}`;
+        assert.ok(html.includes(`href="${href}"`), `Missing utility link from ${lang}/${tool} to ${href}`);
+      }
+      const homeHref = lang === 'en' ? '/' : `/${lang}/`;
+      assert.ok(html.includes(`href="${homeHref}"`), `Missing breadcrumb home link for ${lang}/${tool}`);
+      assert.match(html, /aria-current="page"/, `Missing current-page breadcrumb for ${lang}/${tool}`);
+      const staticHtml = read(lang === 'en' ? `../dist${toolPaths[tool]}.html` : `../dist/${lang}${toolPaths[tool]}.html`);
+      assert.ok(staticHtml.includes(`href="${homeHref}"`), `Missing pre-hydration breadcrumb for ${lang}/${tool}`);
+      assert.match(staticHtml, /aria-current="page"/, `Missing pre-hydration current-page breadcrumb for ${lang}/${tool}`);
+      for (const path of [...Object.values(toolPaths).filter(path => path !== toolPaths[tool]), ...utilityPaths]) {
+        const href = lang === 'en' ? path : `/${lang}${path}`;
+        assert.ok(staticHtml.includes(`href="${href}"`), `Missing pre-hydration tool link from ${lang}/${tool} to ${href}`);
       }
     }
   }
@@ -248,5 +265,26 @@ test('every non-home localized page includes a canonical BreadcrumbList in built
       assert.equal(breadcrumb.itemListElement[0].item, url('/', lang));
       assert.equal(breadcrumb.itemListElement[1].item, url(canonicalPath, lang));
     }
+  }
+});
+
+
+test('Guest Connect discovery labels match its localized page heading', () => {
+  const footer = read('../src/components/Footer.tsx');
+  const labels = {
+    en: 'Hotel room QR cards for WhatsApp guest requests',
+    ar: 'بطاقات QR لطلبات نزلاء الفنادق عبر واتساب',
+    fr: 'Cartes QR de chambre pour les demandes sur WhatsApp',
+    es: 'Tarjetas QR de habitación para solicitudes por WhatsApp'
+  };
+  for (const lang of languages) {
+    const route = lang === 'en' ? '/tools/guest-connect' : `/${lang}/tools/guest-connect`;
+    const file = lang === 'en' ? '../dist/tools/guest-connect.html' : `../dist/${lang}/tools/guest-connect.html`;
+    const guestHtml = read(file);
+    const homeFile = lang === 'en' ? '../dist/index.html' : `../dist/${lang}/index.html`;
+    const homeHtml = read(homeFile);
+    assert.ok(guestHtml.includes('<h1>' + labels[lang] + '</h1>'), `Missing localized Guest Connect heading: ${lang}`);
+    assert.ok(homeHtml.includes('href="' + route + '">' + labels[lang] + '</a>'), `Missing matching Guest Connect discovery link: ${lang}`);
+    assert.ok(footer.includes(labels[lang]), `Missing matching Guest Connect footer label: ${lang}`);
   }
 });

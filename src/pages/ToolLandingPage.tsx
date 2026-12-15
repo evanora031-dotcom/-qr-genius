@@ -163,6 +163,15 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
   return (
     <div className="py-4 sm:py-8 lg:py-12 bg-white overflow-x-hidden w-full box-border">
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 lg:space-y-16 w-full box-border">
+        {/* Visible, crawlable breadcrumb for the current tool page */}
+        <nav aria-label={lang === 'ar' ? 'مسار التنقل' : lang === 'fr' ? 'Fil d’Ariane' : lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} className="text-xs text-slate-500">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><a href={lang === 'en' ? '/' : `/${lang}/`} onClick={(event) => { event.preventDefault(); onNavigate('home'); }} className="hover:text-indigo-700 underline underline-offset-2">{translations[lang].nav.home}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-semibold text-slate-700">{toolData.title}</li>
+          </ol>
+        </nav>
+
         {/* Header / Hero */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 max-w-4xl text-left rtl:text-right w-full box-border">
           <div>
@@ -454,23 +463,31 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
           </div>
         </div>
 
-        {/* Crawlable, localized links to related QR tools */}
-        <nav aria-label={lang === 'ar' ? 'أدوات QR ذات صلة' : lang === 'fr' ? 'Outils QR associés' : lang === 'es' ? 'Herramientas QR relacionadas' : 'Related QR code tools'} className="pt-8 border-t border-slate-200">
+        {/* Crawlable links across QR, image and PDF tools */}
+        <nav aria-label={lang === 'ar' ? 'أدوات QR والصور وPDF' : lang === 'fr' ? 'Outils QR, image et PDF' : lang === 'es' ? 'Herramientas QR, imagen y PDF' : 'QR, image and PDF tools'} className="pt-8 border-t border-slate-200">
           <h2 className="text-xl font-bold text-slate-900 mb-4">
-            {lang === 'ar' ? 'جرّب أدوات QR أخرى' : lang === 'fr' ? 'Découvrez d’autres outils QR' : lang === 'es' ? 'Prueba otras herramientas QR' : 'Explore more free QR code tools'}
+            {lang === 'ar' ? 'استكشف أدوات QR والصور وPDF' : lang === 'fr' ? 'Découvrez les outils QR, image et PDF' : lang === 'es' ? 'Explora herramientas QR, de imagen y PDF' : 'Explore our QR, image and PDF tools'}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {(['url', 'wifi', 'whatsapp', 'business'] as const).filter((related) => related !== tool).map((related) => {
-              const relatedPage: PageId = related === 'business' ? 'business' : related;
-              const path = related === 'business' ? '/tools/business-vcard' : `/tools/${related}`;
-              const href = `${lang === 'en' ? '' : `/${lang}`}${path}`;
-              const label = toolsByLanguage[lang][related].title;
-              return (
-                <a key={related} href={href} onClick={(event) => { event.preventDefault(); onNavigate(relatedPage); }} className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
-                  {label} <ArrowRight className="inline-block w-4 h-4 ms-1" aria-hidden="true" />
-                </a>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {([
+              { page: 'url' as PageId, path: '/tools/url', label: toolsByLanguage[lang].url.title, group: 'qr' },
+              { page: 'wifi' as PageId, path: '/tools/wifi', label: toolsByLanguage[lang].wifi.title, group: 'qr' },
+              { page: 'whatsapp' as PageId, path: '/tools/whatsapp', label: toolsByLanguage[lang].whatsapp.title, group: 'qr' },
+              { page: 'business' as PageId, path: '/tools/business-vcard', label: toolsByLanguage[lang].business.title, group: 'qr' },
+              { page: 'image-resizer' as PageId, path: '/tools/image-resizer', label: lang === 'ar' ? 'تغيير حجم الصور' : lang === 'fr' ? 'Redimensionner une image' : lang === 'es' ? 'Cambiar tamaño de imagen' : 'Image Resizer', group: 'file' },
+              { page: 'image-compressor' as PageId, path: '/tools/image-compressor', label: lang === 'ar' ? 'ضغط الصور' : lang === 'fr' ? 'Compresser une image' : lang === 'es' ? 'Comprimir imagen' : 'Image Compressor', group: 'file' },
+              { page: 'images-to-pdf' as PageId, path: '/tools/images-to-pdf', label: lang === 'ar' ? 'تحويل الصور إلى PDF' : lang === 'fr' ? 'Convertir des images en PDF' : lang === 'es' ? 'Convertir imágenes a PDF' : 'Images to PDF', group: 'file' },
+              { page: 'pdf-merge' as PageId, path: '/tools/merge-pdf', label: lang === 'ar' ? 'دمج ملفات PDF' : lang === 'fr' ? 'Fusionner des PDF' : lang === 'es' ? 'Unir archivos PDF' : 'Merge PDF', group: 'file' }
+            ] as Array<{ page: PageId; path: string; label: string; group: 'qr' | 'file' }>)
+              .filter((item) => item.group !== 'qr' || item.page !== tool && !(tool === 'business' && item.page === 'business'))
+              .map((item) => {
+                const href = `${lang === 'en' ? '' : `/${lang}`}${item.path}`;
+                return (
+                  <a key={item.page} href={href} onClick={(event) => { event.preventDefault(); onNavigate(item.page); }} className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+                    {item.label} <ArrowRight className="inline-block w-4 h-4 ms-1" aria-hidden="true" />
+                  </a>
+                );
+              })}
           </div>
         </nav>
 
