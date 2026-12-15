@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 const root='dist/';
 const routes=[
-['index.html',['SoftwareApplication']],
+['index.html',['SoftwareApplication','FAQPage']],
 ...['', 'fr/', 'es/', 'ar/'].map(prefix => [prefix+'faq.html',['BreadcrumbList','FAQPage']]),
 ['tools/wifi.html',['BreadcrumbList','FAQPage']],
 ['tools/whatsapp.html',['BreadcrumbList','FAQPage']],
