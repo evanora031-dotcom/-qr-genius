@@ -22,7 +22,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ lang }) => {
             {text('Terms of Service', 'شروط الاستخدام', 'Conditions de service', 'Términos del servicio')}
           </h1>
           <p className="text-xs text-slate-500">
-            {text('Last Updated: November 1, 2026', 'آخر تحديث: 1 نوفمبر 2026', 'Dernière mise à jour : 1 novembre 2026', 'Última actualización: 1 de noviembre de 2026')}
+            {text('Last Updated: December 15, 2026', 'آخر تحديث: 15 ديسمبر 2026', 'Dernière mise à jour : 15 décembre 2026', 'Última actualización: 15 de diciembre de 2026')}
           </p>
         </div>
 
@@ -99,6 +99,34 @@ export const TermsPage: React.FC<TermsPageProps> = ({ lang }) => {
                 'تُنشأ رموز QR محلياً «كما هي». وعلى الرغم من استخدام QR GENIUS لخوارزميات تصحيح الأخطاء القياسية ISO/IEC، ننصح باختبار الرموز باستخدام أكثر من كاميرا هاتف قبل البدء بالطباعة بكميات كبيرة.',
                 'Les codes QR sont générés localement et fournis « en l’état ». Bien que QR GENIUS utilise des algorithmes standard de correction d’erreurs ISO/IEC, nous recommandons de tester les codes avec plusieurs appareils photo de téléphone avant toute impression en grande quantité.',
                 'Los códigos QR se generan localmente y se proporcionan «tal cual». Aunque QR GENIUS utiliza algoritmos estándar de corrección de errores ISO/IEC, recomendamos probar los códigos con más de una cámara de teléfono antes de imprimir grandes cantidades.'
+              )}
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-slate-900">
+              {text('5. Limitation of Liability', '5. حدود المسؤولية', '5. Limitation de responsabilité', '5. Limitación de responsabilidad')}
+            </h2>
+            <p>
+              {text(
+                'To the maximum extent permitted by applicable law, QR GENIUS and the people maintaining the project are not responsible for indirect, incidental, special or consequential losses arising from the use of, or inability to use, the website or generated files. This includes loss caused by an incorrect destination, outdated contact details, a failed scan, a third-party service or a printing error. You are responsible for checking the destination and testing each QR code and exported file before distributing or relying on it. Nothing in these terms excludes or limits liability that cannot lawfully be excluded or limited.',
+                'إلى أقصى حد يسمح به القانون المعمول به، لا يتحمل QR GENIUS والقائمون على صيانة المشروع مسؤولية الخسائر غير المباشرة أو العرضية أو الخاصة أو التبعية الناتجة عن استخدام الموقع أو تعذر استخدامه أو الملفات المنشأة. ويشمل ذلك الخسائر الناتجة عن وجهة غير صحيحة أو بيانات اتصال قديمة أو فشل المسح أو خدمة خارجية أو خطأ في الطباعة. تقع على عاتقك مسؤولية التحقق من الوجهة واختبار كل رمز QR وملف مُصدّر قبل توزيعه أو الاعتماد عليه. ولا تستبعد هذه الشروط أي مسؤولية لا يجوز قانوناً استبعادها أو الحد منها.',
+                'Dans la mesure maximale autorisée par la loi applicable, QR GENIUS et les personnes qui assurent la maintenance du projet ne sont pas responsables des pertes indirectes, accessoires, spéciales ou consécutives liées à l’utilisation du site, à son indisponibilité ou aux fichiers générés. Cela inclut les pertes dues à une mauvaise destination, des coordonnées obsolètes, un scan qui échoue, un service tiers ou une erreur d’impression. Il vous appartient de vérifier la destination et de tester chaque QR code et fichier exporté avant de le distribuer ou de vous y fier. Aucune disposition ne limite une responsabilité qui ne peut légalement être exclue ou limitée.',
+                'En la medida máxima permitida por la legislación aplicable, QR GENIUS y las personas que mantienen el proyecto no son responsables de pérdidas indirectas, incidentales, especiales o consecuentes derivadas del uso o la imposibilidad de utilizar el sitio o los archivos generados. Esto incluye pérdidas causadas por un destino incorrecto, datos de contacto desactualizados, un escaneo fallido, un servicio de terceros o un error de impresión. Es tu responsabilidad comprobar el destino y probar cada código QR y archivo exportado antes de distribuirlo o confiar en él. Nada de estos términos excluye ni limita una responsabilidad que no pueda excluirse o limitarse legalmente.'
+              )}
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-slate-900">
+              {text('6. Service Availability and Third-Party Destinations', '6. توفر الخدمة والوجهات الخارجية', '6. Disponibilité du service et destinations tierces', '6. Disponibilidad del servicio y destinos de terceros')}
+            </h2>
+            <p>
+              {text(
+                'We may update, suspend or discontinue parts of the website to maintain security, reliability or functionality. A QR code can only open its encoded destination if that destination remains available and the scanning device supports the relevant format. QR GENIUS does not control third-party websites, messaging applications, networks or printers.',
+                'قد نحدّث أجزاء من الموقع أو نعلّقها أو نوقفها للمحافظة على الأمان والموثوقية والوظائف. لا يمكن لرمز QR فتح وجهته إلا إذا ظلت الوجهة متاحة وكان جهاز المسح يدعم التنسيق المطلوب. لا يتحكم QR GENIUS في مواقع الجهات الخارجية أو تطبيقات المراسلة أو الشبكات أو الطابعات.',
+                'Nous pouvons mettre à jour, suspendre ou arrêter certaines parties du site afin de préserver la sécurité, la fiabilité ou le fonctionnement. Un QR code ne peut ouvrir sa destination que si celle-ci reste disponible et si l’appareil de lecture prend en charge le format concerné. QR GENIUS ne contrôle pas les sites tiers, les applications de messagerie, les réseaux ni les imprimantes.',
+                'Podemos actualizar, suspender o dejar de ofrecer partes del sitio para mantener la seguridad, fiabilidad o funcionalidad. Un código QR solo puede abrir su destino si este sigue disponible y el dispositivo de escaneo admite el formato correspondiente. QR GENIUS no controla sitios de terceros, aplicaciones de mensajería, redes ni impresoras.'
               )}
             </p>
           </section>
