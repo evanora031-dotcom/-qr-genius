@@ -1,4 +1,5 @@
 import { ResizeGuide } from '../components/ResizeGuide';
+import { ImagePdfFAQs } from '../components/ImagePdfFAQs';
 import React, { useEffect, useState } from 'react';
 import type { Language } from '../types';
 import { resizeImage, type ResizeFormat } from '../utils/imageResize';
@@ -77,5 +78,6 @@ export function ImageResizer({ lang = 'en' }: { lang?: Language }) {
       {result && <a href={result.url} download={result.filename} className="block font-semibold text-indigo-700 underline">{t.download}</a>}
     </form>
     <ResizeGuide lang={lang} />
+    <ImagePdfFAQs page='image-resizer' lang={lang} />
   </section>;
 }
