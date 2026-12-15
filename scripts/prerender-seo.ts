@@ -160,7 +160,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     const href = localizedPath(toolMeta.canonicalPath, locale);
     return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(toolMeta.h1) + '</a></li>';
   }).join('');
-  const guestCardLabels = { en: 'Guest request cards', ar: 'بطاقات طلبات النزلاء', fr: 'Cartes de demandes des clients', es: 'Tarjetas para huéspedes' };
+  const guestCardLabels = { en: 'Hotel room QR cards', ar: 'بطاقات QR لطلبات نزلاء الفنادق', fr: 'Cartes QR pour demandes des clients d’hôtel', es: 'Tarjetas QR para solicitudes de huéspedes' };
   const guestCardLink = page === 'home' || page === 'wifi'
     ? '<li><a href="' + localizedPath('/tools/guest-connect', locale) + '">' + escapeHtml(guestCardLabels[locale]) + '</a></li>'
     : '';
@@ -276,13 +276,23 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     ? '<section><h2>' + escapeHtml(resourceLabels[locale].faq) + '</h2>' +
       questions.map(({ question, answer }) => '<h3>' + escapeHtml(question) + '</h3><p>' + escapeHtml(answer) + '</p>').join('') + '</section>'
     : '';
+  const breadcrumbHtml = page === 'home' ? '' :
+    '<nav aria-label="' + escapeHtml(locale === 'ar' ? 'مسار التنقل' : locale === 'fr' ? 'Fil d’Ariane' : locale === 'es' ? 'Ruta de navegación' : 'Breadcrumb') + '">' +
+    '<ol><li><a href="' + escapeHtml(localizedPath('/', locale)) + '">' + escapeHtml(locale === 'ar' ? 'الرئيسية' : locale === 'fr' ? 'Accueil' : locale === 'es' ? 'Inicio' : 'Home') + '</a></li>' +
+    '<li aria-hidden="true"> / </li><li aria-current="page">' + escapeHtml(meta.h1) + '</li></ol></nav>';
+  const allToolsHeading = {
+    en: 'Explore QR, image and PDF tools',
+    ar: 'استكشف أدوات QR والصور وPDF',
+    fr: 'Découvrir les outils QR, image et PDF',
+    es: 'Explorar herramientas QR, de imagen y PDF'
+  }[locale];
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
+    breadcrumbHtml +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
     '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
     (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
-    '<nav aria-label="' + escapeHtml(labels[locale]) + '">' +
-    '<h2>' + escapeHtml(labels[locale]) + '</h2><ul>' + links + guestCardLink + '</ul></nav>' +
-    '<nav aria-label="' + escapeHtml(fileToolHeading) + '"><h2>' + escapeHtml(fileToolHeading) + '</h2><ul>' + fileToolLinks + '</ul></nav>' +
+    '<nav aria-label="' + escapeHtml(allToolsHeading) + '">' +
+    '<h2>' + escapeHtml(allToolsHeading) + '</h2><ul>' + links + fileToolLinks + guestCardLink + '</ul></nav>' +
     '<nav aria-label="' + escapeHtml(resourceLabels[locale].about) + '">' +
     '<h2>' + escapeHtml(locale === 'ar' ? 'معلومات ومساعدة' : locale === 'fr' ? 'Informations et assistance' : locale === 'es' ? 'Información y ayuda' : 'Information and help') + '</h2><ul>' + resourceLinks + '</ul></nav></section>';
 }
