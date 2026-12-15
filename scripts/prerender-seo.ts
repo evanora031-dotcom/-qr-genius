@@ -160,7 +160,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     const href = localizedPath(toolMeta.canonicalPath, locale);
     return '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(toolMeta.h1) + '</a></li>';
   }).join('');
-  const guestCardLabels = { en: 'Hotel room QR cards', ar: 'بطاقات QR لطلبات نزلاء الفنادق', fr: 'Cartes QR pour demandes des clients d’hôtel', es: 'Tarjetas QR para solicitudes de huéspedes' };
+  const guestCardLabels = { en: 'Hotel room QR cards for WhatsApp guest requests', ar: 'بطاقات QR لطلبات نزلاء الفنادق عبر واتساب', fr: 'Cartes QR de chambre pour les demandes sur WhatsApp', es: 'Tarjetas QR de habitación para solicitudes por WhatsApp' };
   const guestCardLink = page === 'home' || page === 'wifi'
     ? '<li><a href="' + localizedPath('/tools/guest-connect', locale) + '">' + escapeHtml(guestCardLabels[locale]) + '</a></li>'
     : '';
