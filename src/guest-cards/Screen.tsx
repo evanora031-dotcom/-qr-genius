@@ -5,6 +5,7 @@ import {guide} from './guide';
 import {chatLink,guestLink,isLang,languages,message,phoneNumber,readCard,roomNumbers,validVenue,type Card,type Lang} from './model';
 
 import { pathFor, updateGuestMetadata } from './metadata';
+import {GuestSEOContent} from './SEOContent';
 const sample:Card={venue:'Riad Example',room:'4',phone:'12025550104',desk:'ar',mask:15,sample:true};
 
 function Language({label,value,onChange}:{label:string;value:Lang;onChange:(value:Lang)=>void}){
@@ -146,6 +147,6 @@ export function Screen({initialLang,hash=''}:{initialLang:Lang;hash?:string}){
       <button className="primary" disabled={busy}>{t.pdf}</button>
     </form><Preview cards={valid&&!tooLong?cards:[{...sample,desk}]} lang={lang}/></div>
     {error&&<p role="alert">{error}</p>}
-    <article><h2>{g.title}</h2><p>{g.about}</p><p>{g.privacy}</p></article></>}
+    <article><h2>{g.title}</h2><p>{g.about}</p><p>{g.privacy}</p></article><GuestSEOContent lang={lang}/></>}
   </div>;
 }
