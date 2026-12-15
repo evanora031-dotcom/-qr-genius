@@ -87,12 +87,6 @@ function setHeadTag(html: string, pattern: RegExp, tag: string): string {
 function renderStaticContent(locale: typeof locales[number], page: typeof pages[number]): string {
   const meta = SEO_METADATA[page][locale];
   const toolPages = ['url', 'wifi', 'whatsapp', 'business'] as const;
-  const labels: Record<typeof locales[number], string> = {
-    en: 'Explore QR code tools',
-    ar: 'استكشف أدوات رموز QR',
-    fr: 'Découvrir les outils QR',
-    es: 'Explorar herramientas QR'
-  };
   const supportingCopy: Partial<Record<typeof pages[number], Record<typeof locales[number], { heading: string; body: string; steps: string[]; tip: string }>>> = {
     home: {
       en: { heading: 'Create a QR code in a few simple steps', body: 'QR GENIUS helps you turn useful information into a scannable code for websites, wireless networks, WhatsApp conversations, and digital contact cards. Choose the type that matches your goal, enter the information, and prepare a code you can share or print.', steps: ['Choose the QR code type that fits your content.', 'Enter the link or details you want the code to contain.', 'Review the result and download it in a suitable format.'], tip: 'Before printing, scan your finished code with a phone to confirm that it opens the right destination.' },
@@ -170,7 +164,6 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     const toolMeta = SEO_METADATA[tool][locale];
     return '<li><a href="' + escapeHtml(localizedPath(toolMeta.canonicalPath, locale)) + '">' + escapeHtml(toolMeta.h1) + '</a></li>';
   }).join('');
-  const fileToolHeading = { en: 'PDF and image tools', ar: 'أدوات PDF والصور', fr: 'Outils PDF et images', es: 'Herramientas PDF e imágenes' }[locale];
   // Provide useful, tool-specific instructions to crawlers before React hydration.
   // Keep claims limited to features implemented by the browser-side tools.
   const fileToolGuides: Record<typeof locales[number], Partial<Record<typeof pages[number], { heading: string; steps: string[] }>>> = {
