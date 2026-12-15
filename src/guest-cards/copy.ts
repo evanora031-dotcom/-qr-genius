@@ -18,7 +18,7 @@ export const copy = {
       "متى يُقدَّم الإفطار؟",
       "يوجد عطل في الغرفة. هل يمكنكم مساعدتي؟"
     ],
-    "title": "بطاقات طلبات النزلاء",
+    "title": "بطاقات QR لطلبات نزلاء الفنادق عبر واتساب",
     "demo": "جرّب كأنك نزيل",
     "phone": "رقم واتساب الاستقبال مع رمز الدولة",
     "rooms": "أرقام الغرف (مثال: 4، 7، 10-12)",
@@ -51,7 +51,7 @@ export const copy = {
       "What time is breakfast?",
       "Something in my room needs attention. Could you help?"
     ],
-    "title": "Guest request cards",
+    "title": "Hotel room QR cards for WhatsApp guest requests",
     "demo": "Try as a guest",
     "phone": "Reception WhatsApp number with country code",
     "rooms": "Room numbers (e.g. 4, 7, 10-12)",
@@ -84,7 +84,7 @@ export const copy = {
       "À quelle heure est servi le petit déjeuner ?",
       "Il y a un problème dans ma chambre. Pourriez-vous m’aider ?"
     ],
-    "title": "Cartes de demandes des clients",
+    "title": "Cartes QR de chambre pour les demandes sur WhatsApp",
     "demo": "Essayer côté client",
     "phone": "Numéro WhatsApp de la réception avec indicatif",
     "rooms": "Numéros de chambre (ex. 4, 7, 10-12)",
@@ -117,7 +117,7 @@ export const copy = {
       "¿A qué hora se sirve el desayuno?",
       "Hay un problema en mi habitación. ¿Podrían ayudarme?"
     ],
-    "title": "Tarjetas de solicitudes para huéspedes",
+    "title": "Tarjetas QR de habitación para solicitudes por WhatsApp",
     "demo": "Probar como huésped",
     "phone": "WhatsApp de recepción con prefijo internacional",
     "rooms": "Habitaciones (p. ej. 4, 7, 10-12)",
