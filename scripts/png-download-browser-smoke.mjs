@@ -13,7 +13,9 @@ try {
       if (!response?.ok()) throw new Error('URL QR tool page did not load');
       const png = page.getByRole('button', { name: /download png|png/i }).first();
       await png.waitFor({ timeout: 20000 });
-      await page.locator('canvas').first().waitFor({ timeout: 20000 });
+      const urlInput = page.getByRole('textbox', { name: /website or page url/i });
+      await urlInput.fill('https://example.com/qr-genius-download-test');
+      await page.locator('canvas.qr-preview-canvas').waitFor({ state: 'visible', timeout: 20000 });
       await png.waitFor({ state: 'visible' });
       await page.waitForFunction(() => {
         const buttons = [...document.querySelectorAll('button')];
