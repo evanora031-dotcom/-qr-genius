@@ -31,12 +31,9 @@ test('URL and Wi-Fi pages contain unique, substantial practical guides in all la
     assert.ok(wifiGuide.length > 1000, lang + ' Wi-Fi guide is too short');
     assert.notEqual(urlGuide, wifiGuide, lang + ' URL and Wi-Fi guides must be unique');
     if (lang === 'en') {
-      for (const [name, html] of [['URL', urlHtml], ['Wi-Fi', wifiHtml]] as const) {
-        const start = html.indexOf('<section class="seo-static-content"');
-        const nav = html.indexOf('<nav aria-label="Explore QR, image and PDF tools">', start);
-        const body = strip(html.slice(start, nav > start ? nav : undefined));
-        const count = wordCount(body);
-        assert.ok(count >= 400 && count <= 700, name + ' page should contain 400–700 words; got ' + count);
+      for (const [name, guide] of [['URL', urlGuide], ['Wi-Fi', wifiGuide]] as const) {
+        const count = wordCount(strip(guide));
+        assert.ok(count >= 400 && count <= 700, name + ' practical guide should contain 400–700 words; got ' + count);
       }
     }
   }
