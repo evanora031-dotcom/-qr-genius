@@ -19,6 +19,7 @@ import { AdPlacement } from '../components/AdPlacement';
 import { BusinessCardScanGuide } from '../components/BusinessCardScanGuide';
 import { UrlExample } from '../components/UrlExample';
 import { ToolPracticalGuide } from '../components/ToolPracticalGuide';
+import { ContactPracticalGuide } from '../components/ContactPracticalGuide';
 import { FormInputs } from '../components/QRStudio/FormInputs';
 import { QRPreviewCard } from '../components/QRStudio/QRPreviewCard';
 import { makeWifiSign, wifiSignLabels } from '../utils/wifiSign';
@@ -450,6 +451,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
         )}
 
         {(tool === 'url' || tool === 'wifi') && <ToolPracticalGuide tool={tool} lang={lang} />}
+        {(tool === 'whatsapp' || tool === 'business') && <ContactPracticalGuide tool={tool} lang={lang} />}
 
         {/* Tool FAQs */}
         <div className="pt-8 border-t border-slate-200">
