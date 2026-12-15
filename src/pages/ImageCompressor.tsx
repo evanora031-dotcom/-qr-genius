@@ -100,6 +100,8 @@ const COPY: Record<Language, Record<'title' | 'intro' | 'choose' | 'privacy' | '
   }
 };
 
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
+
 export function ImageCompressor({ lang = 'en' }: { lang?: Language }) {
   const t = COPY[lang];
   const [file, setFile] = useState<File | null>(null);
