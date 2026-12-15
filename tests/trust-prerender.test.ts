@@ -17,7 +17,7 @@ test('home and trust pages expose their real content before JavaScript loads', (
   const contact = read('../dist/contact.html');
   assert.match(contact, /Contact QR GENIUS/);
   assert.match(contact, /support@getqrgenius\.com/);
-  assert.match(contact, /Cloudflare Turnstile/);
+  assert.match(contact, /Response Time/);
 
   const privacy = read('../dist/privacy.html');
   assert.match(privacy, /Third-Party Services and Advertising/);
@@ -32,7 +32,7 @@ test('home and trust pages expose their real content before JavaScript loads', (
 
   const faq = read('../dist/faq.html');
   assert.match(faq, /Frequently Asked Questions/);
-  assert.match(faq, /What is the difference between a Static and Dynamic QR code\?/);
+  assert.match(faq, /What is the difference between Static and Dynamic QR codes\?/);
 });
 
 test('localized trust pages include localized visible breadcrumbs and substantive content', () => {
