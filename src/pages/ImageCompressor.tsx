@@ -210,15 +210,7 @@ export function ImageCompressor({ lang = 'en' }: { lang?: Language }) {
         <h2 className="text-xl font-bold">{t.privacyTitle}</h2>
         <p>{t.privacyText}</p>
       </div>
-      <section className="mt-10 space-y-4 text-slate-700" aria-label="Image compression FAQs">
-        <h2 className="text-xl font-bold">{lang === 'ar' ? 'أسئلة شائعة عن ضغط الصور' : lang === 'fr' ? 'Questions fréquentes sur la compression' : lang === 'es' ? 'Preguntas frecuentes sobre compresión' : 'Image compression FAQs'}</h2>
-        {COMPRESSOR_FAQ[lang].items.map((item) => (
-          <div key={item.question}>
-            <h3 className="font-semibold text-slate-900">{item.question}</h3>
-            <p className="mt-1 leading-relaxed">{item.answer}</p>
-          </div>
-        ))}
-      </section>
+
     </section>
   );
 }
