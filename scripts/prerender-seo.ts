@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BusinessCardScanGuide } from '../src/components/BusinessCardScanGuide';
 import { UrlExample } from '../src/components/UrlExample';
+import { ToolPracticalGuide } from '../src/components/ToolPracticalGuide';
 import { ResizeGuide } from '../src/components/ResizeGuide';
 import { CompressionTips } from '../src/components/CompressionTips';
 import { mergeGuide } from '../src/content/mergeGuide';
@@ -262,6 +263,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
       compressorFaq[locale].items.map(item => '<h3>' + escapeHtml(item.question) + '</h3><p>' + escapeHtml(item.answer) + '</p>').join('') + '</section>'
     : '';
   const copy = supportingCopy[page]?.[locale];
+  const practicalGuide = page === 'url' || page === 'wifi' ? renderToStaticMarkup(createElement(ToolPracticalGuide, { tool: page, lang: locale })) : '';
   const supportingSection = copy
     ? '<section><h2>' + escapeHtml(copy.heading) + '</h2><p>' + escapeHtml(copy.body) + '</p><h3>' +
       escapeHtml(locale === 'ar' ? 'طريقة الاستخدام' : locale === 'fr' ? 'Comment procéder' : locale === 'es' ? 'Cómo hacerlo' : 'How to use it') +
@@ -309,7 +311,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
     breadcrumbHtml +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
-    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
+    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + practicalGuide + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
     (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
     navigationHtml + '</section>';
 }

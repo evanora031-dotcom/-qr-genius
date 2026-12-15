@@ -18,6 +18,7 @@ import { translations } from '../i18n/translations';
 import { AdPlacement } from '../components/AdPlacement';
 import { BusinessCardScanGuide } from '../components/BusinessCardScanGuide';
 import { UrlExample } from '../components/UrlExample';
+import { ToolPracticalGuide } from '../components/ToolPracticalGuide';
 import { FormInputs } from '../components/QRStudio/FormInputs';
 import { QRPreviewCard } from '../components/QRStudio/QRPreviewCard';
 import { makeWifiSign, wifiSignLabels } from '../utils/wifiSign';
@@ -447,6 +448,8 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
             </p>
           </section>
         )}
+
+        {(tool === 'url' || tool === 'wifi') && <ToolPracticalGuide tool={tool} lang={lang} />}
 
         {/* Tool FAQs */}
         <div className="pt-8 border-t border-slate-200">
