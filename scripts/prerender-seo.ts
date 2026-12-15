@@ -8,6 +8,13 @@ import { mergeGuide } from '../src/content/mergeGuide';
 import { imagePdfNotes } from '../src/content/imagePdfNotes';
 import { toolsByLanguage } from '../src/content/toolLanding';
 import { faqByLanguage } from '../src/content/faq';
+import { homeFaqByLanguage } from '../src/content/homeFaq';
+import { HomePage } from '../src/pages/HomePage';
+import { AboutPage } from '../src/pages/AboutPage';
+import { ContactPage } from '../src/pages/ContactPage';
+import { PrivacyPage } from '../src/pages/PrivacyPage';
+import { TermsPage } from '../src/pages/TermsPage';
+import { FAQPage } from '../src/pages/FAQPage';
 import {buildGuestPages} from "./guest-connect-seo";
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -279,15 +286,32 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     fr: 'Découvrir les outils QR, image et PDF',
     es: 'Explorar herramientas QR, de imagen y PDF'
   }[locale];
+  const toolNavigationHtml = '<nav aria-label="' + escapeHtml(allToolsHeading) + '">' +
+    '<h2>' + escapeHtml(allToolsHeading) + '</h2><ul>' + links + fileToolLinks + guestCardLink + '</ul></nav>';
+  const helpHeading = locale === 'ar' ? 'معلومات ومساعدة' : locale === 'fr' ? 'Informations et assistance' : locale === 'es' ? 'Información y ayuda' : 'Information and help';
+  const resourceNavigationHtml = '<nav aria-label="' + escapeHtml(resourceLabels[locale].about) + '">' +
+    '<h2>' + escapeHtml(helpHeading) + '</h2><ul>' + resourceLinks + '</ul></nav>';
+  const navigationHtml = toolNavigationHtml + resourceNavigationHtml;
+  const noopNavigate = () => {};
+  const pageElement =
+    page === 'home' ? createElement(HomePage, { lang: locale, onNavigate: noopNavigate }) :
+    page === 'about' ? createElement(AboutPage, { lang: locale, onNavigate: noopNavigate }) :
+    page === 'contact' ? createElement(ContactPage, { lang: locale }) :
+    page === 'privacy' ? createElement(PrivacyPage, { lang: locale }) :
+    page === 'terms' ? createElement(TermsPage, { lang: locale }) :
+    page === 'faq' ? createElement(FAQPage, { lang: locale, onNavigate: noopNavigate }) : null;
+  if (pageElement) {
+    // Render trust and discovery pages from their real React components so the
+    // complete, reviewed copy is present in the first HTML response.
+    return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
+      breadcrumbHtml + renderToStaticMarkup(pageElement) + navigationHtml + '</section>';
+  }
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
     breadcrumbHtml +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
     '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + questionsHtml + fileGuideHtml + compressionTips + compressorFaqHtml + guideLink +
     (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
-    '<nav aria-label="' + escapeHtml(allToolsHeading) + '">' +
-    '<h2>' + escapeHtml(allToolsHeading) + '</h2><ul>' + links + fileToolLinks + guestCardLink + '</ul></nav>' +
-    '<nav aria-label="' + escapeHtml(resourceLabels[locale].about) + '">' +
-    '<h2>' + escapeHtml(locale === 'ar' ? 'معلومات ومساعدة' : locale === 'fr' ? 'Informations et assistance' : locale === 'es' ? 'Información y ayuda' : 'Information and help') + '</h2><ul>' + resourceLinks + '</ul></nav></section>';
+    navigationHtml + '</section>';
 }
 
 
@@ -310,7 +334,9 @@ function structuredData(locale: typeof locales[number], page: typeof pages[numbe
     });
   }
   let faq: { question: string; answer: string }[] = [];
-  if (page === 'faq') {
+  if (page === 'home') {
+    faq = homeFaqByLanguage[locale];
+  } else if (page === 'faq') {
     faq = faqByLanguage[locale];
   } else if (locale === 'en' && (page === 'wifi' || page === 'whatsapp' || page === 'business')) {
     faq = toolsByLanguage.en[page].faqs.map(({ q, a }) => ({ question: q, answer: a }));
