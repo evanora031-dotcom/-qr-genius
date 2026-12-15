@@ -1,5 +1,3 @@
-import { copy } from './copy';
-import { guide } from './guide';
 import { guestSEOContent } from './SEOContent';
 import type { Lang } from './model';
 
