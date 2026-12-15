@@ -9,8 +9,8 @@ try {
     const context = await browser.newContext({ viewport, acceptDownloads: true });
     try {
       const page = await context.newPage();
-      const response = await page.goto(new URL('/generator', base).href, { waitUntil: 'domcontentloaded' });
-      if (!response?.ok()) throw new Error('Generator page did not load');
+      const response = await page.goto(new URL('/tools/url', base).href, { waitUntil: 'domcontentloaded' });
+      if (!response?.ok()) throw new Error('URL QR tool page did not load');
       const png = page.getByRole('button', { name: /download png|png/i }).first();
       await png.waitFor({ timeout: 20000 });
       await page.locator('canvas').first().waitFor({ timeout: 20000 });
