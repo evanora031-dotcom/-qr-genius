@@ -7,6 +7,7 @@ const copy = {
     scan: 'Point a second phone’s camera at this sample QR code and tap the contact prompt. Using this phone? Download the sample vCard below and open it in your contacts app.',
     check: 'Look for Alex Example, Example Studio and alex@example.com. Review the fields, then choose Save or Add contact if you want to keep the sample. The button name varies by phone.',
     print: 'Before printing your own cards, scan a proof at its final size and check that your phone and email appear in the correct fields.',
+    article: 'Read the business card QR code guide',
     file: 'Download the sample contact (.vcf)', alt: 'Scannable QR code for the fictional contact Alex Example',
   },
   ar: {
@@ -44,6 +45,7 @@ export function BusinessCardScanGuide({ lang }: { lang: Language }) {
           <a className="text-indigo-700 underline" href="/examples/alex-example.vcf" download>{t.file}</a>
           <p>{t.check}</p>
           <p>{t.print}</p>
+          {lang === 'en' && <p><a className="font-medium text-indigo-700 underline underline-offset-2" href="/en/blog/how-to-make-business-card-qr-code">{t.article}</a></p>}
         </div>
       </div>
     </section>
