@@ -44,6 +44,7 @@ export function BusinessCardScanGuide({ lang }: { lang: Language }) {
           <a className="text-indigo-700 underline" href="/examples/alex-example.vcf" download>{t.file}</a>
           <p>{t.check}</p>
           <p>{t.print}</p>
+          {lang === 'en' && <p><a className="font-medium text-indigo-700 underline underline-offset-2" href="/en/blog/how-to-make-business-card-qr-code">Read the business card QR code guide</a></p>}
         </div>
       </div>
     </section>
