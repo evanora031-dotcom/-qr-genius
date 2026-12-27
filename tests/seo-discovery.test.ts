@@ -262,8 +262,11 @@ test('every non-home localized page includes a canonical BreadcrumbList in built
       const breadcrumb = objects.find(value => value['@type'] === 'BreadcrumbList');
       assert.ok(breadcrumb, 'Missing BreadcrumbList on ' + route);
       assert.equal(breadcrumb.itemListElement.length, 2);
-      assert.equal(breadcrumb.itemListElement[0].item, url('/', lang));
-      assert.equal(breadcrumb.itemListElement[1].item, url(canonicalPath, lang));
+      assert.deepEqual(breadcrumb.itemListElement[0].item, { '@id': url('/', lang), name: 'QR GENIUS' });
+      assert.deepEqual(breadcrumb.itemListElement[1].item, {
+        '@id': url(canonicalPath, lang),
+        name: SEO_METADATA[page][lang].h1
+      });
     }
   }
 });
