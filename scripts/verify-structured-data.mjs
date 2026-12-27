@@ -25,7 +25,7 @@ for(const [path,expected] of routes){
  if(expected.includes('BreadcrumbList')){
   const crumbs=scripts.filter(x=>x['@type']==='BreadcrumbList');
   const items=crumbs[0]?.itemListElement;
-  if(crumbs.length!==1||!Array.isArray(items)||items.length<2||items.at(-1)?.item!==canonical)
+  if(crumbs.length!==1||!Array.isArray(items)||items.length<2||(items.at(-1)?.item?.['@id']??items.at(-1)?.item)!==canonical)
    throw Error(path+' breadcrumb target inconsistent with canonical');
  }
  if(expected.includes('FAQPage')){
