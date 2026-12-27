@@ -305,8 +305,8 @@ function structuredData(locale: typeof locales[number], page: typeof pages[numbe
     objects.push({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'QR GENIUS', item: baseUrl + localizedPath('/', locale) },
-        { '@type': 'ListItem', position: 2, name: SEO_METADATA[page][locale].h1, item: canonicalUrl }
+        { '@type': 'ListItem', position: 1, name: 'QR GENIUS', item: { '@id': baseUrl + localizedPath('/', locale), name: 'QR GENIUS' } },
+        { '@type': 'ListItem', position: 2, name: SEO_METADATA[page][locale].h1, item: { '@id': canonicalUrl, name: SEO_METADATA[page][locale].h1 } }
       ]
     });
   }
