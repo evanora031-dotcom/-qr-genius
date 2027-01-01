@@ -9,7 +9,7 @@ import {
   FileImage,
   Files
 } from 'lucide-react';
-import { Language, PageId } from '../types';
+import { Language, PageId, QRType } from '../types';
 import { AdPlacement } from '../components/AdPlacement';
 import { PricingSection } from '../components/PricingSection';
 import { Category3DIcon } from '../components/icons/Category3DIcon';
