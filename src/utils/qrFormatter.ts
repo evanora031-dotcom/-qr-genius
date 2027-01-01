@@ -31,8 +31,9 @@ export function formatWifi(data: WifiData): string {
 }
 
 export function formatWhatsapp(data: WhatsappData): string {
-  const phone = (data.phoneNumber || '').trim();
-  const code = (data.countryCode || '').trim();
+  const normalize = (value: string) => (value || '').trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
+  const phone = normalize(data.phoneNumber);
+  const code = normalize(data.countryCode);
   if (!/^\+?[\d ().-]+$/.test(phone)) return '';
   const digits = phone.replace(/\D/g, '');
   const international = phone.startsWith('+') || digits.startsWith('00');

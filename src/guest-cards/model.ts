@@ -53,5 +53,5 @@ export function message(card: Card, guest: Lang, request: number) {
 
 export function chatLink(card: Card, guest: Lang, request: number) {
   if (card.sample || !(card.mask & (1 << request))) return null;
-  return formatWhatsapp({countryCode:'',phoneNumber:card.phone,message:message(card,guest,request)});
+  return formatWhatsapp({countryCode:'',phoneNumber:'+' + card.phone,message:message(card,guest,request)});
 }

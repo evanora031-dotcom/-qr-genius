@@ -118,5 +118,6 @@ test('WhatsApp validates prefixes and lengths while respecting national dialing 
   assert.equal(link('+212', '06 12 34 56 78'), 'https://wa.me/212612345678');
   assert.equal(link('', '+212612345678'), 'https://wa.me/212612345678');
   assert.equal(link('1', '00212612345678'), 'https://wa.me/212612345678');
+  assert.equal(link('+٢١٢', '٠٦١٢٣٤٥٦٧٨'), 'https://wa.me/212612345678');
   assert.equal(link('39', '0612345678'), 'https://wa.me/390612345678');
 });
