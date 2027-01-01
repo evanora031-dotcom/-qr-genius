@@ -1,3 +1,4 @@
+import {GuideLink} from '../components/GuideLink';
 import React, {useEffect, useRef, useState} from 'react';
 import type { Language } from '../types';
 import {SEO_METADATA} from '../utils/seo';
@@ -175,5 +176,6 @@ export function MenuCards({lang}:{lang:Language}) {
       <a href={path+'/tools/wifi'}>{SEO_METADATA.wifi[lang].h1}</a>
       <a href={path+'/tools/guest-connect'}>{t.room}</a>
     </nav>
+      <GuideLink lang={lang} tool="menu" />
   </article>;
 }

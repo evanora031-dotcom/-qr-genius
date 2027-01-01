@@ -584,12 +584,21 @@
     <loc>https://getqrgenius.com/en/blog/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/" />
   </url>
   <url>
     <loc>https://getqrgenius.com/blog/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/" />
   </url>
   <url>
@@ -627,5 +636,77 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/how-to-create-whatsapp-qr-code-for-customers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/blog/whatsapp-qr-code-for-customers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/how-to-create-whatsapp-qr-code-for-customers" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/scan-qr-code-from-screenshot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/scan-qr-code-from-screenshot" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/leer-codigo-qr-desde-captura" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/scan-qr-code-from-screenshot" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/leer-codigo-qr-desde-captura</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/scan-qr-code-from-screenshot" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/leer-codigo-qr-desde-captura" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/scan-qr-code-from-screenshot" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/csv-to-qr-codes-with-filenames</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/csv-to-qr-codes-with-filenames" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/crear-codigos-qr-desde-csv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/csv-to-qr-codes-with-filenames" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/crear-codigos-qr-desde-csv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/csv-to-qr-codes-with-filenames" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/crear-codigos-qr-desde-csv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/csv-to-qr-codes-with-filenames" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/print-restaurant-menu-qr-cards</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/print-restaurant-menu-qr-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/imprimir-qr-carta-restaurante" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/print-restaurant-menu-qr-cards" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/imprimir-qr-carta-restaurante</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/print-restaurant-menu-qr-cards" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/imprimir-qr-carta-restaurante" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/print-restaurant-menu-qr-cards" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/vcard-vcf-or-printed-qr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/vcard-vcf-or-printed-qr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/tarjeta-vcard-vcf-o-qr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/vcard-vcf-or-printed-qr" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/tarjeta-vcard-vcf-o-qr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/vcard-vcf-or-printed-qr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/tarjeta-vcard-vcf-o-qr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/vcard-vcf-or-printed-qr" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/whatsapp-qr-code-prefilled-message</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/whatsapp-qr-code-prefilled-message" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/qr-whatsapp-mensaje-predeterminado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/whatsapp-qr-code-prefilled-message" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/qr-whatsapp-mensaje-predeterminado</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/whatsapp-qr-code-prefilled-message" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/qr-whatsapp-mensaje-predeterminado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/whatsapp-qr-code-prefilled-message" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/en/blog/wifi-qr-code-not-connecting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/wifi-qr-code-not-connecting" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/qr-wifi-no-conecta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/wifi-qr-code-not-connecting" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/blog/qr-wifi-no-conecta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/en/blog/wifi-qr-code-not-connecting" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/blog/qr-wifi-no-conecta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/en/blog/wifi-qr-code-not-connecting" />
   </url>
 </urlset>

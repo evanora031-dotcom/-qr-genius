@@ -421,6 +421,13 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       {/* Pro vs Free Comparison Section */}
+      {(lang === 'en' || lang === 'es') && (
+        <aside className="mx-auto max-w-5xl px-5 py-8 text-center">
+          <a href={'/'+lang+'/blog/'} className="font-semibold text-indigo-700 underline underline-offset-4">
+            {lang === 'es' ? 'Guías prácticas para escanear, crear e imprimir códigos QR' : 'Practical guides to scanning, creating and printing QR codes'}
+          </a>
+        </aside>
+      )}
       <PricingSection lang={lang} onSelectFree={() => onNavigate('generator')} />
 
       {/* CTA Bar */}
