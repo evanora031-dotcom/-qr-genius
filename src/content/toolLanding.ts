@@ -5,7 +5,7 @@ const TOOL_CONFIGS = {
     type: 'url' as QRType,
     badge: 'Official Web Tool',
     title: 'Free QR Code for Website Links',
-    subtitle: 'Turn a link into a QR code for your website, online store, portfolio, or menu. Create a static code for free, customize its colors or logo, and download it for print or sharing.',
+    subtitle: 'Paste a website or menu link to create a static QR code. Check the destination before printing. If the URL changes, you will need a new code.',
     benefits: [
       'The QR code contains your website URL directly, without a QR Genius redirect',
       'Add UTM parameters to your URL before generating the code to track visits in your own analytics',
@@ -25,7 +25,7 @@ const TOOL_CONFIGS = {
     type: 'wifi' as QRType,
     badge: 'Connect Without Passwords',
     title: 'Free WiFi QR Code Generator for Guests',
-    subtitle: 'Create a free WiFi QR code for your network name and password. Guests can scan it to join your home, café, office, or rental Wi-Fi network on compatible iPhone and Android devices.',
+    subtitle: 'Create a WiFi QR code for your café, hotel or home. Use a separate guest network, then download a printable sign and test it on a phone that has not joined before.',
     benefits: [
       'Let guests scan a QR code instead of manually typing a Wi-Fi password on supported phones',
       'Encode supported Wi-Fi network security settings, including personal WPA/WPA2, WEP, and open networks',
@@ -48,7 +48,7 @@ const TOOL_CONFIGS = {
     type: 'whatsapp' as QRType,
     badge: 'Direct Click-to-Chat',
     title: 'Free WhatsApp QR Code Generator for Direct Chat',
-    subtitle: 'Create a free WhatsApp QR code for your phone number, with an optional pre-filled message. Let customers scan your code to open a WhatsApp chat from flyers, menus, business cards, or packaging.',
+    subtitle: 'Enter a country code and phone number or paste a full international number starting with +. Add a message such as “Can I book a table for two?” Customers can edit it before sending.',
     benefits: [
       'Share a WhatsApp click-to-chat link through a scannable QR code',
       'Add an optional pre-filled message that visitors can edit before sending',
@@ -71,7 +71,7 @@ const TOOL_CONFIGS = {
     type: 'vcard' as QRType,
     badge: 'Digital Business Card',
     title: 'Free Business Card QR Code Generator (vCard)',
-    subtitle: 'Create a free vCard QR code for a business card, name card, or visiting card. Add your name, company, phone number, email, and website to make a scannable contact card that people can save on compatible phones.',
+    subtitle: 'Make a vCard QR code for your business card. Include only details you want to share publicly. Scan a printed sample and check the saved name, phone and email.',
     benefits: [
       'Add a QR code contact card to a printed name card, visiting card, or digital business card',
       'Stores full contact profiles: Name, Job Title, Company, Phone, Email, Address & Notes',

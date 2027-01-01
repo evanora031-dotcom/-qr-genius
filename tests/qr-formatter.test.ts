@@ -110,3 +110,14 @@ test('vCard escapes commas, semicolons, backslashes and newlines in contact fiel
   assert.ok(result.includes('NOTE:Line one\\nLine two\\nLine three'));
   assert.equal(result.split('\n').filter(line => line.startsWith('NOTE:')).length, 1);
 });
+
+test('WhatsApp validates prefixes and lengths while respecting national dialing rules', () => {
+  const link = (countryCode: string, phoneNumber: string) => formatWhatsapp({ countryCode, phoneNumber, message: '' });
+  for (const phone of ['12', '06 12x345678', '++212612345678', '12345678901234567']) assert.equal(link('212', phone), '');
+  assert.equal(link('999', '612345678'), '');
+  assert.equal(link('+212', '06 12 34 56 78'), 'https://wa.me/212612345678');
+  assert.equal(link('', '+212612345678'), 'https://wa.me/212612345678');
+  assert.equal(link('1', '00212612345678'), 'https://wa.me/212612345678');
+  assert.equal(link('+٢١٢', '٠٦١٢٣٤٥٦٧٨'), 'https://wa.me/212612345678');
+  assert.equal(link('39', '0612345678'), 'https://wa.me/390612345678');
+});
