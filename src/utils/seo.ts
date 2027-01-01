@@ -11,8 +11,8 @@ export interface PageMeta {
 export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   home: {
     en: {
-      title: "Free QR Code Generator Online | QR Genius",
-      description: "Create free QR codes online for links, Wi-Fi, WhatsApp, and more. Customize colors and logos, then download PNG, SVG, or PDF with QR Genius.",
+      title: "QR Genius | Free QR Code Generator and Scanner",
+      description: "Paste a link to create a free QR code and download a PNG. Make codes for Wi-Fi, WhatsApp or contacts, or scan a code from a screenshot.",
       keywords: "free qr code generator online, qr code generator free online, create qr code free, website qr code",
       canonicalPath: "/",
       h1: "Create. Scan. Connect. Free QR Code Generator Online"
@@ -233,8 +233,8 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   about: {
     en: {
-      title: "About QR GENIUS – Our Mission & Client-Side Privacy Architecture",
-      description: "Learn how QR GENIUS creates QR codes in your browser and stores recent-code history locally on your device.",
+      title: "About QR Genius | How Our Free QR Codes Work",
+      description: "Learn how QR Genius creates static QR codes in your browser, what stays on your device and why a printed code needs a working destination link.",
       keywords: "about qr genius, private qr code generator, client side qr, free safe qr codes",
       canonicalPath: "/about",
       h1: "About QR GENIUS & Our Privacy Commitment"
