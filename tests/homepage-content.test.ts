@@ -67,3 +67,18 @@ test('the four quick formats come before scanner and bulk links on every homepag
     }
   }
 });
+
+test('home includes localized color options, a marked example and the full studio', () => {
+  for (const [prefix, label, sample] of [
+    ['', 'QR color', 'Example'], ['/ar', 'لون الرمز', 'مثال'],
+    ['/fr', 'Couleur', 'Exemple'], ['/es', 'Color del QR', 'Ejemplo']
+  ]) {
+    const html = read('../dist' + prefix + '/index.html');
+    const palette = html.split('aria-label="' + label + '"')[1]?.split('type="submit"')[0];
+    assert.ok(palette, label);
+    assert.equal(palette.match(/aria-pressed="true"/g)?.length, 1);
+    assert.equal(palette.match(/aria-pressed="false"/g)?.length, 3);
+    assert.ok(html.includes(sample + ' · <bdi>getqrgenius.com</bdi>'));
+    assert.ok(html.includes('href="' + prefix + '/generator"'));
+  }
+});
