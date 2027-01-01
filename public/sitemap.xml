@@ -65,6 +65,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/generator" />
   </url>
   <url>
+    <loc>https://getqrgenius.com/tools/qr-scanner</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/ar/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getqrgenius.com/fr/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/tools/qr-scanner" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/ar/tools/qr-scanner</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/ar/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getqrgenius.com/fr/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/tools/qr-scanner" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/fr/tools/qr-scanner</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/ar/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getqrgenius.com/fr/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/tools/qr-scanner" />
+  </url>
+  <url>
+    <loc>https://getqrgenius.com/es/tools/qr-scanner</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/ar/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getqrgenius.com/fr/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://getqrgenius.com/es/tools/qr-scanner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getqrgenius.com/tools/qr-scanner" />
+  </url>
+  <url>
     <loc>https://getqrgenius.com/tools/image-resizer</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://getqrgenius.com/tools/image-resizer" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://getqrgenius.com/ar/tools/image-resizer" />

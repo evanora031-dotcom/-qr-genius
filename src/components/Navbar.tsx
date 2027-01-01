@@ -12,7 +12,7 @@ import { Language, PageId } from '../types';
 import { translations } from '../i18n/translations';
 
 const PAGE_PATHS: Partial<Record<PageId, string>> = {
-  home: '/', generator: '/generator', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
+  home: '/', generator: '/generator', scanner: '/tools/qr-scanner', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
   whatsapp: '/tools/whatsapp', business: '/tools/business-vcard', about: '/about',
   contact: '/contact', privacy: '/privacy', terms: '/terms', faq: '/faq'
 };
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Zone 2: Clean single-line desktop navigation links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <nav className="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-600">
             <a href={localizedHref('home', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('home'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
                 currentPage === 'home' ? 'text-indigo-600 font-semibold' : ''
               }`}
@@ -90,6 +90,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               {t.nav.studio}
+            </a>
+          <a href={localizedHref('scanner', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('scanner'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
+                currentPage === 'scanner' ? 'text-indigo-600 font-semibold' : ''
+              }`}
+            >
+              {{ en: 'Scan QR', ar: 'مسح QR', fr: 'Scanner QR', es: 'Leer QR' }[lang]}
             </a>
             <a href={localizedHref('wifi', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('wifi'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
                 currentPage === 'wifi' ? 'text-indigo-600 font-semibold' : ''
@@ -187,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="xl:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -199,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-1.5 animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-1.5 animate-in slide-in-from-top-2 duration-200">
           {/* Mobile Language Switcher Row */}
           <div className="pb-3 mb-2 border-b border-slate-100">
             <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 text-left rtl:text-right">
@@ -236,6 +242,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             {t.nav.studio}
+          </a>
+          <a href={localizedHref('scanner', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('scanner'); }} className={`w-full text-left rtl:text-right px-3 py-3 rounded-xl text-sm font-medium min-h-[44px] flex items-center ${
+              currentPage === 'scanner' ? 'bg-indigo-50 text-indigo-600 font-bold' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {{ en: 'Scan QR', ar: 'مسح QR', fr: 'Scanner QR', es: 'Leer QR' }[lang]}
           </a>
           <a href={localizedHref('pdf-merge', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('pdf-merge'); }} className={`w-full text-left rtl:text-right px-3 py-3 rounded-xl text-sm font-medium min-h-[44px] flex items-center ${
               currentPage === 'pdf-merge' ? 'bg-indigo-50 text-indigo-600 font-bold' : 'text-slate-700 hover:bg-slate-50'

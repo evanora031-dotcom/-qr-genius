@@ -1,3 +1,4 @@
+import { QRScanner } from '../src/pages/QRScanner';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BusinessCardScanGuide } from '../src/components/BusinessCardScanGuide';
@@ -31,6 +32,7 @@ const routeModules: Record<string, string> = {
   'image-resizer': 'ImageResizer',
   'pdf-merge': 'PdfMerge',
   'images-to-pdf': 'ImagesToPdf',
+  scanner: 'QRScanner',
   generator: 'GeneratorPage',
   url: 'ToolLandingPage',
   wifi: 'ToolLandingPage',
@@ -77,7 +79,7 @@ const fallbackStyles = `<style>
 const template = rawTemplate.replace('</head>', fallbackStyles + '\n</head>');
 
 const locales = ['en', 'ar', 'fr', 'es'] as const;
-const pages = ['home', 'generator', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'] as const;
+const pages = ['home', 'generator', 'scanner', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'] as const;
 const baseUrl = 'https://getqrgenius.com';
 
 function escapeHtml(value: string): string {
@@ -96,7 +98,7 @@ function setHeadTag(html: string, pattern: RegExp, tag: string): string {
 
 function renderStaticContent(locale: typeof locales[number], page: typeof pages[number]): string {
   const meta = SEO_METADATA[page][locale];
-  const toolPages = ['url', 'wifi', 'whatsapp', 'business'] as const;
+  const toolPages = ['scanner', 'url', 'wifi', 'whatsapp', 'business'] as const;
   const supportingCopy: Partial<Record<typeof pages[number], Record<typeof locales[number], { heading: string; body: string; steps: string[]; tip: string }>>> = {
     home: {
       en: { heading: 'Create a QR code in a few simple steps', body: 'QR GENIUS helps you turn useful information into a scannable code for websites, wireless networks, WhatsApp conversations, and digital contact cards. Choose the type that matches your goal, enter the information, and prepare a code you can share or print.', steps: ['Choose the QR code type that fits your content.', 'Enter the link or details you want the code to contain.', 'Review the result and download it in a suitable format.'], tip: 'Before printing, scan your finished code with a phone to confirm that it opens the right destination.' },
@@ -271,6 +273,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   const navigationHtml = toolNavigationHtml + resourceNavigationHtml;
   const noopNavigate = () => {};
   const pageElement =
+    page === 'scanner' ? createElement(QRScanner, { lang: locale }) :
     page === 'home' ? createElement(HomePage, { lang: locale, onNavigate: noopNavigate }) :
     page === 'about' ? createElement(AboutPage, { lang: locale, onNavigate: noopNavigate }) :
     page === 'contact' ? createElement(ContactPage, { lang: locale }) :
