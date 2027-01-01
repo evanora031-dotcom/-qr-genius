@@ -63,6 +63,12 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
     fr: { title: 'Compresseur d’images gratuit en ligne | QR Genius', description: 'Compressez vos images JPEG, PNG et WebP dans votre navigateur, sans transfert. Téléchargez en WebP ou JPEG.', keywords: 'compresser image, compression webp, réduire taille image', canonicalPath: '/tools/image-compressor', h1: 'Compresseur d’images gratuit' },
     es: { title: 'Compresor de imágenes gratis en línea | QR Genius', description: 'Comprime imágenes JPEG, PNG y WebP en tu navegador sin subir archivos. Descarga en WebP o JPEG.', keywords: 'comprimir imágenes, compresor webp, reducir tamaño imagen', canonicalPath: '/tools/image-compressor', h1: 'Compresor de imágenes gratis' }
   },
+  bulk: {
+    en: { title: 'Free Bulk QR Code Generator from CSV or Links | QR Genius', h1: 'Bulk QR Code Generator', description: 'Paste up to 100 links or choose a CSV file. Review the destinations and download one PNG per link in a ZIP file.', keywords: 'bulk QR code generator, CSV to QR codes', canonicalPath: '/tools/bulk-qr-generator' },
+    ar: { title: 'إنشاء رموز QR دفعة واحدة من روابط أو ملف CSV | QR Genius', h1: 'إنشاء رموز QR دفعة واحدة', description: 'ألصق حتى 100 رابط أو اختر ملف CSV. راجع الوجهات ثم نزّل ملف ZIP يحتوي على صورة PNG لكل رابط.', keywords: 'إنشاء رموز QR بالجملة، تحويل CSV إلى QR', canonicalPath: '/tools/bulk-qr-generator' },
+    fr: { title: 'Générateur de QR codes en lot par CSV | QR Genius', h1: 'Créer des QR codes en lot', description: 'Collez jusqu’à 100 liens ou choisissez un fichier CSV. Vérifiez les destinations et téléchargez un ZIP avec un PNG par lien.', keywords: 'QR codes en série, CSV vers QR', canonicalPath: '/tools/bulk-qr-generator' },
+    es: { title: 'Generador de códigos QR en lote desde CSV | QR Genius', h1: 'Crear códigos QR en lote', description: 'Pega hasta 100 enlaces o elige un archivo CSV. Revisa los destinos y descarga un ZIP con un PNG por enlace.', keywords: 'crear QR en lote, CSV a QR', canonicalPath: '/tools/bulk-qr-generator' }
+  },
   scanner: {
     en: { title: 'Free QR Code Scanner from Image or Camera | QR Genius', h1: 'QR Code Scanner', description: 'Scan a QR code with your camera or choose a screenshot. Read the result in your browser and check the destination before opening a link.', keywords: 'QR scanner, read QR from image', canonicalPath: '/tools/qr-scanner' },
     ar: { title: 'قارئ رمز QR من الصور أو الكاميرا مجانًا | QR Genius', h1: 'قارئ رمز QR', description: 'امسح رمز QR بالكاميرا أو اختر لقطة شاشة. اقرأ النتيجة في متصفحك وتحقق من الوجهة قبل فتح الرابط.', keywords: 'قارئ رمز QR، مسح رمز من صورة', canonicalPath: '/tools/qr-scanner' },
@@ -498,7 +504,7 @@ export function updateDocumentSEO(pageId: PageId, lang: Language) {
 
 export function generateSitemapXML(): string {
   const baseUrl = 'https://getqrgenius.com';
-  const pages: PageId[] = ['home', 'generator', 'scanner', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
+  const pages: PageId[] = ['home', 'generator', 'scanner', 'bulk', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
 

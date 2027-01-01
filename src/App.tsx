@@ -21,6 +21,7 @@ const ImagesToPdf = lazy(() => import('./pages/ImagesToPdf').then(module => ({ d
 const ImageResizer = lazy(() => import('./pages/ImageResizer').then(module => ({ default: module.ImageResizer })));
 
 const QRScanner = lazy(() => import('./pages/QRScanner').then(module => ({ default: module.QRScanner })));
+const BulkQR = lazy(() => import('./pages/BulkQR').then(module => ({ default: module.BulkQR })));
 const GeneratorPage = lazy(() => import('./pages/GeneratorPage').then(module => ({ default: module.GeneratorPage })));
 const ToolLandingPage = lazy(() => import('./pages/ToolLandingPage').then(module => ({ default: module.ToolLandingPage })));
 
@@ -34,6 +35,7 @@ function InitialPageReady() {
 const ROUTES: Record<string, PageId> = {
   '/': 'home',
   '/tools/qr-scanner': 'scanner',
+  '/tools/bulk-qr-generator': 'bulk',
   '/generator': 'generator',
   '/tools/image-resizer': 'image-resizer',
   '/tools/image-compressor': 'image-compressor',
@@ -74,7 +76,7 @@ function getRouteFromLocation(): { page: PageId; lang: Language } {
   // Keep old hash links working while moving to crawlable localized paths.
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as PageId;
   const validPages: PageId[] = [
-    'home', 'generator', 'scanner', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business',
+    'home', 'generator', 'scanner', 'bulk', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business',
     'about', 'contact', 'privacy', 'terms', 'faq', 'sitemap', 'robots'
   ];
   return { page: validPages.includes(hash) ? hash : 'home', lang };
@@ -166,6 +168,7 @@ export default function App() {
         <Suspense fallback={<div role="status" className="mx-auto min-h-[100svh] max-w-5xl px-6 py-16 text-sm text-slate-600">{lang === 'ar' ? 'جارٍ تحميل الأداة…' : lang === 'fr' ? 'Chargement de l’outil…' : lang === 'es' ? 'Cargando herramienta…' : 'Loading tool…'}</div>}>
         {currentPage === 'home' && <HomePage lang={lang} onNavigate={handleNavigate} />}
         {currentPage === 'scanner' && <QRScanner lang={lang} />}
+        {currentPage === 'bulk' && <BulkQR lang={lang} />}
         {currentPage === 'image-resizer' && <ImageResizer lang={lang} />}
         {currentPage === 'image-compressor' && <ImageCompressor lang={lang} />}
         {currentPage === 'images-to-pdf' && <ImagesToPdf lang={lang} />}

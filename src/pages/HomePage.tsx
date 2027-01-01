@@ -98,6 +98,10 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                 className="inline-flex min-h-11 items-center rounded-lg font-semibold text-indigo-700 underline underline-offset-4 me-5">
                 {{ en: 'Scan QR from an image or camera', ar: 'مسح رمز QR من صورة أو بالكاميرا', fr: 'Scanner un QR code par image ou caméra', es: 'Leer QR con imagen o cámara' }[lang]}
               </a>
+            <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/bulk-qr-generator'}
+                className="inline-flex min-h-11 items-center rounded-lg font-semibold text-indigo-700 underline underline-offset-4 me-5">
+                {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
+              </a>
               <a
                 href={`${lang === 'en' ? '' : '/' + lang}/tools/guest-connect`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-indigo-700 underline underline-offset-4 hover:text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
