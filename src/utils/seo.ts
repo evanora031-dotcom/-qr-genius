@@ -63,6 +63,12 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
     fr: { title: 'Compresseur d’images gratuit en ligne | QR Genius', description: 'Compressez vos images JPEG, PNG et WebP dans votre navigateur, sans transfert. Téléchargez en WebP ou JPEG.', keywords: 'compresser image, compression webp, réduire taille image', canonicalPath: '/tools/image-compressor', h1: 'Compresseur d’images gratuit' },
     es: { title: 'Compresor de imágenes gratis en línea | QR Genius', description: 'Comprime imágenes JPEG, PNG y WebP en tu navegador sin subir archivos. Descarga en WebP o JPEG.', keywords: 'comprimir imágenes, compresor webp, reducir tamaño imagen', canonicalPath: '/tools/image-compressor', h1: 'Compresor de imágenes gratis' }
   },
+  menu: {
+    en: { title: 'Restaurant Menu QR Code Generator & Printable Cards | QR Genius', h1: 'Menu QR Code Generator', description: 'Turn a public menu link into a restaurant table card or a hotel room service card. Add your logo and colors, then download a PNG or print-ready PDF.', keywords: 'restaurant menu QR code, hotel room service menu', canonicalPath: '/tools/menu-qr-code' },
+    ar: { title: 'إنشاء رمز QR لقائمة الطعام وبطاقات للطباعة | QR Genius', h1: 'بطاقات QR لقائمة الطعام', description: 'حوّل رابط قائمة الطعام إلى بطاقة لطاولات المطعم أو لخدمة الغرف في الفندق. أضف الشعار والألوان ونزّل البطاقة بصيغة PNG أو PDF للطباعة.', keywords: 'رمز QR للمطاعم، قائمة خدمة الغرف', canonicalPath: '/tools/menu-qr-code' },
+    fr: { title: 'QR code pour menu de restaurant à imprimer | QR Genius', h1: 'Créer une carte QR pour votre menu', description: 'Transformez le lien public de votre menu en carte de table ou de service en chambre. Ajoutez votre logo et vos couleurs, puis exportez en PNG ou PDF.', keywords: 'QR code menu restaurant, menu hôtel', canonicalPath: '/tools/menu-qr-code' },
+    es: { title: 'Código QR para menú de restaurante imprimible | QR Genius', h1: 'Crea tarjetas QR para tu menú', description: 'Convierte el enlace público del menú en una tarjeta para mesas o servicio de habitaciones. Añade tu logo y colores y descarga un PNG o PDF para imprimir.', keywords: 'código QR para menú, carta de hotel', canonicalPath: '/tools/menu-qr-code' }
+  },
   bulk: {
     en: { title: 'Free Bulk QR Code Generator from CSV or Links | QR Genius', h1: 'Bulk QR Code Generator', description: 'Paste up to 100 links or choose a CSV file. Review the destinations and download one PNG per link in a ZIP file.', keywords: 'bulk QR code generator, CSV to QR codes', canonicalPath: '/tools/bulk-qr-generator' },
     ar: { title: 'إنشاء رموز QR دفعة واحدة من روابط أو ملف CSV | QR Genius', h1: 'إنشاء رموز QR دفعة واحدة', description: 'ألصق حتى 100 رابط أو اختر ملف CSV. راجع الوجهات ثم نزّل ملف ZIP يحتوي على صورة PNG لكل رابط.', keywords: 'إنشاء رموز QR بالجملة، تحويل CSV إلى QR', canonicalPath: '/tools/bulk-qr-generator' },
@@ -504,7 +510,7 @@ export function updateDocumentSEO(pageId: PageId, lang: Language) {
 
 export function generateSitemapXML(): string {
   const baseUrl = 'https://getqrgenius.com';
-  const pages: PageId[] = ['home', 'generator', 'scanner', 'bulk', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
+  const pages: PageId[] = ['home', 'generator', 'scanner', 'bulk', 'menu', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
 

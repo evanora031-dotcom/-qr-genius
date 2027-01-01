@@ -263,6 +263,12 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
             />
 
             {tool === 'business' && <BusinessCards lang={lang} data={payload} content={formattedContent} />}
+            {(tool === 'url' || tool === 'wifi') && (
+              <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/menu-qr-code'}
+                className="block rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm font-semibold text-indigo-800 underline underline-offset-4">
+                {{ en: 'Print QR cards for restaurant menus or room service', ar: 'اطبع بطاقات QR لقائمة المطعم أو خدمة الغرف', fr: 'Imprimer des cartes QR pour le menu ou le service en chambre', es: 'Imprimir tarjetas QR para el menú o servicio de habitaciones' }[lang]}
+              </a>
+            )}
             {tool === 'url' && <UrlExample lang={lang} onUse={setPayload} disabled={Boolean(payload)} />}
             <div className="flex items-center justify-between p-4 bg-white rounded-xl border border-slate-200 text-xs">
               <div>

@@ -22,6 +22,7 @@ const ImageResizer = lazy(() => import('./pages/ImageResizer').then(module => ({
 
 const QRScanner = lazy(() => import('./pages/QRScanner').then(module => ({ default: module.QRScanner })));
 const BulkQR = lazy(() => import('./pages/BulkQR').then(module => ({ default: module.BulkQR })));
+const MenuCards = lazy(() => import('./pages/MenuCards').then(module => ({ default: module.MenuCards })));
 const GeneratorPage = lazy(() => import('./pages/GeneratorPage').then(module => ({ default: module.GeneratorPage })));
 const ToolLandingPage = lazy(() => import('./pages/ToolLandingPage').then(module => ({ default: module.ToolLandingPage })));
 
@@ -36,6 +37,7 @@ const ROUTES: Record<string, PageId> = {
   '/': 'home',
   '/tools/qr-scanner': 'scanner',
   '/tools/bulk-qr-generator': 'bulk',
+  '/tools/menu-qr-code': 'menu',
   '/generator': 'generator',
   '/tools/image-resizer': 'image-resizer',
   '/tools/image-compressor': 'image-compressor',
@@ -76,7 +78,7 @@ function getRouteFromLocation(): { page: PageId; lang: Language } {
   // Keep old hash links working while moving to crawlable localized paths.
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as PageId;
   const validPages: PageId[] = [
-    'home', 'generator', 'scanner', 'bulk', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business',
+    'home', 'generator', 'scanner', 'bulk', 'menu', 'image-resizer', 'image-compressor', 'images-to-pdf', 'pdf-merge', 'url', 'wifi', 'whatsapp', 'business',
     'about', 'contact', 'privacy', 'terms', 'faq', 'sitemap', 'robots'
   ];
   return { page: validPages.includes(hash) ? hash : 'home', lang };
@@ -169,6 +171,7 @@ export default function App() {
         {currentPage === 'home' && <HomePage lang={lang} onNavigate={handleNavigate} />}
         {currentPage === 'scanner' && <QRScanner lang={lang} />}
         {currentPage === 'bulk' && <BulkQR lang={lang} />}
+        {currentPage === 'menu' && <MenuCards lang={lang} />}
         {currentPage === 'image-resizer' && <ImageResizer lang={lang} />}
         {currentPage === 'image-compressor' && <ImageCompressor lang={lang} />}
         {currentPage === 'images-to-pdf' && <ImagesToPdf lang={lang} />}
