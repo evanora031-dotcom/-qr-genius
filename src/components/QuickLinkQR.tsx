@@ -33,6 +33,13 @@ const resultCopy = {
 };
 const inks = ['#111827', '#4338ca', '#075985', '#065f46'];
 
+// Drafts only live in this component. Keep the password in its own unmounted input.
+const draftFields = {
+  url: ['link'], wifi: ['ssid'], whatsapp: ['number', 'message'],
+  business: ['first', 'last', 'phone', 'email']
+} as const;
+type DraftField = typeof draftFields[keyof typeof draftFields][number];
+
 const modes = [
   ['url', 'URL', Url3DIcon], ['wifi', 'Wi-Fi', Wifi3DIcon], ['whatsapp', 'WhatsApp', Whatsapp3DIcon], ['business', 'vCard', VCard3DIcon]
 ] as const;
@@ -40,6 +47,8 @@ type Mode = typeof modes[number][0];
 
 export function QuickLinkQR({ lang }: { lang: Language }) {
   const [mode, setMode] = useState<Mode>('url');
+  const [draft, setDraft] = useState<Partial<Record<DraftField, string>>>({});
+  const [hiddenNetwork, setHiddenNetwork] = useState(false);
   const [image, setImage] = useState('');
   const [destination, setDestination] = useState('');
   const [busy, setBusy] = useState(false);
@@ -67,7 +76,15 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
     setVisible(false);
     if (reset) {
       formRef.current?.reset();
-      setSecurity('WPA');
+      setDraft(previous => {
+        const next = {...previous};
+        for (const key of draftFields[mode]) delete next[key];
+        return next;
+      });
+      if (mode === 'wifi') {
+        setSecurity('WPA');
+        setHiddenNetwork(false);
+      }
       setInk(inks[0]);
     }
     const first = formRef.current?.querySelector('input');
@@ -113,10 +130,14 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
     }
   }
 
-  const input = (name:string, label:string, type='text', placeholder='', required=false) => (
+  const input = (name:DraftField, label:string, type='text', placeholder='', required=false) => (
     <label className="block min-w-0 text-sm font-semibold text-slate-800">
       {label}
       <input id={'quick-' + name} name={name} type={type} required={required} readOnly={busy}
+        value={draft[name] ?? ''} onChange={event => {
+          const value = event.currentTarget.value;
+          setDraft(previous => ({...previous, [name]: value}));
+        }}
         dir={['link','phone','number','email'].includes(name) ? 'ltr' : 'auto'}
         inputMode={name === 'link' ? 'url' : undefined} autoComplete={type === 'password' ? 'new-password' : 'off'}
         autoCapitalize="none" spellCheck={false} placeholder={placeholder}
@@ -131,7 +152,7 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
       <div role="group" aria-label={f[12]} className="grid grid-cols-4 gap-1 rounded-2xl bg-slate-50 p-1">
         {modes.map(([key, label, Icon]) => (
           <button key={key} type="button" disabled={busy} aria-pressed={mode === key}
-            onClick={() => { if (mode !== key) { clear(); setVisible(false); setSecurity('WPA'); setMode(key); } }}
+            onClick={() => { if (mode !== key) { clear(); setVisible(false); setMode(key); } }}
             className="group flex min-h-[76px] flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:bg-indigo-50 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-800 aria-pressed:ring-1 aria-pressed:ring-indigo-400 aria-pressed:shadow-sm min-[375px]:text-xs sm:text-sm">
             <span aria-hidden="true" className="pointer-events-none block motion-safe:transition-transform motion-safe:group-hover:scale-105">
               <Icon size={44} className={key === 'whatsapp' ? 'size-10 scale-110 sm:size-11' : key === 'business' ? 'size-10 scale-x-110 sm:size-11' : 'size-10 sm:size-11'} />
@@ -169,7 +190,8 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
             <p id="quick-wifi-note" className="mt-2 text-xs text-slate-600">{f[10]}</p>
           </div>}
           <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-slate-800">
-            <input type="checkbox" name="hidden" disabled={busy} onChange={clear} className="size-5 accent-indigo-600" />
+            <input type="checkbox" name="hidden" disabled={busy} checked={hiddenNetwork}
+              onChange={event => { clear(); setHiddenNetwork(event.currentTarget.checked); }} className="size-5 accent-indigo-600" />
             {wifi.hidden}
           </label>
         </>}
@@ -208,7 +230,7 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
         {image ? <>
           <p className="flex items-center justify-center gap-2 text-sm font-bold text-emerald-800"><Check size={17} />{ui.ready}</p>
           <img width="176" height="176" className="my-2 h-auto max-w-full rounded-xl shadow-sm" src={image} alt={'QR · ' + mode} />
-          {destination && <p dir="ltr" className="max-w-full truncate text-xs text-slate-700" title={destination}>{destination}</p>}
+          {destination && <p dir="ltr" tabIndex={0} className="max-h-24 w-full overflow-y-auto rounded-lg bg-white/80 px-2 py-1.5 text-start text-xs leading-5 text-slate-800 [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-indigo-500" title={destination}>{destination}</p>}
           <p className="my-2 text-xs leading-5 text-slate-600">{mode === 'url' ? copy[5] : f[11]}</p>
           <a href={image} download="qr-genius.png" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-2 font-bold text-white hover:bg-indigo-700">
             <Download className="size-5" />{copy[2]}
