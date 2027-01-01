@@ -135,7 +135,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       <section className="py-10 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {lang === 'ar' ? 'أين يمكن استخدام رموز QR؟' : lang === 'fr' ? 'Où utiliser les QR codes ?' : lang === 'es' ? '¿Dónde puedes usar códigos QR?' : 'Where QR codes are useful'}
+            {lang === 'ar' ? 'أين يمكن استخدام رموز QR؟' : lang === 'fr' ? 'Où utiliser les QR codes ?' : lang === 'es' ? '¿Dónde puedes usar códigos QR?' : 'Designed for Real-World Scenarios'}
           </h2>
           <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {([
@@ -160,6 +160,16 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+        <details className="border-b border-slate-200">
+          <summary className="cursor-pointer py-4 font-semibold text-slate-900">
+              {lang === 'ar' ? 'كيف يعمل QR GENIUS في 3 خطوات؟' : lang === 'fr' ? 'Comment fonctionne QR GENIUS en 3 étapes' : lang === 'es' ? 'Cómo funciona QR GENIUS en 3 pasos' : 'How QR GENIUS Works in 3 Steps'}
+          </summary>
+          <ol className="list-decimal space-y-2 ps-5 pb-4 text-sm leading-6 text-slate-600">
+            <li>{{en:'Choose URL, Wi-Fi, WhatsApp or vCard.', ar:'اختر رابطًا أو شبكة Wi-Fi أو واتساب أو بطاقة اتصال.', fr:'Choisissez URL, Wi-Fi, WhatsApp ou vCard.', es:'Elige URL, Wi-Fi, WhatsApp o vCard.'}[lang]}</li>
+            <li>{{en:'Enter your details, pick a color and generate the code.', ar:'أدخل البيانات واختر اللون ثم أنشئ الرمز.', fr:'Saisissez vos données, choisissez une couleur et créez le code.', es:'Introduce los datos, selecciona un color y genera el código.'}[lang]}</li>
+            <li>{{en:'Download the PNG and scan it with your phone before printing.', ar:'نزّل صورة PNG وامسحها بهاتفك قبل الطباعة.', fr:'Téléchargez le PNG et scannez-le avant de l’imprimer.', es:'Descarga el PNG y escanéalo con el móvil antes de imprimir.'}[lang]}</li>
+          </ol>
+        </details>
         <details className="border-b border-slate-200">
           <summary className="cursor-pointer py-4 font-semibold text-slate-900">
             {{ en:'How do I add a logo or print my QR code?', ar:'كيف أضيف شعارًا أو أطبع رمزي؟', fr:'Comment ajouter un logo ou imprimer mon QR code ?', es:'¿Cómo añado un logotipo o imprimo mi código QR?' }[lang]}
