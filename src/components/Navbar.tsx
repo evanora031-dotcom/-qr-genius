@@ -65,33 +65,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 w-full overflow-visible">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-6 h-16">
+        <div className="flex items-center justify-between gap-0 min-[360px]:gap-2 sm:gap-6 h-16">
           {/* Zone 1: Single text wordmark with subtle brand icon */}
           <a href={localizedHref('home', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('home'); }} className="flex items-center gap-2 text-left rtl:text-right group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg p-1 shrink-0"
           >
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
               <QrCode className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-105" />
             </div>
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 bg-clip-text text-transparent whitespace-nowrap">
+            <span className="text-sm min-[360px]:text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 bg-clip-text text-transparent whitespace-nowrap">
               QR GENIUS
             </span>
           </a>
 
           {/* Zone 2: Clean single-line desktop navigation links */}
           <nav className="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-600">
-            <a href={localizedHref('home', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('home'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
-                currentPage === 'home' ? 'text-indigo-600 font-semibold' : ''
-              }`}
-            >
-              {t.nav.home}
-            </a>
-            <a href={localizedHref('generator', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('generator'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
-                currentPage === 'generator' ? 'text-indigo-600 font-semibold' : ''
-              }`}
-            >
-              {t.nav.studio}
-            </a>
-          <a href={localizedHref('scanner', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('scanner'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
+            <a href={localizedHref('scanner', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('scanner'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
                 currentPage === 'scanner' ? 'text-indigo-600 font-semibold' : ''
               }`}
             >
@@ -130,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Zone 3: Language Selector, History & Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-0 min-[360px]:gap-1.5 sm:gap-2.5 shrink-0">
             {/* History Button */}
             <button
               onClick={openHistory}
@@ -193,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a href={localizedHref('generator', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('generator'); }} className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{t.nav.createQr}</span>
+              <span>{t.nav.studio}</span>
             </a>
 
             {/* Mobile Hamburger Button */}
@@ -211,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-1.5 animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-1.5 animate-in slide-in-from-top-2 duration-200">
           {/* Mobile Language Switcher Row */}
           <div className="pb-3 mb-2 border-b border-slate-100">
             <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 text-left rtl:text-right">
@@ -303,13 +291,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             {t.nav.contact}
           </a>
 
-          <div className="pt-2">
-            <a href={localizedHref('generator', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('generator'); }} className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-sm min-h-[48px]"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>{t.nav.createQr}</span>
-            </a>
-          </div>
         </div>
       )}
     </header>

@@ -44,3 +44,21 @@ test('all six homepage FAQ answers are visible and match FAQPage JSON-LD', () =>
     }
   }
 });
+
+test('the four quick formats come before scanner and bulk links on every homepage', () => {
+  for (const prefix of ['', '/ar', '/fr', '/es']) {
+    const html = read('../dist' + prefix + '/index.html');
+    const start = html.indexOf('<h1');
+    const field = html.indexOf('id="quick-link"', start);
+    assert.ok(start >= 0 && field > start);
+    const choices = html.slice(start, field);
+    assert.equal(choices.match(/aria-pressed="true"/g)?.length, 1);
+    assert.equal(choices.match(/aria-pressed="false"/g)?.length, 3);
+    for (const name of ['URL', 'Wi-Fi', prefix === '/ar' ? 'واتساب' : 'WhatsApp', 'vCard']) {
+      assert.ok(choices.includes(name), prefix + ' missing ' + name);
+    }
+    for (const slug of ['qr-scanner', 'bulk-qr-generator']) {
+      assert.ok(html.indexOf('href="' + prefix + '/tools/' + slug + '"', field) > field);
+    }
+  }
+});

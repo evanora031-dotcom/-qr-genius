@@ -1,12 +1,12 @@
 import { QuickLinkQR } from '../components/QuickLinkQR';
 import React from 'react';
 import { 
-  Sparkles, 
+  ScanLine, 
   ArrowRight, 
   ShieldCheck, 
-  Zap, 
+
   Layers, 
-  Download, 
+
   Globe,
   Wifi,
   MessageSquare,
@@ -49,95 +49,41 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
   return (
     <div className="w-full overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/50 via-white to-white pt-8 pb-16 sm:pt-20 sm:pb-28">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Value Proposition */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left rtl:text-right">
-              {/* Pill-free Editorial Kicker */}
-              <div className="flex items-center gap-2 text-xs font-bold text-indigo-700 tracking-wide uppercase flex-wrap">
-                <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
-                <span>{lang === 'ar' ? 'تقنية رموز QR من الجيل الجديد' : lang === 'fr' ? 'Technologie QR de nouvelle génération' : lang === 'es' ? 'Tecnología QR de nueva generación' : 'Free QR Code Generator'}</span>
-                <span className="text-slate-300">·</span>
-                <span className="text-slate-500 font-medium">{lang === 'ar' ? 'أدوات QR متاحة للاستخدام' : lang === 'fr' ? 'Outils QR accessibles en ligne' : lang === 'es' ? 'Herramientas QR disponibles en línea' : 'QR tools available online'}</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.18] text-balance">
-                {lang === 'ar' ? 'أنشئ. امسح. تواصل.' : lang === 'fr' ? 'Créer. Scanner. Connecter.' : lang === 'es' ? 'Crear. Escanear. Conectar.' : 'Create. Scan. Connect.'}
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-800">
-                  {lang === 'ar' ? 'مولّد رموز QR مجاني وعصري' : lang === 'fr' ? 'Le générateur QR moderne et gratuit' : lang === 'es' ? 'El generador QR moderno y gratuito' : 'Free QR Code Generator Online'}
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                {lang === 'ar' ? 'أنشئ رموز QR عالية الدقة ومخصصة للمواقع وشبكات Wi-Fi ومحادثات واتساب وبطاقات العمل الرقمية. حمّل ملفات SVG المتجهة أو PNG الواضحة أو PDF الجاهز للطباعة دون الحاجة إلى التسجيل.' : lang === 'fr' ? 'Créez des QR codes personnalisés haute résolution pour les sites web, le Wi-Fi, WhatsApp et les cartes de visite numériques. Téléchargez des fichiers SVG vectoriels, PNG nets ou PDF prêts à imprimer, sans inscription.' : lang === 'es' ? 'Genere códigos QR personalizados de alta resolución para sitios web, redes Wi-Fi, WhatsApp y tarjetas de visita digitales. Descargue archivos SVG vectoriales, PNG nítidos o PDF listos para imprimir, sin registrarse.' : 'Create QR codes for links, Wi-Fi, WhatsApp, and contact cards. Customize the design, then download PNG, SVG, or PDF files. No sign-up required.'}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('generator')}
-                  className="py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2 group"
-                >
-                  <span>{lang === 'ar' ? 'افتح استوديو QR الكامل' : lang === 'fr' ? 'Ouvrir le studio QR complet' : lang === 'es' ? 'Abrir el estudio QR completo' : 'Create a QR Code'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('wifi')}
-                  className="py-3.5 px-6 rounded-xl font-bold text-sm text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-xs transition-colors flex items-center justify-center gap-2"
-                >
-                  <Wifi className="w-4 h-4 text-indigo-600" />
-                  <span>{lang === 'ar' ? 'أداة رمز Wi-Fi' : lang === 'fr' ? 'Outil QR Wi-Fi' : lang === 'es' ? 'Herramienta QR Wi-Fi' : 'Wi-Fi QR Tool'}</span>
-                </button>
-              </div>
-
-              <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/qr-scanner'}
-                className="inline-flex min-h-11 items-center rounded-lg font-semibold text-indigo-700 underline underline-offset-4 me-5">
-                {{ en: 'Scan QR from an image or camera', ar: 'مسح رمز QR من صورة أو بالكاميرا', fr: 'Scanner un QR code par image ou caméra', es: 'Leer QR con imagen o cámara' }[lang]}
-              </a>
+      <section className="relative isolate bg-gradient-to-b from-indigo-50 via-white to-white px-3 pt-6 pb-8 sm:pt-10 sm:pb-12">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-40 [background-image:radial-gradient(#c7d2fe_1px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(black,transparent)]" />
+        <div className="mx-auto max-w-2xl text-center">
+          <h1 className="text-balance text-[1.65rem] font-extrabold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+            {{ en: 'Free QR Code Generator', ar: 'مولّد رموز QR مجاني', fr: 'Générateur de QR code gratuit', es: 'Generador de códigos QR gratis' }[lang]}
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            {{ en: 'Choose a type, enter your details and download a PNG.', ar: 'اختر النوع وأدخل البيانات ثم نزّل الرمز بصيغة PNG.', fr: 'Choisissez le type, saisissez les données et téléchargez le PNG.', es: 'Elige un tipo, introduce los datos y descarga el PNG.' }[lang]}
+          </p>
+          <div className="mx-auto mt-5 max-w-xl text-start sm:mt-7">
+            <QuickLinkQR lang={lang} />
+          </div>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-600 sm:text-sm">
+            <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-emerald-700" />
+            {{ en: 'Generated in your browser · No sign-up', ar: 'يُنشأ الرمز داخل متصفحك دون تسجيل', fr: 'Création dans votre navigateur · Sans inscription', es: 'Se genera en tu navegador · Sin registro' }[lang]}
+          </p>
+          <div className="mx-auto mt-3 grid max-w-xl grid-cols-2 gap-3">
+            <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/qr-scanner'}
+              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-white px-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+              <ScanLine aria-hidden="true" className="size-5 shrink-0" />
+              {{ en: 'Scan QR', ar: 'مسح رمز QR', fr: 'Scanner un QR', es: 'Leer QR' }[lang]}
+            </a>
             <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/bulk-qr-generator'}
-                className="inline-flex min-h-11 items-center rounded-lg font-semibold text-indigo-700 underline underline-offset-4 me-5">
-                {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
-              </a>
-              <a
-                href={`${lang === 'en' ? '' : '/' + lang}/tools/guest-connect`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-indigo-700 underline underline-offset-4 hover:text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
-              >
-                <MessageSquare aria-hidden="true" className="h-4 w-4 shrink-0" />
-                <span><bdi>Guest Connect</bdi> · {{ ar: 'بطاقات طلبات النزلاء', en: 'Guest request cards', fr: 'Cartes de demandes des clients', es: 'Tarjetas de solicitudes para huéspedes' }[lang]}</span>
-              </a>
-
-              {/* Trust Indicators */}
-              <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>{lang === 'ar' ? 'إنشاء الرمز داخل متصفحك' : lang === 'fr' ? 'Génération dans votre navigateur' : lang === 'es' ? 'Generación en tu navegador' : 'QR generation in your browser'}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-indigo-600" />
-                  <span>{lang === 'ar' ? 'رموز ثابتة بلا عدّاد مسح من QR Genius' : lang === 'fr' ? 'Codes statiques sans compteur de scans QR GENIUS' : lang === 'es' ? 'Códigos estáticos sin contador de escaneos de QR GENIUS' : 'Static codes with no QR GENIUS scan counter'}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Download className="w-4 h-4 text-purple-600" />
-                  <span>{lang === 'ar' ? 'يتضمن SVG وPDF متجهيين' : lang === 'fr' ? 'SVG vectoriel et PDF inclus' : lang === 'es' ? 'Incluye SVG vectorial y PDF' : 'Vector SVG & PDF Included'}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 min-w-0">
-              <QuickLinkQR lang={lang} />
-            </div>
+              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-white px-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+              <Layers aria-hidden="true" className="size-5 shrink-0" />
+              {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
+            </a>
           </div>
         </div>
       </section>
 
       {/* Featured Tools Grid */}
-      <section className="py-16 bg-white border-y border-slate-200/80">
+      <section className="py-9 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6">
             <div>
               <div className="text-xs font-bold text-indigo-600 tracking-wider uppercase mb-1">
                 {lang === 'ar' ? 'أدوات إنشاء متعددة الاستخدامات' : lang === 'fr' ? 'Générateurs polyvalents' : lang === 'es' ? 'Generadores versátiles' : 'Versatile Generators'}
@@ -201,6 +147,15 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                 </a>
               ))}
             </div>
+          </div>
+        <div className="mt-4 text-center text-sm">
+              <a
+                href={`${lang === 'en' ? '' : '/' + lang}/tools/guest-connect`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-indigo-700 underline underline-offset-4 hover:text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
+              >
+                <MessageSquare aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span><bdi>Guest Connect</bdi> · {{ ar: 'بطاقات طلبات النزلاء', en: 'Guest request cards', fr: 'Cartes de demandes des clients', es: 'Tarjetas de solicitudes para huéspedes' }[lang]}</span>
+              </a>
           </div>
         </div>
       </section>
