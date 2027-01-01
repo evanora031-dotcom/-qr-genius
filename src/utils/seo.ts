@@ -63,6 +63,12 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
     fr: { title: 'Compresseur d’images gratuit en ligne | QR Genius', description: 'Compressez vos images JPEG, PNG et WebP dans votre navigateur, sans transfert. Téléchargez en WebP ou JPEG.', keywords: 'compresser image, compression webp, réduire taille image', canonicalPath: '/tools/image-compressor', h1: 'Compresseur d’images gratuit' },
     es: { title: 'Compresor de imágenes gratis en línea | QR Genius', description: 'Comprime imágenes JPEG, PNG y WebP en tu navegador sin subir archivos. Descarga en WebP o JPEG.', keywords: 'comprimir imágenes, compresor webp, reducir tamaño imagen', canonicalPath: '/tools/image-compressor', h1: 'Compresor de imágenes gratis' }
   },
+  scanner: {
+    en: { title: 'Free QR Code Scanner from Image or Camera | QR Genius', h1: 'QR Code Scanner', description: 'Scan a QR code with your camera or choose a screenshot. Read the result in your browser and check the destination before opening a link.', keywords: 'QR scanner, read QR from image', canonicalPath: '/tools/qr-scanner' },
+    ar: { title: 'قارئ رمز QR من الصور أو الكاميرا مجانًا | QR Genius', h1: 'قارئ رمز QR', description: 'امسح رمز QR بالكاميرا أو اختر لقطة شاشة. اقرأ النتيجة في متصفحك وتحقق من الوجهة قبل فتح الرابط.', keywords: 'قارئ رمز QR، مسح رمز من صورة', canonicalPath: '/tools/qr-scanner' },
+    fr: { title: 'Scanner un QR code par image ou caméra | QR Genius', h1: 'Lecteur de QR code', description: 'Scannez un QR code avec la caméra ou sélectionnez une capture d’écran. Vérifiez la destination dans votre navigateur avant d’ouvrir le lien.', keywords: 'scanner QR code, lire QR image', canonicalPath: '/tools/qr-scanner' },
+    es: { title: 'Escáner QR gratis con cámara o imagen | QR Genius', h1: 'Lector de códigos QR', description: 'Escanea un código QR con la cámara o elige una captura de pantalla. Revisa el destino en tu navegador antes de abrir el enlace.', keywords: 'lector QR, escanear QR de imagen', canonicalPath: '/tools/qr-scanner' }
+  },
   generator: {
     en: {
       title: "Free QR Code Generator & Custom Designer | QR GENIUS",
@@ -492,7 +498,7 @@ export function updateDocumentSEO(pageId: PageId, lang: Language) {
 
 export function generateSitemapXML(): string {
   const baseUrl = 'https://getqrgenius.com';
-  const pages: PageId[] = ['home', 'generator', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
+  const pages: PageId[] = ['home', 'generator', 'scanner', 'image-resizer', 'image-compressor', 'images-to-pdf', 'url', 'wifi', 'whatsapp', 'business', 'about', 'contact', 'privacy', 'terms', 'faq'];
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
 
