@@ -1,3 +1,4 @@
+import { PrintCheck } from './PrintCheck';
 import React from 'react';
 import type { Language } from '../types';
 
@@ -197,5 +198,6 @@ export function ContactPracticalGuide({ tool, lang }: { tool:'whatsapp'|'busines
     <div><h3 className="text-base font-bold text-slate-900">{t.mistakesTitle}</h3><ul className="mt-3 list-disc ps-5 space-y-2 text-sm leading-relaxed text-slate-700">{t.mistakes.map(x=><li key={x}>{x}</li>)}</ul></div>
     <div><h3 className="text-base font-bold text-slate-900">{t.printTitle}</h3><p className="mt-2 text-sm leading-relaxed text-slate-700">{t.print}</p></div>
     <div><h3 className="text-base font-bold text-slate-900">{t.privacyTitle}</h3><p className="mt-2 text-sm leading-relaxed text-slate-700">{t.privacy}</p></div>
+    {lang === 'en' && <PrintCheck tool={tool} />}
   </section>;
 }

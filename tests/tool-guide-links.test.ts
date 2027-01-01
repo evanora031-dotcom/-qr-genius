@@ -33,3 +33,26 @@ test('specialized QR tools link to existing canonical guides in Arabic and Engli
     }
   }
 });
+
+test('English tool proofs and scanner link both ways in published HTML', () => {
+  const readTool = (slug: string) => readFileSync(new URL('../dist/tools/' + slug + '.html', import.meta.url), 'utf8');
+  const scanner = readTool('qr-scanner');
+  for (const [tool, slug, example] of [
+    ['url', 'url', '001-desk.png'],
+    ['wifi', 'wifi', 'S:Cafe Guest;'],
+    ['whatsapp', 'whatsapp', '?text='],
+    ['business', 'business-vcard', 'FN:Alex Example'],
+  ] as const) {
+    const live = renderToStaticMarkup(React.createElement(ToolLandingPage, {
+      tool, lang: 'en', onNavigate: () => {}, onHistoryUpdated: () => {}
+    }));
+    for (const html of [live, readTool(slug)]) {
+      const section = html.split('data-print-check="' + tool + '"')[1]?.split('</div>')[0];
+      assert.ok(section?.includes(example), slug);
+      assert.ok(section?.includes('href="/tools/qr-scanner"'), slug);
+    }
+    assert.ok(scanner.includes('href="/tools/' + slug + '"'), slug);
+  }
+  assert.ok(readTool('url').includes('href="/tools/bulk-qr-generator"'));
+  assert.ok(readTool('bulk-qr-generator').includes('href="/tools/qr-scanner"'));
+});

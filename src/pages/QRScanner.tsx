@@ -180,6 +180,18 @@ export function QRScanner({lang}: {lang: Language}) {
         <p className="border-t border-slate-100 pt-4 text-sm text-slate-600">{t.local}</p>
       </section>
       <p className="mt-6 leading-7 text-slate-600">{t.help}</p>
+      {lang === 'en' && (
+        <nav aria-label="Correct a QR code" className="mt-6 space-y-3 text-sm leading-relaxed text-slate-700">
+          <h2 className="text-lg font-bold text-slate-900">What if the scan shows the wrong details?</h2>
+          <p>For a code you made, choose the matching tool and enter the corrected details. Replace the old image wherever you used it.</p>
+          <ul className="grid gap-3 sm:grid-cols-2 [&_a]:font-semibold [&_a]:text-indigo-700 [&_a]:underline">
+            <li>Wrong web address? <a href="/tools/url">Create a QR code from the correct URL</a>.</li>
+            <li>Wrong network in <code>WIFI:</code>? <a href="/tools/wifi">Recreate the guest Wi-Fi QR code</a>.</li>
+            <li>Old number in a <code>wa.me</code> link? <a href="/tools/whatsapp">Make a new WhatsApp QR code</a>.</li>
+            <li>Outdated <code>BEGIN:VCARD</code> details? <a href="/tools/business-vcard">Recreate your business card QR code</a>.</li>
+          </ul>
+        </nav>
+      )}
       <GuideLink lang={lang} tool="scanner" />
     </article>
   );

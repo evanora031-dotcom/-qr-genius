@@ -1,3 +1,4 @@
+import { PrintCheck } from './PrintCheck';
 import React from 'react';
 import type { Language } from '../types';
 
@@ -232,6 +233,7 @@ export const ToolPracticalGuide: React.FC<{ tool: GuideTool; lang: Language }> =
         <h3 className="text-base font-bold text-slate-900">{guide.privacyHeading}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-700">{guide.privacy}</p>
       </div>
+      {lang === 'en' && <PrintCheck tool={tool} />}
     </section>
   );
 };
