@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link2, Wifi, MessageCircle, Contact, QrCode, Download } from 'lucide-react';
 import type { Language } from '../types';
 import { webLink } from '../utils/webLink';
 
@@ -9,48 +10,119 @@ const labels = {
   es: ['Enlace del sitio', 'Crear código QR', 'Descargar PNG', 'Introduce una dirección web válida.', 'Prueba un enlace más corto o vuelve a intentarlo.', 'Escanea el código para comprobar el destino antes de imprimir.']
 };
 
-export function QuickLinkQR({ lang }: { lang: Language }) {
-  const [value, setValue] = useState('');
-  const [image, setImage] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(0);
-  const copy = labels[lang];
-  const link = webLink(value);
+const fields = {
+  en: ['Network name', 'Password', 'Phone with country code (+)', 'Message (optional)', 'First name', 'Last name', 'Phone', 'Email', 'Add a name and a phone number or email.', 'Include + and the country code.', 'Anyone with this code can read the password.', 'Check the details before printing.', 'Quick QR type'],
+  ar: ['اسم الشبكة', 'كلمة المرور', 'رقم الهاتف مع مفتاح الدولة (+)', 'الرسالة (اختياري)', 'الاسم الأول', 'اسم العائلة', 'الهاتف', 'البريد الإلكتروني', 'أدخل اسمًا ورقم هاتف أو بريدًا إلكترونيًا.', 'أضف علامة + ومفتاح الدولة.', 'يمكن لأي شخص يملك الرمز قراءة كلمة المرور.', 'تحقق من البيانات قبل الطباعة.', 'نوع الرمز'],
+  fr: ['Nom du réseau', 'Mot de passe', 'Téléphone avec indicatif (+)', 'Message (facultatif)', 'Prénom', 'Nom', 'Téléphone', 'E-mail', 'Indiquez un nom et un téléphone ou un e-mail.', 'Ajoutez + et l’indicatif du pays.', 'Toute personne ayant ce code peut lire le mot de passe.', 'Vérifiez les données avant impression.', 'Type de code QR'],
+  es: ['Nombre de la red', 'Contraseña', 'Teléfono con prefijo (+)', 'Mensaje (opcional)', 'Nombre', 'Apellido', 'Teléfono', 'Correo electrónico', 'Escribe un nombre y un teléfono o correo.', 'Incluye + y el prefijo del país.', 'Cualquiera con este código puede leer la contraseña.', 'Comprueba los datos antes de imprimir.', 'Tipo de código QR']
+};
 
-  async function generate(event: React.FormEvent) {
+const modes = [
+  ['url', 'URL', Link2], ['wifi', 'Wi-Fi', Wifi], ['whatsapp', 'WhatsApp', MessageCircle], ['business', 'vCard', Contact]
+] as const;
+type Mode = typeof modes[number][0];
+
+export function QuickLinkQR({ lang }: { lang: Language }) {
+  const [mode, setMode] = useState<Mode>('url');
+  const [image, setImage] = useState('');
+  const [destination, setDestination] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const copy = labels[lang];
+  const f = fields[lang];
+  const clear = () => { setImage(''); setDestination(''); setError(''); };
+
+  async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    if (!link) return setError(3);
+    const data = new FormData(event.currentTarget);
+    const get = (key: string) => String(data.get(key) ?? '');
+    clear();
     setBusy(true);
-    setError(0);
     try {
-      const { default: QRCode } = await import('qrcode');
-      setImage(await QRCode.toDataURL(link, { width: 1024, margin: 4, errorCorrectionLevel: 'M' }));
+      let value = '';
+      if (mode === 'url') {
+        value = webLink(get('link'));
+        if (!value) return setError(copy[3]);
+        setDestination(value);
+      } else {
+        const {formatWifi, formatWhatsapp, formatVCard} = await import('../utils/qrFormatter');
+        if (mode === 'wifi') {
+          value = formatWifi({ssid: get('ssid'), password: get('password'), encryption: 'WPA', hidden: false});
+          if (!value) return setError(f[0] + ' · ' + f[1]);
+        } else if (mode === 'whatsapp') {
+          value = formatWhatsapp({phoneNumber: get('number'), countryCode: '', message: get('message')});
+          if (!value) return setError(f[9]);
+        } else {
+          const firstName = get('first').trim(), lastName = get('last').trim();
+          const phone = get('phone').trim(), email = get('email').trim();
+          if ((!firstName && !lastName) || (!phone && !email)) return setError(f[8]);
+          value = formatVCard({firstName, lastName, phone, email, company:'', jobTitle:'', workPhone:'', website:'', street:'', city:'', state:'', zip:'', country:'', notes:''});
+        }
+      }
+      const {default: QRCode} = await import('qrcode');
+      setImage(await QRCode.toDataURL(value, {width:1024, margin:4, errorCorrectionLevel:'M'}));
     } catch {
-      setError(4);
+      setError(copy[4]);
     } finally {
       setBusy(false);
     }
   }
 
+  const input = (name:string, label:string, type='text', placeholder='', required=false) => (
+    <label className="block min-w-0 text-sm font-semibold text-slate-800">
+      {label}
+      <input id={'quick-' + name} name={name} type={type} required={required} readOnly={busy}
+        dir={['link','phone','number','email'].includes(name) ? 'ltr' : 'auto'}
+        inputMode={name === 'link' ? 'url' : undefined} autoComplete={type === 'password' ? 'new-password' : 'off'}
+        autoCapitalize="none" spellCheck={false} placeholder={placeholder}
+        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white p-3 text-base font-normal text-slate-950 placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+    </label>
+  );
+
   return (
-    <form onSubmit={generate} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl space-y-4">
-      <label htmlFor="quick-link" className="block text-sm font-bold text-slate-900">{copy[0]}</label>
-      <input id="quick-link" dir="ltr" inputMode="url" autoCapitalize="none" spellCheck={false}
-        placeholder="https://example.com" value={value} readOnly={busy} aria-invalid={error === 3}
-        onChange={event => { setValue(event.target.value); setImage(''); setError(0); }}
-        className="w-full p-3 border border-slate-300 rounded-xl text-base text-slate-900 focus:ring-2 focus:ring-indigo-500" />
-      {error > 0 && <p role="alert" className="text-sm text-rose-700">{copy[error]}</p>}
-      {image ? (
-        <div className="space-y-3 text-center text-sm text-slate-700" aria-live="polite">
-          <img width="208" height="208" className="mx-auto max-w-full h-auto" src={image} alt={'QR · ' + link} />
-          <p dir="ltr" className="break-all">{link}</p>
-          <p>{copy[5]}</p>
-          <a href={image} download="qr-genius.png" className="block p-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700">{copy[2]}</a>
+    <div className="rounded-3xl border border-indigo-100 bg-white p-3 shadow-xl shadow-indigo-900/10 sm:p-6">
+      <div role="group" aria-label={f[12]} className="grid grid-cols-4 gap-1 rounded-2xl bg-slate-50 p-1">
+        {modes.map(([key, label, Icon]) => (
+          <button key={key} type="button" disabled={busy} aria-pressed={mode === key}
+            onClick={() => { if (mode !== key) { clear(); setMode(key); } }}
+            className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-600 hover:bg-indigo-50 aria-pressed:bg-indigo-100 aria-pressed:text-indigo-800 aria-pressed:ring-1 aria-pressed:ring-indigo-300 min-[375px]:text-xs sm:text-sm">
+            <Icon aria-hidden="true" className="size-5" />{key === 'whatsapp' && lang === 'ar' ? 'واتساب' : label}
+          </button>
+        ))}
+      </div>
+      <form key={mode} onSubmit={generate} onInput={clear} className="mt-4 space-y-4" autoComplete="off">
+        {mode === 'url' && input('link',copy[0],'text','https://example.com',true)}
+        {mode === 'wifi' && <>
+          {input('ssid',f[0],'text','',true)}
+          {input('password',f[1] + ' (WPA/WPA2)','password','',true)}
+          <p className="text-xs text-slate-600">{f[10]}</p>
+        </>}
+        {mode === 'whatsapp' && <>
+          {input('number',f[2],'tel','+1 202 555 0123',true)}
+          {input('message',f[3])}
+        </>}
+        {mode === 'business' && <>
+          <div className="grid grid-cols-2 gap-3">{input('first',f[4])}{input('last',f[5])}</div>
+          {input('phone',f[6],'tel')}
+          {input('email',f[7],'email')}
+        </>}
+        {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+        <div aria-live="polite" className="empty:hidden">
+          {image && <div className="space-y-2 text-center text-sm text-slate-700">
+            <img width="192" height="192" className="mx-auto max-w-full h-auto" src={image} alt={'QR · ' + mode} />
+            {destination && <p dir="ltr" className="break-all">{destination}</p>}
+            <p>{mode === 'url' ? copy[5] : f[11]}</p>
+          </div>}
         </div>
-      ) : (
-        <button type="submit" disabled={busy} className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 p-3 font-bold text-white disabled:opacity-60">{busy ? '…' : copy[1]}</button>
-      )}
-    </form>
+        {image ? (
+          <a href={image} download="qr-genius.png" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-indigo-600 p-3 font-bold text-white hover:bg-indigo-700"><Download className="size-5" />{copy[2]}</a>
+        ) : (
+          <button type="submit" disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 p-3 font-bold text-white shadow-md shadow-indigo-200 hover:bg-indigo-700 disabled:opacity-60">
+            <QrCode className="size-5" />{busy ? '…' : copy[1]}
+          </button>
+        )}
+      </form>
+    </div>
   );
 }
