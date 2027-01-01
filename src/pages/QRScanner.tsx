@@ -1,3 +1,4 @@
+import {GuideLink} from '../components/GuideLink';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { Language } from '../types';
 import { SEO_METADATA } from '../utils/seo';
@@ -179,6 +180,7 @@ export function QRScanner({lang}: {lang: Language}) {
         <p className="border-t border-slate-100 pt-4 text-sm text-slate-600">{t.local}</p>
       </section>
       <p className="mt-6 leading-7 text-slate-600">{t.help}</p>
+      <GuideLink lang={lang} tool="scanner" />
     </article>
   );
 }

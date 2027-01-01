@@ -1,3 +1,4 @@
+import {GuideLink} from '../components/GuideLink';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import type {Language} from '../types';
 import {SEO_METADATA} from '../utils/seo';
@@ -139,5 +140,6 @@ export function BulkQR({lang}:{lang:Language}) {
       <p className="text-sm text-slate-600">{t.privacy}</p>
     </section>
     <a className={control+' mt-4 text-indigo-700 underline underline-offset-4'} href={(lang==='en'?'':'/'+lang)+'/tools/qr-scanner'}>{SEO_METADATA.scanner[lang].h1}</a>
+      <GuideLink lang={lang} tool="bulk" />
   </article>;
 }

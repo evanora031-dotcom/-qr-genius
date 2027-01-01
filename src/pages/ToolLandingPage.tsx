@@ -1,3 +1,4 @@
+import {GuideLink} from '../components/GuideLink';
 import { BusinessCards } from '../components/BusinessCards';
 import { toolsByLanguage } from '../content/toolLanding';
 import { SEO_METADATA } from '../utils/seo';
@@ -504,6 +505,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
           </div>
         </nav>
 
+        <GuideLink lang={lang} tool={tool} />
         {/* Contextual links to published Arabic guides; no false translated equivalents. */}
         {lang === 'ar' && (tool === 'business' || tool === 'wifi' || tool === 'whatsapp') && (
           <section className="pt-8 border-t border-slate-200" aria-labelledby="related-guide-title">

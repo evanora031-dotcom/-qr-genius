@@ -1,3 +1,4 @@
+import {guideRoutes} from '../src/content/guideRoutes';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -21,7 +22,7 @@ test('tracked sitemap exactly matches the sitemap published by the build', () =>
   assert.equal(publishedSource, generated);
   assert.doesNotMatch(generated, /pages\.dev/);
   const canonicalUrls = [...generated.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(canonicalUrls.length, (pages.length + 1) * languages.length + 8);
+  assert.equal(canonicalUrls.length, (pages.length + 1) * languages.length + 9 + guideRoutes.length * 2);
   assert.equal(new Set(canonicalUrls).size, canonicalUrls.length, 'Sitemap contains duplicate canonical URLs');
   for (const lang of languages) {
     const route = url('/tools/guest-connect', lang);
@@ -219,7 +220,8 @@ test('footer blog navigation respects available content languages', () => {
   const footer = read('../src/components/Footer.tsx');
   assert.ok(footer.includes("lang === 'ar' ? '/blog/' : '/en/blog/'"));
   assert.ok(footer.includes("Blog (English)"));
-  assert.ok(footer.includes("Blog (inglés)"));
+  assert.ok(footer.includes("lang === 'es' ? '/es/blog/'"));
+  assert.ok(footer.includes("Guías QR"));
   const arabic = read('../dist/blog/index.html');
   const english = read('../dist/en/blog/index.html');
   assert.ok(!arabic.includes('href="/en/blog/"'));
@@ -289,5 +291,33 @@ test('Guest Connect discovery labels match its localized page heading', () => {
     assert.ok(guestHtml.includes('<h1>' + labels[lang] + '</h1>'), `Missing localized Guest Connect heading: ${lang}`);
     assert.ok(homeHtml.includes('href="' + route + '">' + labels[lang] + '</a>'), `Missing matching Guest Connect discovery link: ${lang}`);
     assert.ok(footer.includes(labels[lang]), `Missing matching Guest Connect footer label: ${lang}`);
+  }
+});
+
+test('paired guides are reachable in both directions, localized, and have matching schema',()=>{
+  const base='https://getqrgenius.com';
+  const sitemap=read('../dist/sitemap.xml');
+  assert.equal(guideRoutes.length,6);
+  for (const lang of ['en','es'] as const) {
+    const index=read('../dist/'+lang+'/blog/index.html');
+    assert.ok(index.includes('rel="canonical" href="'+base+'/'+lang+'/blog/"'));
+    for(const route of guideRoutes) {
+      const url=route[lang], tool=(lang==='es'?'/es':'')+route.tool;
+      const article=read('../dist'+url+'.html');
+      const landing=read('../dist'+tool+'.html');
+      assert.ok(index.includes('href="'+url+'"'),url);
+      assert.ok(landing.includes('href="'+url+'"'),tool);
+      assert.ok(article.includes('href="'+tool+'"'),url);
+      assert.ok(article.includes('rel="canonical" href="'+base+url+'"'));
+      assert.ok(sitemap.includes('<loc>'+base+url+'</loc>'));
+      for(const alt of ['en','es'] as const) assert.ok(article.includes('hreflang="'+alt+'" href="'+base+route[alt]+'"'));
+      const schema=JSON.parse(article.split('<script type="application/ld+json">')[1].split('</script>')[0]);
+      assert.equal(schema['@type'],'Article');
+      assert.equal(schema.mainEntityOfPage,base+url);
+      assert.equal(schema.inLanguage,lang);
+      assert.equal(schema.headline,route.title[lang]);
+      assert.ok(article.includes('<h1>'+schema.headline+'</h1>'));
+      assert.ok(article.includes('property="og:image"'));
+    }
   }
 });

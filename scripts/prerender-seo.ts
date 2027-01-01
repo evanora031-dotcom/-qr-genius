@@ -1,3 +1,5 @@
+import {buildGuides} from './buildGuides';
+import {guideRoutes} from '../src/content/guideRoutes';
 import { QRScanner } from '../src/pages/QRScanner';
 import { BulkQR } from '../src/pages/BulkQR';
 import { MenuCards } from '../src/pages/MenuCards';
@@ -234,6 +236,9 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
     ar: { wifi: 'كيفية إنشاء رمز Wi-Fi QR للضيوف', whatsapp: 'كيفية إنشاء رمز QR لواتساب للعملاء', business: 'كيفية إنشاء رمز QR لبطاقة العمل' }
   } as const;
   const guidePage = page === 'wifi' || page === 'whatsapp' || page === 'business' ? page : null;
+  const extraGuide = guideRoutes.find(r=>r.key===page);
+  const extraLink = guidePage && extraGuide && (locale==='en'||locale==='es')
+    ? '<p><a href="'+extraGuide[locale]+'">'+escapeHtml(extraGuide.title[locale])+'</a></p>' : '';
   const guideLink = guidePage && (locale === 'en' || locale === 'ar')
     ? '<p><a href="' + escapeHtml(guidePaths[locale][guidePage]) + '">' + escapeHtml(guideLabels[locale][guidePage]) + '</a></p>'
     : '';
@@ -295,7 +300,7 @@ function renderStaticContent(locale: typeof locales[number], page: typeof pages[
   return '<section class="seo-static-content" aria-label="' + escapeHtml(meta.h1) + '">' +
     breadcrumbHtml +
     '<h1>' + escapeHtml(meta.h1) + '</h1>' +
-    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + practicalGuide + contactGuide + questionsHtml + fileGuideHtml + compressionTips + imagePdfFaqHtml + guideLink +
+    '<p>' + escapeHtml(meta.description) + '</p>' + (page === 'url' ? renderToStaticMarkup(createElement(UrlExample, { lang: locale })) : '') + supportingSection + practicalGuide + contactGuide + questionsHtml + fileGuideHtml + compressionTips + imagePdfFaqHtml + guideLink + extraLink +
     (page === 'business' ? renderToStaticMarkup(createElement(BusinessCardScanGuide, { lang: locale })) : '') +
     navigationHtml + '</section>';
 }
@@ -419,11 +424,13 @@ const sitemapEntries = pages.flatMap((page) =>
   })
 );
 
-const blogPairs = [
-  { en: '/en/blog/', ar: '/blog/' },
+await buildGuides(distDir,baseUrl);
+const blogPairs: Array<Record<string,string> & {en:string}> = [
+  { en: '/en/blog/', ar: '/blog/', es: '/es/blog/' },
   { en: '/en/blog/how-to-make-business-card-qr-code', ar: '/blog/business-card-qr-code-guide' },
   { en: '/en/blog/how-to-make-wifi-qr-code-for-guests', ar: '/blog/wifi-qr-code-for-guests' },
   { en: '/en/blog/how-to-create-whatsapp-qr-code-for-customers', ar: '/blog/whatsapp-qr-code-for-customers' },
+  ...guideRoutes.map(({en,es})=>({en,es})),
 ];
 const blogEntries: string[] = [];
 for (const pair of blogPairs) {
@@ -434,7 +441,7 @@ for (const pair of blogPairs) {
   for (const route of Object.values(pair)) {
     const file = path.join(distDir, route.endsWith('/') ? route + 'index.html' : route + '.html');
     const source = await readFile(file, 'utf8');
-    const card = pair.en.endsWith('/') ? 'image' : pair.en.includes('business-card') ? 'business' : pair.en.includes('wifi') ? 'wifi' : 'whatsapp';
+    const card = pair.es ? 'image' : pair.en.endsWith('/') ? 'image' : pair.en.includes('business-card') ? 'business' : pair.en.includes('wifi') ? 'wifi' : 'whatsapp';
     const image = baseUrl + '/og-' + card + '.png';
     const label = source.match(/<title>(.*?)<\/title>/)?.[1] || 'QR Genius';
     let html = setHeadTag(source, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${image}">`);

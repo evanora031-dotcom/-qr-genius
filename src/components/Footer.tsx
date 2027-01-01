@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
                   {t.footer.aboutUs}
                 </a>
               </li>
-              <li><a href={lang === 'ar' ? '/blog/' : '/en/blog/'} lang={lang === 'ar' ? 'ar' : 'en'} hrefLang={lang === 'ar' ? 'ar' : 'en'} className="hover:text-indigo-400 transition-colors">{lang === 'ar' ? 'المدونة' : lang === 'fr' ? 'Blog (English)' : lang === 'es' ? 'Blog (inglés)' : 'Blog'}</a></li>
+              <li><a href={lang === 'es' ? '/es/blog/' : lang === 'ar' ? '/blog/' : '/en/blog/'} lang={lang === 'ar' || lang === 'es' ? lang : 'en'} hrefLang={lang === 'ar' || lang === 'es' ? lang : 'en'} className="hover:text-indigo-400 transition-colors">{lang === 'ar' ? 'المدونة' : lang === 'fr' ? 'Blog (English)' : lang === 'es' ? 'Guías QR' : 'Blog'}</a></li>
               <li>
                 <a href={localizedHref('faq', lang)} onClick={(event) => { event.preventDefault(); handleLink('faq'); }} className="hover:text-indigo-400 transition-colors">
                   {t.footer.faq}
