@@ -54,6 +54,11 @@ test('the four quick formats come before scanner and bulk links on every homepag
     const choices = html.slice(start, field);
     assert.equal(choices.match(/aria-pressed="true"/g)?.length, 1);
     assert.equal(choices.match(/aria-pressed="false"/g)?.length, 3);
+    for (const gradient of ['url-globe-grad', 'wifi-dot-grad', 'wa-bubble-grad', 'vcard-body']) {
+      const ids = Array.from(html.matchAll(/id="([^"]+)"/g), m => m[1]).filter(id => id.endsWith('-' + gradient));
+      assert.equal(new Set(ids).size, ids.length, 'Gradient IDs must be unique for ' + gradient);
+      assert.ok(ids.some(id => choices.includes('url(#' + id + ')')), 'Missing quick icon ' + gradient);
+    }
     for (const name of ['URL', 'Wi-Fi', prefix === '/ar' ? 'واتساب' : 'WhatsApp', 'vCard']) {
       assert.ok(choices.includes(name), prefix + ' missing ' + name);
     }
