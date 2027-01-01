@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link2, Wifi, MessageCircle, Contact, QrCode, Download } from 'lucide-react';
+import { Url3DIcon, Wifi3DIcon, Whatsapp3DIcon, VCard3DIcon } from './icons/Category3DIcon';
+import { QrCode, Download } from 'lucide-react';
 import type { Language } from '../types';
 import { webLink } from '../utils/webLink';
 
@@ -18,7 +19,7 @@ const fields = {
 };
 
 const modes = [
-  ['url', 'URL', Link2], ['wifi', 'Wi-Fi', Wifi], ['whatsapp', 'WhatsApp', MessageCircle], ['business', 'vCard', Contact]
+  ['url', 'URL', Url3DIcon], ['wifi', 'Wi-Fi', Wifi3DIcon], ['whatsapp', 'WhatsApp', Whatsapp3DIcon], ['business', 'vCard', VCard3DIcon]
 ] as const;
 type Mode = typeof modes[number][0];
 
@@ -86,8 +87,11 @@ export function QuickLinkQR({ lang }: { lang: Language }) {
         {modes.map(([key, label, Icon]) => (
           <button key={key} type="button" disabled={busy} aria-pressed={mode === key}
             onClick={() => { if (mode !== key) { clear(); setMode(key); } }}
-            className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-600 hover:bg-indigo-50 aria-pressed:bg-indigo-100 aria-pressed:text-indigo-800 aria-pressed:ring-1 aria-pressed:ring-indigo-300 min-[375px]:text-xs sm:text-sm">
-            <Icon aria-hidden="true" className="size-5" />{key === 'whatsapp' && lang === 'ar' ? 'واتساب' : label}
+            className="group flex min-h-[76px] flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:bg-indigo-50 aria-pressed:bg-indigo-100 aria-pressed:text-indigo-800 aria-pressed:ring-1 aria-pressed:ring-indigo-300 min-[375px]:text-xs sm:text-sm">
+            <span aria-hidden="true" className="pointer-events-none block motion-safe:transition-transform motion-safe:group-hover:scale-105">
+              <Icon size={44} className="size-10 sm:size-11" />
+            </span>
+            {key === 'whatsapp' && lang === 'ar' ? 'واتساب' : label}
           </button>
         ))}
       </div>

@@ -15,33 +15,35 @@ interface Category3DIconProps {
  */
 
 // 1. URL - 3D Glass Globe with Floating Golden Link Ring
-export const Url3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => (
+export const Url3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => {
+  const uid = React.useId();
+  return (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <defs>
-      <radialGradient id="url-globe-grad" cx="35%" cy="30%" r="65%">
+      <radialGradient id={`${uid}-url-globe-grad`} cx="35%" cy="30%" r="65%">
         <stop offset="0%" stopColor="#818CF8" />
         <stop offset="45%" stopColor="#4F46E5" />
         <stop offset="85%" stopColor="#3730A3" />
         <stop offset="100%" stopColor="#1E1B4B" />
       </radialGradient>
-      <linearGradient id="url-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-url-ring-grad`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#38BDF8" />
         <stop offset="50%" stopColor="#0284C7" />
         <stop offset="100%" stopColor="#0369A1" />
       </linearGradient>
-      <linearGradient id="url-specular" x1="20%" y1="10%" x2="50%" y2="50%">
+      <linearGradient id={`${uid}-url-specular`} x1="20%" y1="10%" x2="50%" y2="50%">
         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
         <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
       </linearGradient>
-      <filter id="url-shadow" x="4" y="44" width="56" height="18" filterUnits="userSpaceOnUse">
+      <filter id={`${uid}-url-shadow`} x="4" y="44" width="56" height="18" filterUnits="userSpaceOnUse">
         <feGaussianBlur stdDeviation="3" />
       </filter>
     </defs>
     {/* Base Ambient Occlusion Shadow */}
-    <ellipse cx="32" cy="54" rx="20" ry="5" fill="#1E1B4B" fillOpacity="0.25" filter="url(#url-shadow)" />
+    <ellipse cx="32" cy="54" rx="20" ry="5" fill="#1E1B4B" fillOpacity="0.25" filter={`url(#${uid}-url-shadow)`} />
     
     {/* 3D Sphere Body */}
-    <circle cx="32" cy="30" r="22" fill="url(#url-globe-grad)" />
+    <circle cx="32" cy="30" r="22" fill={`url(#${uid}-url-globe-grad)`} />
     
     {/* Dimensional Longitude & Latitude Rings */}
     <ellipse cx="32" cy="30" rx="9" ry="22" stroke="#A5B4FC" strokeWidth="1.75" strokeOpacity="0.65" strokeDasharray="3 1" />
@@ -50,28 +52,31 @@ export const Url3DIcon: React.FC<{ size?: number; className?: string }> = ({ siz
     <path d="M12 37C18 33 46 33 52 37" stroke="#A5B4FC" strokeWidth="1.5" strokeOpacity="0.45" />
     
     {/* Floating 3D Diagonal Link Ring */}
-    <ellipse cx="32" cy="30" rx="26" ry="10" transform="rotate(-30 32 30)" stroke="url(#url-ring-grad)" strokeWidth="4" strokeLinecap="round" />
+    <ellipse cx="32" cy="30" rx="26" ry="10" transform="rotate(-30 32 30)" stroke={`url(#${uid}-url-ring-grad)`} strokeWidth="4" strokeLinecap="round" />
     
     {/* Top Specular Gloss Highlight */}
-    <ellipse cx="26" cy="18" rx="8" ry="4" transform="rotate(-25 26 18)" fill="url(#url-specular)" />
+    <ellipse cx="26" cy="18" rx="8" ry="4" transform="rotate(-25 26 18)" fill={`url(#${uid}-url-specular)`} />
   </svg>
-);
+  );
+};
 
 // 2. Wi-Fi - 3D Floating Signal Beacon & Emitting Waves
-export const Wifi3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => (
+export const Wifi3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => {
+  const uid = React.useId();
+  return (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <defs>
-      <radialGradient id="wifi-dot-grad" cx="35%" cy="30%" r="70%">
+      <radialGradient id={`${uid}-wifi-dot-grad`} cx="35%" cy="30%" r="70%">
         <stop offset="0%" stopColor="#C084FC" />
         <stop offset="50%" stopColor="#9333EA" />
         <stop offset="100%" stopColor="#581C87" />
       </radialGradient>
-      <linearGradient id="wifi-wave-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-wifi-wave-grad-1`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#E9D5FF" />
         <stop offset="50%" stopColor="#A855F7" />
         <stop offset="100%" stopColor="#7E22CE" />
       </linearGradient>
-      <linearGradient id="wifi-wave-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-wifi-wave-grad-2`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#DDD6FE" />
         <stop offset="50%" stopColor="#8B5CF6" />
         <stop offset="100%" stopColor="#6D28D9" />
@@ -83,7 +88,7 @@ export const Wifi3DIcon: React.FC<{ size?: number; className?: string }> = ({ si
     {/* Outer Dimensional Wave */}
     <path 
       d="M10 20C22 7 42 7 54 20" 
-      stroke="url(#wifi-wave-grad-1)" 
+      stroke={`url(#${uid}-wifi-wave-grad-1)`} 
       strokeWidth="5.5" 
       strokeLinecap="round" 
     />
@@ -98,7 +103,7 @@ export const Wifi3DIcon: React.FC<{ size?: number; className?: string }> = ({ si
     {/* Middle Dimensional Wave */}
     <path 
       d="M17 28C25 19 39 19 47 28" 
-      stroke="url(#wifi-wave-grad-2)" 
+      stroke={`url(#${uid}-wifi-wave-grad-2)`} 
       strokeWidth="5.5" 
       strokeLinecap="round" 
     />
@@ -113,28 +118,31 @@ export const Wifi3DIcon: React.FC<{ size?: number; className?: string }> = ({ si
     {/* Inner Dimensional Wave */}
     <path 
       d="M24 36C28 31 36 31 40 36" 
-      stroke="url(#wifi-wave-grad-1)" 
+      stroke={`url(#${uid}-wifi-wave-grad-1)`} 
       strokeWidth="5" 
       strokeLinecap="round" 
     />
 
     {/* 3D Center Sphere Beacon */}
-    <circle cx="32" cy="46" r="6.5" fill="url(#wifi-dot-grad)" />
+    <circle cx="32" cy="46" r="6.5" fill={`url(#${uid}-wifi-dot-grad)`} />
     <circle cx="30" cy="44" r="2.2" fill="#FFFFFF" fillOpacity="0.8" />
   </svg>
-);
+  );
+};
 
 // 3. WhatsApp - 3D Glossy Chat Sphere with Dimensional Handset
-export const Whatsapp3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => (
+export const Whatsapp3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => {
+  const uid = React.useId();
+  return (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <defs>
-      <radialGradient id="wa-bubble-grad" cx="35%" cy="30%" r="70%">
+      <radialGradient id={`${uid}-wa-bubble-grad`} cx="35%" cy="30%" r="70%">
         <stop offset="0%" stopColor="#4ADE80" />
         <stop offset="45%" stopColor="#22C55E" />
         <stop offset="85%" stopColor="#16A34A" />
         <stop offset="100%" stopColor="#14532D" />
       </radialGradient>
-      <linearGradient id="wa-phone-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-wa-phone-grad`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#FFFFFF" />
         <stop offset="100%" stopColor="#DCFCE7" />
       </linearGradient>
@@ -145,7 +153,7 @@ export const Whatsapp3DIcon: React.FC<{ size?: number; className?: string }> = (
     {/* 3D Chat Bubble */}
     <path
       d="M32 10C19.85 10 10 19.85 10 32C10 36.2 11.2 40.1 13.2 43.5L11 53L20.8 50.9C24.1 52.9 27.9 54 32 54C44.15 54 54 44.15 54 32C54 19.85 44.15 10 32 10Z"
-      fill="url(#wa-bubble-grad)"
+      fill={`url(#${uid}-wa-bubble-grad)`}
     />
 
     {/* Glossy Rim Highlight */}
@@ -160,22 +168,25 @@ export const Whatsapp3DIcon: React.FC<{ size?: number; className?: string }> = (
     {/* 3D Phone Handset Icon */}
     <path
       d="M41 38.5C40.3 40.4 37.8 41.9 35.8 42.4C34.4 42.7 32.6 42.9 26.6 40.4C18.9 37.2 13.9 29.4 13.5 28.9C13.1 28.4 10.4 24.7 10.4 20.9C10.4 17.1 12.3 15.2 13.1 14.4C13.7 13.8 14.5 13.6 15 13.6C15.4 13.6 15.8 13.6 16.1 13.6C16.9 13.7 17.3 13.8 17.8 15C18.4 16.5 19.9 20.2 20.1 20.6C20.3 21 20.4 21.4 20.2 21.9C20 22.4 19.8 22.6 19.4 23.1C19 23.5 18.7 23.8 18.3 24.3C17.9 24.8 17.5 25.3 18 26.1C18.5 26.9 20.1 29.6 22.5 31.8C25.7 34.6 28.3 35.5 29.2 35.9C30 36.2 30.8 36.1 31.4 35.5C32.1 34.7 33 33.4 33.9 32.2C34.5 31.3 35.3 31.4 36.2 31.8C37.1 32.1 42 34.5 43 35C44 35.5 44.7 35.7 44.9 36.1C45.1 36.5 45.1 38.6 44.2 39.5L41 38.5Z"
-      transform="scale(0.8) translate(7, 5)"
-      fill="url(#wa-phone-grad)"
+      transform="translate(10.5 10) scale(0.78)"
+      fill={`url(#${uid}-wa-phone-grad)`}
     />
   </svg>
-);
+  );
+};
 
 // 4. vCard - 3D Isometric ID Card with Lanyard & Avatar
-export const VCard3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => (
+export const VCard3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => {
+  const uid = React.useId();
+  return (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <defs>
-      <linearGradient id="vcard-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-vcard-body`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#38BDF8" />
         <stop offset="50%" stopColor="#0284C7" />
         <stop offset="100%" stopColor="#0369A1" />
       </linearGradient>
-      <linearGradient id="vcard-badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id={`${uid}-vcard-badge`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#F8FAFC" />
         <stop offset="100%" stopColor="#E2E8F0" />
       </linearGradient>
@@ -188,13 +199,13 @@ export const VCard3DIcon: React.FC<{ size?: number; className?: string }> = ({ s
     <path d="M30 6L32 2L34 6" stroke="#475569" strokeWidth="2" strokeLinecap="round" />
 
     {/* 3D Main Card Body */}
-    <rect x="14" y="10" width="36" height="46" rx="6" fill="url(#vcard-body)" />
+    <rect x="14" y="10" width="36" height="46" rx="6" fill={`url(#${uid}-vcard-body)`} />
 
     {/* Bevel Edge */}
     <rect x="14.75" y="10.75" width="34.5" height="44.5" rx="5.25" stroke="#BAE6FD" strokeWidth="1.2" strokeOpacity="0.8" />
 
     {/* Photo Badge */}
-    <rect x="23" y="18" width="18" height="18" rx="4" fill="url(#vcard-badge)" />
+    <rect x="23" y="18" width="18" height="18" rx="4" fill={`url(#${uid}-vcard-badge)`} />
     <circle cx="32" cy="24" r="4.5" fill="#0284C7" />
     <path d="M26 34C26 30.5 28.5 29 32 29C35.5 29 38 30.5 38 34" fill="#0284C7" />
 
@@ -203,7 +214,8 @@ export const VCard3DIcon: React.FC<{ size?: number; className?: string }> = ({ s
     <rect x="23" y="45" width="18" height="2.5" rx="1.25" fill="#BAE6FD" />
     <rect x="26" y="50" width="12" height="2" rx="1" fill="#BAE6FD" fillOpacity="0.8" />
   </svg>
-);
+  );
+};
 
 // 5. Plain Text - 3D Layered Isometric Notepad
 export const Text3DIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className = '' }) => (
