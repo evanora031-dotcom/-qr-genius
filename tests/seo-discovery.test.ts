@@ -321,3 +321,24 @@ test('paired guides are reachable in both directions, localized, and have matchi
     }
   }
 });
+
+test('English home and about search snippets match their social previews', () => {
+  for (const [page, path] of [
+    ['home', '../index.html'],
+    ['home', '../dist/index.html'],
+    ['about', '../dist/about.html'],
+  ] as const) {
+    const html = read(path);
+    const { title, description } = SEO_METADATA[page].en;
+    assert.ok(html.includes(`<title>${title}</title>`), path);
+    for (const [tag, value] of [
+      ['name="description"', description],
+      ['property="og:title"', title],
+      ['property="og:description"', description],
+      ['name="twitter:title"', title],
+      ['name="twitter:description"', description],
+    ]) {
+      assert.ok(html.includes(`<meta ${tag} content="${value}"`), path + ' ' + tag);
+    }
+  }
+});
