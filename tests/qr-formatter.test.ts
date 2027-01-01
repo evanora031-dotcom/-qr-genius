@@ -121,3 +121,11 @@ test('WhatsApp validates prefixes and lengths while respecting national dialing 
   assert.equal(link('+٢١٢', '٠٦١٢٣٤٥٦٧٨'), 'https://wa.me/212612345678');
   assert.equal(link('39', '0612345678'), 'https://wa.me/390612345678');
 });
+
+test('WEP retains the hidden flag and escapes the network name and password', () => {
+  for (const hidden of [true, false]) {
+    const data = { ssid: 'Cafe;2', password: 'a:bcd', encryption: 'WEP' as const, hidden };
+    assert.equal(formatWifi(data), `WIFI:T:WEP;S:Cafe\\;2;P:a\\:bcd;H:${hidden};;`);
+    assert.equal(formatWifi({...data, password: ''}), '');
+  }
+});

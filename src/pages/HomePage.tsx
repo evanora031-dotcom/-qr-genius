@@ -1,12 +1,9 @@
+import { QuickActionIcon } from '../components/icons/QuickActionIcon';
 import { QuickLinkQR } from '../components/QuickLinkQR';
 import React from 'react';
 import { 
-  ScanLine, 
   ArrowRight, 
-  ShieldCheck, 
-
-  Layers, 
-
+  ShieldCheck,
   Globe,
   Wifi,
   MessageSquare,
@@ -67,13 +64,13 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
           </p>
           <div className="mx-auto mt-3 grid max-w-xl grid-cols-2 gap-3">
             <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/qr-scanner'}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-white px-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
-              <ScanLine aria-hidden="true" className="size-5 shrink-0" />
+              className="flex min-h-14 items-center justify-center gap-1.5 rounded-xl border border-indigo-100 bg-white px-1 text-xs min-[360px]:text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+              <QuickActionIcon type="scan" />
               {{ en: 'Scan QR', ar: 'مسح رمز QR', fr: 'Scanner un QR', es: 'Leer QR' }[lang]}
             </a>
             <a href={(lang === 'en' ? '' : '/' + lang) + '/tools/bulk-qr-generator'}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-white px-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
-              <Layers aria-hidden="true" className="size-5 shrink-0" />
+              className="flex min-h-14 items-center justify-center gap-1.5 rounded-xl border border-indigo-100 bg-white px-1 text-xs min-[360px]:text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+              <QuickActionIcon type="bulk" />
               {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
             </a>
           </div>
