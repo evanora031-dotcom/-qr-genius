@@ -82,3 +82,16 @@ test('home includes localized color options, a marked example and the full studi
     assert.ok(html.includes('href="' + prefix + '/generator"'));
   }
 });
+
+test('each homepage has a single set of six task links with the correct locale', () => {
+  for (const prefix of ['', '/ar', '/fr', '/es']) {
+    const html = read('../dist' + prefix + '/index.html');
+    const cards = html.split('data-quick-tools="primary"')[1]?.split('</section>')[0];
+    assert.ok(cards);
+    const hrefs = [...cards.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    for (const slug of ['menu-qr-code','wifi','business-vcard','whatsapp','url','guest-connect']) {
+      const url = prefix + '/tools/' + slug;
+      assert.equal(hrefs.filter(href => href === url).length, 1, url);
+    }
+  }
+});

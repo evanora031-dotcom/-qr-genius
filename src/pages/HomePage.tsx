@@ -2,9 +2,7 @@ import { QuickActionIcon } from '../components/icons/QuickActionIcon';
 import { QuickLinkQR } from '../components/QuickLinkQR';
 import React from 'react';
 import { 
-  ArrowRight, 
   ShieldCheck,
-  MessageSquare,
   Palette,
   ChevronRight,
   ImageDown,
@@ -24,12 +22,6 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
   const homeFaq = homeFaqByLanguage[lang];
-  const featureCards: {type: QRType; titleKey: string}[] = [
-    { type: 'url', titleKey: lang === 'ar' ? 'رابط موقع إلكتروني' : lang === 'fr' ? 'Lien de site web' : lang === 'es' ? 'Enlace de sitio web' : 'Website URL' },
-    { type: 'wifi', titleKey: lang === 'ar' ? 'شبكة Wi-Fi' : 'Wi-Fi' },
-    { type: 'whatsapp', titleKey: lang === 'ar' ? 'محادثة واتساب' : lang === 'fr' ? 'Discussion WhatsApp' : lang === 'es' ? 'Chat de WhatsApp' : 'WhatsApp Chat' },
-    { type: 'vcard', titleKey: lang === 'ar' ? 'جهة اتصال vCard' : lang === 'fr' ? 'Contact vCard' : lang === 'es' ? 'Contacto vCard' : 'vCard Contact' },
-  ];
 
   return (
     <div className="w-full overflow-x-hidden">
@@ -65,33 +57,50 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
         </div>
       </section>
 
-      {/* Featured Tools Grid */}
-      <section className="py-9 bg-white border-y border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between mb-3">
+      <section className="border-y border-slate-200 bg-white py-6 sm:py-9">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-              {{en:'Customize your QR code',ar:'خصّص تصميم رمزك',fr:'Personnalisez votre QR code',es:'Personaliza tu código QR'}[lang]}
+            {lang === 'ar' ? 'أين يمكن استخدام رموز QR؟' : lang === 'fr' ? 'Où utiliser les QR codes ?' : lang === 'es' ? '¿Dónde puedes usar códigos QR?' : 'Designed for Real-World Scenarios'}
             </h2>
             <a href={(lang === 'en' ? '' : '/' + lang) + '/generator'}
               className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-indigo-700 hover:underline">
               <Palette size={17} />
               {{ en:'All 12 formats in QR Studio', ar:'عرض الأنواع الـ12 في استوديو QR', fr:'Les 12 formats du studio QR', es:'Los 12 formatos de QR Studio' }[lang]}
-              <ArrowRight size={16} className="rtl:rotate-180" />
+              <ChevronRight size={16} className="rtl:rotate-180" />
             </a>
           </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {featureCards.map((card) => {
+          <div data-quick-tools="primary" className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
+            {([
+              { title: lang === 'ar' ? 'قوائم المطاعم' : lang === 'fr' ? 'Menus de restaurant' : lang === 'es' ? 'Menús de restaurantes' : 'Restaurant menus', body: lang === 'ar' ? 'وجّه الزبائن إلى قائمة رقمية محدثة بدلاً من طباعة صفحات كثيرة.' : lang === 'fr' ? 'Dirigez les clients vers un menu numérique plutôt que d’imprimer de nombreuses pages.' : lang === 'es' ? 'Dirige a los clientes a un menú digital en lugar de imprimir muchas páginas.' : 'Send diners to a mobile menu instead of printing multiple menu pages.', path: '/tools/menu-qr-code', page: 'menu' as PageId },
+              { title: lang === 'ar' ? 'شبكات ضيوف الفنادق' : lang === 'fr' ? 'Wi-Fi des hôtels' : lang === 'es' ? 'Wi-Fi para huéspedes' : 'Hotel guest Wi-Fi', body: lang === 'ar' ? 'سهّل اتصال النزلاء بشبكة ضيوف منفصلة دون كتابة كلمة المرور.' : lang === 'fr' ? 'Aidez les clients à rejoindre un réseau invité sans saisir le mot de passe.' : lang === 'es' ? 'Facilita que los huéspedes se conecten a una red separada sin escribir la contraseña.' : 'Help guests join a separate network without typing the password.', path: '/tools/wifi', page: 'wifi' as PageId },
+              { title: lang === 'ar' ? 'بطاقات العمل' : lang === 'fr' ? 'Cartes de visite' : lang === 'es' ? 'Tarjetas de visita' : 'Business cards', body: lang === 'ar' ? 'اجمع الاسم والهاتف والبريد الإلكتروني في بطاقة اتصال يمكن حفظها.' : lang === 'fr' ? 'Réunissez nom, téléphone et e-mail dans une fiche contact à enregistrer.' : lang === 'es' ? 'Reúne nombre, teléfono y correo en una ficha de contacto que se puede guardar.' : 'Let people save your name, phone and email as a contact.', path: '/tools/business-vcard', page: 'business' as PageId },
+              { title: lang === 'ar' ? 'دعم العملاء' : lang === 'fr' ? 'Service client' : lang === 'es' ? 'Atención al cliente' : 'Customer support', body: lang === 'ar' ? 'افتح محادثة واتساب مع رقم عملك ورسالة بداية اختيارية.' : lang === 'fr' ? 'Ouvrez une discussion WhatsApp avec votre numéro professionnel et un message facultatif.' : lang === 'es' ? 'Abre un chat de WhatsApp con tu número de empresa y un mensaje opcional.' : 'Open a WhatsApp chat with your business number and an optional starter message.', path: '/tools/whatsapp', page: 'whatsapp' as PageId },
+              { title: lang === 'ar' ? 'الفعاليات والملصقات' : lang === 'fr' ? 'Événements et affiches' : lang === 'es' ? 'Eventos y carteles' : 'Events and posters', body: lang === 'ar' ? 'شارك برنامج الفعالية أو التسجيل أو خريطة المكان عبر رابط واحد.' : lang === 'fr' ? 'Partagez le programme, l’inscription ou le plan d’un événement avec un seul lien.' : lang === 'es' ? 'Comparte el programa, el registro o el mapa de un evento con un solo enlace.' : 'Share an event schedule, registration page or venue map with one link.', path: '/tools/url', page: 'url' as PageId },
+              { title: lang === 'ar' ? 'طلبات غرف الإقامة' : lang === 'fr' ? 'Demandes en chambre' : lang === 'es' ? 'Solicitudes desde la habitación' : 'Room service requests', body: lang === 'ar' ? 'أنشئ بطاقات غرف متعددة اللغات لفتح طلب جاهز عبر واتساب.' : lang === 'fr' ? 'Créez des cartes multilingues pour envoyer une demande préremplie sur WhatsApp.' : lang === 'es' ? 'Crea tarjetas multilingües para abrir solicitudes preparadas en WhatsApp.' : 'Create multilingual room cards that open a prepared WhatsApp request.', path: '/tools/guest-connect', page: null }
+            ] as Array<{ title: string; body: string; path: string; page: PageId | null }>).map((item) => {
+              const href = `${lang === 'en' ? '' : `/${lang}`}${item.path}`;
+              const icon = item.page === 'business' ? 'vcard' : item.page === 'menu' ? 'text' :
+                item.page === 'wifi' || item.page === 'whatsapp' || item.page === 'url' ? item.page : 'sms';
               return (
-                <a
-                  key={card.type}
-                  href={`${lang === 'en' ? '' : `/${lang}`}/${card.type === 'url' ? 'tools/url' : card.type === 'wifi' ? 'tools/wifi' : card.type === 'whatsapp' ? 'tools/whatsapp' : 'tools/business-vcard'}`}
-                  onClick={(event) => { event.preventDefault(); onNavigate(card.type === 'url' ? 'url' : card.type === 'wifi' ? 'wifi' : card.type === 'whatsapp' ? 'whatsapp' : 'business'); }}
-                  className="group flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-2 transition hover:border-indigo-300 hover:shadow-md sm:gap-2 sm:p-4"
-                >
-                  <Category3DIcon type={card.type} size={36} animateHover={false} />
-                  <h3 className="flex-1 text-xs font-semibold text-slate-800 group-hover:text-indigo-700 sm:text-sm">{card.titleKey}</h3>
-                  <ChevronRight className="hidden size-4 shrink-0 text-indigo-600 rtl:rotate-180 sm:block" />
+                <a key={item.path} href={href}
+                  onClick={item.page ? (event) => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    onNavigate(item.page!);
+                  } : undefined}
+                  className="group min-w-0 rounded-2xl border border-slate-200 bg-white p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 focus-visible:ring-2 focus-visible:ring-indigo-500 sm:p-4">
+                  <div className="flex items-center justify-between">
+                    <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center">
+                      <Category3DIcon type={icon} size={36} animateHover={false} />
+                    </span>
+                    <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-slate-500 group-hover:text-indigo-700 rtl:rotate-180" />
+                  </div>
+                  <h3 className="mt-1 text-sm font-semibold text-slate-900 [overflow-wrap:anywhere] sm:text-base">{item.title}</h3>
+                  <p className="mt-1 text-xs text-slate-600 sm:hidden">
+                    {{text:({en:'Menu QR',ar:'رمز القائمة',fr:'QR menu',es:'QR de menú'})[lang], wifi:'Wi-Fi', vcard:'vCard', whatsapp:'WhatsApp', url:'URL', sms:'Guest Connect'}[icon]}
+                  </p>
+                  <p className="mt-1 hidden text-sm leading-relaxed text-slate-600 sm:block">{item.body}</p>
                 </a>
               );
             })}
@@ -107,21 +116,12 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
               ] as const).map((tool) => (
                 <a key={tool.page} href={`${lang === 'en' ? '' : `/${lang}`}/tools/${tool.path}`}
                   onClick={(event) => { event.preventDefault(); onNavigate(tool.page); }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3 text-xs sm:px-4 sm:text-sm font-semibold text-indigo-700 hover:bg-indigo-50 hover:border-indigo-300 transition-colors min-h-[44px]">
+                  className="flex min-w-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3 text-xs sm:px-4 sm:text-sm font-semibold text-indigo-700 hover:bg-indigo-50 hover:border-indigo-300 transition-colors min-h-[44px]">
                   <tool.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{tool.label[lang]}</span> <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{tool.label[lang]}</span> <ChevronRight className="hidden size-4 shrink-0 rtl:rotate-180 sm:block" aria-hidden="true" />
                 </a>
               ))}
             </div>
-          </div>
-        <div className="mt-4 text-center text-sm">
-              <a
-                href={`${lang === 'en' ? '' : '/' + lang}/tools/guest-connect`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-indigo-700 underline underline-offset-4 hover:text-indigo-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
-              >
-                <MessageSquare aria-hidden="true" className="h-4 w-4 shrink-0" />
-                <span><bdi>Guest Connect</bdi> · {{ ar: 'بطاقات طلبات النزلاء', en: 'Guest request cards', fr: 'Cartes de demandes des clients', es: 'Tarjetas de solicitudes para huéspedes' }[lang]}</span>
-              </a>
           </div>
         </div>
       </section>
@@ -131,33 +131,6 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
         <AdPlacement lang={lang} format="horizontal-leaderboard" />
       </div>
 
-      {/* Real-world use cases with direct paths to the relevant tool */}
-      <section className="py-10 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {lang === 'ar' ? 'أين يمكن استخدام رموز QR؟' : lang === 'fr' ? 'Où utiliser les QR codes ?' : lang === 'es' ? '¿Dónde puedes usar códigos QR?' : 'Designed for Real-World Scenarios'}
-          </h2>
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {([
-              { title: lang === 'ar' ? 'قوائم المطاعم' : lang === 'fr' ? 'Menus de restaurant' : lang === 'es' ? 'Menús de restaurantes' : 'Restaurant menus', body: lang === 'ar' ? 'وجّه الزبائن إلى قائمة رقمية محدثة بدلاً من طباعة صفحات كثيرة.' : lang === 'fr' ? 'Dirigez les clients vers un menu numérique plutôt que d’imprimer de nombreuses pages.' : lang === 'es' ? 'Dirige a los clientes a un menú digital en lugar de imprimir muchas páginas.' : 'Send diners to a mobile menu instead of printing multiple menu pages.', path: '/tools/menu-qr-code', page: 'menu' as PageId },
-              { title: lang === 'ar' ? 'شبكات ضيوف الفنادق' : lang === 'fr' ? 'Wi-Fi des hôtels' : lang === 'es' ? 'Wi-Fi para huéspedes' : 'Hotel guest Wi-Fi', body: lang === 'ar' ? 'سهّل اتصال النزلاء بشبكة ضيوف منفصلة دون كتابة كلمة المرور.' : lang === 'fr' ? 'Aidez les clients à rejoindre un réseau invité sans saisir le mot de passe.' : lang === 'es' ? 'Facilita que los huéspedes se conecten a una red separada sin escribir la contraseña.' : 'Help guests join a separate network without typing the password.', path: '/tools/wifi', page: 'wifi' as PageId },
-              { title: lang === 'ar' ? 'بطاقات العمل' : lang === 'fr' ? 'Cartes de visite' : lang === 'es' ? 'Tarjetas de visita' : 'Business cards', body: lang === 'ar' ? 'اجمع الاسم والهاتف والبريد الإلكتروني في بطاقة اتصال يمكن حفظها.' : lang === 'fr' ? 'Réunissez nom, téléphone et e-mail dans une fiche contact à enregistrer.' : lang === 'es' ? 'Reúne nombre, teléfono y correo en una ficha de contacto que se puede guardar.' : 'Let people save your name, phone and email as a contact.', path: '/tools/business-vcard', page: 'business' as PageId },
-              { title: lang === 'ar' ? 'دعم العملاء' : lang === 'fr' ? 'Service client' : lang === 'es' ? 'Atención al cliente' : 'Customer support', body: lang === 'ar' ? 'افتح محادثة واتساب مع رقم عملك ورسالة بداية اختيارية.' : lang === 'fr' ? 'Ouvrez une discussion WhatsApp avec votre numéro professionnel et un message facultatif.' : lang === 'es' ? 'Abre un chat de WhatsApp con tu número de empresa y un mensaje opcional.' : 'Open a WhatsApp chat with your business number and an optional starter message.', path: '/tools/whatsapp', page: 'whatsapp' as PageId },
-              { title: lang === 'ar' ? 'الفعاليات والملصقات' : lang === 'fr' ? 'Événements et affiches' : lang === 'es' ? 'Eventos y carteles' : 'Events and posters', body: lang === 'ar' ? 'شارك برنامج الفعالية أو التسجيل أو خريطة المكان عبر رابط واحد.' : lang === 'fr' ? 'Partagez le programme, l’inscription ou le plan d’un événement avec un seul lien.' : lang === 'es' ? 'Comparte el programa, el registro o el mapa de un evento con un solo enlace.' : 'Share an event schedule, registration page or venue map with one link.', path: '/tools/url', page: 'url' as PageId },
-              { title: lang === 'ar' ? 'طلبات غرف الإقامة' : lang === 'fr' ? 'Demandes en chambre' : lang === 'es' ? 'Solicitudes desde la habitación' : 'Room service requests', body: lang === 'ar' ? 'أنشئ بطاقات غرف متعددة اللغات لفتح طلب جاهز عبر واتساب.' : lang === 'fr' ? 'Créez des cartes multilingues pour envoyer une demande préremplie sur WhatsApp.' : lang === 'es' ? 'Crea tarjetas multilingües para abrir solicitudes preparadas en WhatsApp.' : 'Create multilingual room cards that open a prepared WhatsApp request.', path: '/tools/guest-connect', page: null }
-            ] as Array<{ title: string; body: string; path: string; page: PageId | null }>).map((item) => {
-              const href = `${lang === 'en' ? '' : `/${lang}`}${item.path}`;
-              return <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5">
-                <h3 className="font-bold text-slate-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
-                <a href={href} onClick={item.page ? (event) => { event.preventDefault(); onNavigate(item.page!); } : undefined} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700 underline underline-offset-2">
-                  {lang === 'ar' ? 'افتح الأداة' : lang === 'fr' ? 'Ouvrir l’outil' : lang === 'es' ? 'Abrir herramienta' : 'Open tool'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </article>;
-            })}
-          </div>
-        </div>
-      </section>
 
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
         <details className="border-b border-slate-200">
@@ -219,7 +192,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
         </details>
       </div>
       {/* Homepage FAQs: concise answers that match the actual product */}
-      <section className="py-9 bg-slate-50 border-y border-slate-200" aria-labelledby="home-faq-heading">
+      <section className="py-6 bg-slate-50 border-y border-slate-200" aria-labelledby="home-faq-heading">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 id="home-faq-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             {lang === 'ar' ? 'أسئلة شائعة حول QR GENIUS' : lang === 'fr' ? 'Questions fréquentes sur QR GENIUS' : lang === 'es' ? 'Preguntas frecuentes sobre QR GENIUS' : 'QR GENIUS FAQs'}
@@ -240,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
       </section>
 
       {(lang === 'en' || lang === 'es') && (
-        <aside className="mx-auto max-w-5xl px-5 py-8 text-center">
+        <aside className="mx-auto max-w-5xl px-5 py-5 text-center">
           <a href={'/'+lang+'/blog/'} className="font-semibold text-indigo-700 underline underline-offset-4">
             {lang === 'es' ? 'Guías prácticas para escanear, crear e imprimir códigos QR' : 'Practical guides to scanning, creating and printing QR codes'}
           </a>
@@ -249,4 +222,5 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
     </div>
   );
 };
+
 
