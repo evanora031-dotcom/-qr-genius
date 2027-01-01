@@ -74,7 +74,8 @@ export type Language = 'en' | 'ar' | 'fr' | 'es';
 export type PageId = 
   | 'home' 
   | 'generator'
-  | 'scanner' 
+  | 'scanner'
+  | 'bulk' 
   | 'image-resizer'
   | 'image-compressor'
   | 'images-to-pdf'

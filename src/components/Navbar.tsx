@@ -12,7 +12,7 @@ import { Language, PageId } from '../types';
 import { translations } from '../i18n/translations';
 
 const PAGE_PATHS: Partial<Record<PageId, string>> = {
-  home: '/', generator: '/generator', scanner: '/tools/qr-scanner', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
+  home: '/', generator: '/generator', scanner: '/tools/qr-scanner', bulk: '/tools/bulk-qr-generator', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
   whatsapp: '/tools/whatsapp', business: '/tools/business-vcard', about: '/about',
   contact: '/contact', privacy: '/privacy', terms: '/terms', faq: '/faq'
 };
@@ -96,6 +96,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               {{ en: 'Scan QR', ar: 'مسح QR', fr: 'Scanner QR', es: 'Leer QR' }[lang]}
+            </a>
+            <a href={localizedHref('bulk', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('bulk'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
+                currentPage === 'bulk' ? 'text-indigo-600 font-semibold' : ''
+              }`}
+            >
+              {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
             </a>
             <a href={localizedHref('wifi', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('wifi'); }} className={`hover:text-indigo-600 transition-colors whitespace-nowrap shrink-0 ${
                 currentPage === 'wifi' ? 'text-indigo-600 font-semibold' : ''
@@ -248,6 +254,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             {{ en: 'Scan QR', ar: 'مسح QR', fr: 'Scanner QR', es: 'Leer QR' }[lang]}
+          </a>
+            <a href={localizedHref('bulk', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('bulk'); }} className={`w-full text-left rtl:text-right px-3 py-3 rounded-xl text-sm font-medium min-h-[44px] flex items-center ${
+              currentPage === 'bulk' ? 'bg-indigo-50 text-indigo-600 font-bold' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}
           </a>
           <a href={localizedHref('pdf-merge', lang)} onClick={(event) => { event.preventDefault(); handleNavClick('pdf-merge'); }} className={`w-full text-left rtl:text-right px-3 py-3 rounded-xl text-sm font-medium min-h-[44px] flex items-center ${
               currentPage === 'pdf-merge' ? 'bg-indigo-50 text-indigo-600 font-bold' : 'text-slate-700 hover:bg-slate-50'
