@@ -95,7 +95,7 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   url: {
     en: {
-      title: "URL to QR Code Generator (Free) | QR Genius",
+      title: "Free URL to QR Code Generator for Website Links | QR Genius",
       description: "Create a free QR code from any URL. Paste your website link, customize the colors or logo, and download a static QR code in PNG or SVG. No sign-up needed.",
       keywords: "url to qr code, create qr code from url, generate qr code for url, qr code for website, turn link into qr code, website link qr code generator",
       canonicalPath: "/tools/url",
@@ -125,8 +125,8 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   wifi: {
     en: {
-      title: "Free WiFi QR Code Generator Online | QR Genius",
-      description: "Create a QR code to connect to Wi-Fi. Enter your network name, security type and password, then download a free Wi-Fi QR code for guests to scan.",
+      title: "Free WiFi QR Code Generator for Guest Access | QR Genius",
+      description: "Make a WiFi QR code for guests at home, a café or a hotel. Enter your network details in your browser and download a printable guest sign.",
       keywords: "wifi qr code generator, wifi password qr code generator, qr code to connect to wifi, guest wifi qr code",
       canonicalPath: "/tools/wifi",
       h1: "Free WiFi QR Code Generator for Guests"
@@ -155,8 +155,8 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   whatsapp: {
     en: {
-      title: "WhatsApp QR Code Generator Free Online | QR Genius",
-      description: "Free WhatsApp QR code generator for direct chat. Add your phone number and an optional pre-filled message, then download a QR code for menus, flyers or business cards.",
+      title: "Free WhatsApp QR Code Generator with Message | QR Genius",
+      description: "Create a WhatsApp QR code with a pre-filled message. Check the chat link, download a free PNG and print it on a menu or business card.",
       keywords: "whatsapp qr code, wa me qr generator, whatsapp direct chat qr, scan to message whatsapp",
       canonicalPath: "/tools/whatsapp",
       h1: "Free WhatsApp QR Code Generator for Direct Chat"
@@ -185,7 +185,7 @@ export const SEO_METADATA: Record<PageId, Record<Language, PageMeta>> = {
   },
   business: {
     en: {
-      title: "Free Business Card QR Code Generator (vCard) | QR Genius",
+      title: "Free vCard QR Code Generator for Business Cards | QR Genius",
       description: "Create a free vCard QR code for a business, name or visiting card. Add your name, company, phone and email, then download PNG, SVG or PDF for print.",
       keywords: "business card qr code, qr code business card, business card qr code generator, vcard qr code generator, create a vcard qr code, contact qr code generator, digital business card qr",
       canonicalPath: "/tools/business-vcard",

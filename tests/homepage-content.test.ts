@@ -20,6 +20,8 @@ test('homepage explains static and dynamic QR codes and real-world uses in every
   } as const;
   for (const lang of ['en', 'ar', 'fr', 'es'] as const) {
     const html = read(paths[lang]);
+    assert.ok(html.includes('id="quick-link"'));
+    assert.ok(!html.includes('&amp;amp;'));
     for (const marker of markers[lang]) assert.ok(html.includes(marker), lang + ' homepage missing: ' + marker);
   }
 });

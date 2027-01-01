@@ -1,3 +1,4 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
 import {
   QRType,
   WifiData,
@@ -30,11 +31,19 @@ export function formatWifi(data: WifiData): string {
 }
 
 export function formatWhatsapp(data: WhatsappData): string {
-  const cleanPhone = (data.phoneNumber || '').replace(/[^\d+]/g, '');
-  const cleanCode = (data.countryCode || '').replace(/[^\d+]/g, '');
-  const fullNumber = cleanPhone.startsWith('+') ? cleanPhone.slice(1) : `${cleanCode.replace('+', '')}${cleanPhone}`;
+  const phone = (data.phoneNumber || '').trim();
+  const code = (data.countryCode || '').trim();
+  if (!/^\+?[\d ().-]+$/.test(phone)) return '';
+  const digits = phone.replace(/\D/g, '');
+  const international = phone.startsWith('+') || digits.startsWith('00');
+  if (!international && !/^\+?[1-9]\d{0,2}$/.test(code)) return '';
+  const prefix = code.replace(/^\+/, '');
+  const rawNumber = international ? (phone.startsWith('+') ? digits : digits.slice(2)) : prefix + digits;
+  const parsed = parsePhoneNumberFromString('+' + rawNumber, { extract: false });
+  // Verify numbering-plan length locally. WhatsApp enrollment cannot be checked here.
+  if (!parsed?.isPossible() || (!international && parsed.countryCallingCode !== prefix)) return '';
+  const fullNumber = parsed.number.slice(1);
   const msg = (data.message || '').trim();
-  if (!cleanPhone.replace(/\D/g, '') || !fullNumber) return '';
   return msg ? `https://wa.me/${fullNumber}?text=${encodeURIComponent(msg)}` : `https://wa.me/${fullNumber}`;
 }
 

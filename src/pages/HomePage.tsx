@@ -1,3 +1,4 @@
+import { QuickLinkQR } from '../components/QuickLinkQR';
 import React from 'react';
 import { 
   Sparkles, 
@@ -6,7 +7,6 @@ import {
   Zap, 
   Layers, 
   Download, 
-  QrCode,
   Globe,
   Wifi,
   MessageSquare,
@@ -119,108 +119,8 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
               </div>
             </div>
 
-            {/* Right Column: Hero Visual Studio Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xl p-6 relative overflow-hidden">
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                      <QrCode className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">{lang === 'ar' ? 'معاينة التصميم' : lang === 'fr' ? 'Aperçu du design' : lang === 'es' ? 'Vista previa del diseño' : 'Design Preview'}</div>
-                      <div className="text-[10px] text-slate-600">{lang === 'ar' ? 'رسم توضيحي غير قابل للمسح' : lang === 'fr' ? 'Illustration non scannable' : lang === 'es' ? 'Ilustración no escaneable' : 'Illustration only — not scannable'}</div>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
-                    {lang === 'ar' ? 'مثال تصميم' : lang === 'fr' ? 'Exemple visuel' : lang === 'es' ? 'Ejemplo visual' : 'Visual Example'}
-                  </span>
-                </div>
-
-                {/* Styled Center QR Demo */}
-                <div className="flex flex-col items-center justify-center p-6 bg-gradient-to-b from-indigo-50/40 to-slate-50 rounded-xl border border-slate-100">
-                  <div className="w-48 h-48 bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center">
-                    {/* Decorative SVG illustration; not an encoded QR code. */}
-                    <svg viewBox="0 0 100 100" className="w-full h-full">
-                      <rect width="100" height="100" fill="#ffffff" />
-                      {/* Top-Left Finder */}
-                      <rect x="5" y="5" width="28" height="28" rx="6" fill="#4F46E5" />
-                      <rect x="9" y="9" width="20" height="20" rx="4" fill="#ffffff" />
-                      <rect x="13" y="13" width="12" height="12" rx="3" fill="#4F46E5" />
-
-                      {/* Top-Right Finder */}
-                      <rect x="67" y="5" width="28" height="28" rx="6" fill="#4F46E5" />
-                      <rect x="71" y="9" width="20" height="20" rx="4" fill="#ffffff" />
-                      <rect x="75" y="13" width="12" height="12" rx="3" fill="#4F46E5" />
-
-                      {/* Bottom-Left Finder */}
-                      <rect x="5" y="67" width="28" height="28" rx="6" fill="#4F46E5" />
-                      <rect x="9" y="71" width="20" height="20" rx="4" fill="#ffffff" />
-                      <rect x="13" y="75" width="12" height="12" rx="3" fill="#4F46E5" />
-
-                      {/* Decorative Matrix Dots */}
-                      <circle cx="42" cy="12" r="3" fill="#6366F1" />
-                      <circle cx="50" cy="12" r="3" fill="#6366F1" />
-                      <circle cx="58" cy="12" r="3" fill="#6366F1" />
-                      <circle cx="42" cy="20" r="3" fill="#6366F1" />
-                      <circle cx="58" cy="20" r="3" fill="#6366F1" />
-                      <circle cx="42" cy="28" r="3" fill="#6366F1" />
-                      <circle cx="50" cy="28" r="3" fill="#6366F1" />
-                      <circle cx="58" cy="28" r="3" fill="#6366F1" />
-
-                      <circle cx="12" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="20" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="28" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="12" cy="50" r="3" fill="#6366F1" />
-                      <circle cx="28" cy="50" r="3" fill="#6366F1" />
-
-                      {/* Center Logo cutout badge */}
-                      <circle cx="50" cy="50" r="14" fill="#ffffff" stroke="#E2E8F0" strokeWidth="1" />
-                      <circle cx="50" cy="50" r="10" fill="#4F46E5" />
-                      <path d="M47 50L53 50M50 47L50 53" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-
-                      <circle cx="72" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="80" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="88" cy="42" r="3" fill="#6366F1" />
-                      <circle cx="72" cy="50" r="3" fill="#6366F1" />
-                      <circle cx="88" cy="50" r="3" fill="#6366F1" />
-
-                      <circle cx="42" cy="72" r="3" fill="#6366F1" />
-                      <circle cx="50" cy="72" r="3" fill="#6366F1" />
-                      <circle cx="58" cy="72" r="3" fill="#6366F1" />
-                      <circle cx="72" cy="72" r="3" fill="#6366F1" />
-                      <circle cx="80" cy="72" r="3" fill="#6366F1" />
-                      <circle cx="88" cy="72" r="3" fill="#6366F1" />
-
-                      <circle cx="42" cy="84" r="3" fill="#6366F1" />
-                      <circle cx="58" cy="84" r="3" fill="#6366F1" />
-                      <circle cx="72" cy="84" r="3" fill="#6366F1" />
-                      <circle cx="84" cy="84" r="3" fill="#6366F1" />
-                    </svg>
-                  </div>
-
-                  <div className="mt-3 text-center">
-                    <span className="text-xs font-mono font-bold text-slate-800">
-                      https://getqrgenius.com
-                    </span>
-                    <p className="text-[10px] text-slate-600 mt-0.5">
-                      {lang === 'ar' ? 'تصميم بلون نيلي وزوايا مستديرة' : lang === 'fr' ? 'Style indigo SaaS et coins arrondis' : lang === 'es' ? 'Estilo índigo SaaS y esquinas redondeadas' : 'Styled with SaaS Indigo &amp; Rounded Corners'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 font-medium">{lang === 'ar' ? 'هل أنت مستعد لإنشاء رمزك؟' : lang === 'fr' ? 'Prêt à créer le vôtre ?' : lang === 'es' ? '¿Listo para crear el tuyo?' : 'Ready to create yours?'}</span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('generator')}
-                    className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
-                  >
-                    <span>{lang === 'ar' ? 'ابدأ التصميم' : lang === 'fr' ? 'Lancer le concepteur' : lang === 'es' ? 'Abrir el diseñador' : 'Launch Designer'}</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
+            <div className="lg:col-span-5 min-w-0">
+              <QuickLinkQR lang={lang} />
             </div>
           </div>
         </div>
@@ -307,7 +207,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
-              {lang === 'ar' ? 'سريع وسهل الاستخدام' : lang === 'fr' ? 'Rapide et intuitif' : lang === 'es' ? 'Rápido e intuitivo' : 'Quick &amp; Intuitive'}
+              {lang === 'ar' ? 'سريع وسهل الاستخدام' : lang === 'fr' ? 'Rapide et intuitif' : lang === 'es' ? 'Rápido e intuitivo' : 'Quick & Intuitive'}
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl mt-1">
               {lang === 'ar' ? 'كيف يعمل QR GENIUS في 3 خطوات؟' : lang === 'fr' ? 'Comment fonctionne QR GENIUS en 3 étapes' : lang === 'es' ? 'Cómo funciona QR GENIUS en 3 pasos' : 'How QR GENIUS Works in 3 Steps'}
@@ -337,7 +237,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                 02.
               </span>
               <h3 className="text-lg font-bold text-slate-900 mb-2">
-                {lang === 'ar' ? 'أضف هويتك وخصص الرمز' : lang === 'fr' ? 'Personnalisez votre identité' : lang === 'es' ? 'Personaliza tu diseño' : 'Brand &amp; Customize'}
+                {lang === 'ar' ? 'أضف هويتك وخصص الرمز' : lang === 'fr' ? 'Personnalisez votre identité' : lang === 'es' ? 'Personaliza tu diseño' : 'Brand & Customize'}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {lang === 'ar' ? 'خصص رمز QR بألوان علامتك التجارية والتدرجات وأنماط النقاط وأشكال الإطارات، وأضف شعار شركتك.' : lang === 'fr' ? 'Personnalisez votre QR code avec les couleurs de votre marque, des dégradés, des motifs de points, des cadres et votre logo.' : lang === 'es' ? 'Personaliza tu código QR con los colores de tu marca, degradados, patrones de puntos, marcos e incorpora tu logotipo.' : 'Style your QR code with your brand colors, gradients, custom dot patterns, corner frame shapes, and embed your company logo.'}
@@ -350,7 +250,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                 03.
               </span>
               <h3 className="text-lg font-bold text-slate-900 mb-2">
-                {lang === 'ar' ? 'صدّر واطبع' : lang === 'fr' ? 'Exporter et imprimer' : lang === 'es' ? 'Exportar e imprimir' : 'Export Vector &amp; Print'}
+                {lang === 'ar' ? 'صدّر واطبع' : lang === 'fr' ? 'Exporter et imprimer' : lang === 'es' ? 'Exportar e imprimir' : 'Export Vector & Print'}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {lang === 'ar' ? 'نزّل ملف SVG متجهياً للطباعة الاحترافية أو PNG بدقة تصل إلى 2048 بكسل أو صفحات PDF جاهزة للطباعة بحجم A4.' : lang === 'fr' ? 'Téléchargez un SVG vectoriel pour l’impression professionnelle, un PNG haute résolution (jusqu’à 2048 px) ou des feuilles PDF A4 prêtes à imprimer.' : lang === 'es' ? 'Descarga un SVG vectorial para impresión profesional, PNG de alta resolución (hasta 2048 px) o páginas PDF A4 listas para imprimir.' : 'Download infinite-resolution vector SVG for professional print shops, high-res PNG (up to 2048px), or ready-to-print A4 PDF sheets.'}
@@ -396,14 +296,14 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left rtl:text-right">
                 <div className="text-3xl font-extrabold text-indigo-600 mb-1">100%</div>
-                <div className="text-xs font-bold text-slate-900 mb-1">{lang === 'ar' ? 'محلي وخاص' : lang === 'fr' ? 'Local et privé' : lang === 'es' ? 'Local y privado' : 'Local &amp; Private'}</div>
+                <div className="text-xs font-bold text-slate-900 mb-1">{lang === 'ar' ? 'محلي وخاص' : lang === 'fr' ? 'Local et privé' : lang === 'es' ? 'Local y privado' : 'Local & Private'}</div>
                 <p className="text-xs text-slate-600">{lang === 'ar' ? 'يتم إنشاء الرمز داخل المتصفح ولا يُرسل محتواه إلى خوادمنا لغرض التوليد.' : lang === 'fr' ? 'Le code est généré dans le navigateur et son contenu n’est pas envoyé à nos serveurs pour cette opération.' : lang === 'es' ? 'El código se genera en el navegador y su contenido no se envía a nuestros servidores para generarlo.' : 'The code is generated in your browser; its content is not sent to our servers for generation.'}</p>
               </div>
 
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left rtl:text-right">
                 <div className="text-3xl font-extrabold text-indigo-600 mb-1">2048px</div>
                 <div className="text-xs font-bold text-slate-900 mb-1">{lang === 'ar' ? 'دقة فائقة' : lang === 'fr' ? 'Ultra haute résolution' : lang === 'es' ? 'Ultra resolución' : 'Ultra Resolution'}</div>
-                <p className="text-xs text-slate-600">{lang === 'ar' ? 'ملفات PNG واضحة وجاهزة للوحات والعبوات.' : lang === 'fr' ? 'Exports PNG nets, prêts pour les panneaux et emballages.' : lang === 'es' ? 'Exportaciones PNG nítidas, listas para carteles y embalajes.' : 'Crystal-clear raster PNG exports ready for signs &amp; packaging.'}</p>
+                <p className="text-xs text-slate-600">{lang === 'ar' ? 'ملفات PNG واضحة وجاهزة للوحات والعبوات.' : lang === 'fr' ? 'Exports PNG nets, prêts pour les panneaux et emballages.' : lang === 'es' ? 'Exportaciones PNG nítidas, listas para carteles y embalajes.' : 'Crystal-clear raster PNG exports ready for signs & packaging.'}</p>
               </div>
 
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left rtl:text-right">

@@ -249,6 +249,9 @@ export const FormInputs: React.FC<FormInputsProps> = ({
                     <input
                       type="tel"
                       aria-label={t.forms.phoneNumber}
+                      dir="ltr"
+                      aria-invalid={Boolean(wa.phoneNumber && !formattedContent)}
+                      aria-describedby={wa.phoneNumber && !formattedContent ? 'wa-error' : undefined}
                       value={wa.phoneNumber || ''}
                       onChange={(e) => updateField('phoneNumber', e.target.value)}
                       placeholder={ui.phone}
@@ -256,6 +259,14 @@ export const FormInputs: React.FC<FormInputsProps> = ({
                     />
                   </div>
                 </div>
+                {wa.phoneNumber && !formattedContent && (
+                  <p id="wa-error" role="status" className="text-sm text-rose-700">
+                    {{ en: 'Check the country code and phone number, or paste a full number starting with +.',
+                       ar: 'تحقق من رمز الدولة وطول الرقم، أو الصق الرقم الدولي كاملًا بدءًا بعلامة +.',
+                       fr: 'Vérifiez l’indicatif et le numéro ou collez le numéro complet avec le signe +.',
+                       es: 'Comprueba el prefijo y el número o pega el número completo con el signo +.' }[lang]}
+                  </p>
+                )}
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -666,6 +677,7 @@ export const FormInputs: React.FC<FormInputsProps> = ({
         </div>
         <button
           type="button"
+          disabled={!formattedContent}
           onClick={handleCopy}
           className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 font-semibold shrink-0 self-start sm:self-auto min-h-[44px] px-2 py-1 rounded-lg hover:bg-indigo-50 transition-colors"
         >
