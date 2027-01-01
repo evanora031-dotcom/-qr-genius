@@ -4,7 +4,7 @@ import { Language, PageId } from '../types';
 import { translations } from '../i18n/translations';
 
 const PAGE_PATHS: Partial<Record<PageId, string>> = {
-  home: '/', generator: '/generator', scanner: '/tools/qr-scanner', bulk: '/tools/bulk-qr-generator', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
+  home: '/', generator: '/generator', scanner: '/tools/qr-scanner', bulk: '/tools/bulk-qr-generator', menu: '/tools/menu-qr-code', 'image-resizer': '/tools/image-resizer', 'image-compressor': '/tools/image-compressor', 'images-to-pdf': '/tools/images-to-pdf', 'pdf-merge': '/tools/merge-pdf', url: '/tools/url', wifi: '/tools/wifi',
   whatsapp: '/tools/whatsapp', business: '/tools/business-vcard', about: '/about',
   contact: '/contact', privacy: '/privacy', terms: '/terms', faq: '/faq',
   sitemap: '/sitemap', robots: '/robots'
@@ -64,6 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
               </a></li>
               <li><a href={localizedHref('scanner', lang)} onClick={event => { event.preventDefault(); handleLink('scanner'); }} className="hover:text-indigo-400">{{ en: 'Scan QR', ar: 'مسح QR', fr: 'Scanner QR', es: 'Leer QR' }[lang]}</a></li>
             <li><a href={localizedHref('bulk', lang)} onClick={event => { event.preventDefault(); handleLink('bulk'); }} className="hover:text-indigo-400">{{ en: 'Bulk QR', ar: 'إنشاء بالجملة', fr: 'QR en lot', es: 'QR en lote' }[lang]}</a></li>
+            <li><a href={localizedHref('menu', lang)} onClick={event => { event.preventDefault(); handleLink('menu'); }} className="hover:text-indigo-400">{{ en: 'Menu QR cards', ar: 'بطاقات قائمة الطعام', fr: 'Cartes QR pour menus', es: 'Tarjetas QR para menús' }[lang]}</a></li>
               <li>
                 <a href={localizedHref('generator', lang)} onClick={(event) => { event.preventDefault(); handleLink('generator'); }} className="hover:text-indigo-400 transition-colors">
                   {t.nav.studio}
