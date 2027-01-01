@@ -1,3 +1,4 @@
+import { BusinessCards } from '../components/BusinessCards';
 import { toolsByLanguage } from '../content/toolLanding';
 import { SEO_METADATA } from '../utils/seo';
 import React, { useState } from 'react';
@@ -261,6 +262,7 @@ export const ToolLandingPage: React.FC<ToolLandingPageProps> = ({
               formattedContent={formattedContent}
             />
 
+            {tool === 'business' && <BusinessCards lang={lang} data={payload} content={formattedContent} />}
             {tool === 'url' && <UrlExample lang={lang} onUse={setPayload} disabled={Boolean(payload)} />}
             <div className="flex items-center justify-between p-4 bg-white rounded-xl border border-slate-200 text-xs">
               <div>
